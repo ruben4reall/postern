@@ -83,6 +83,8 @@ Postern wird in der Schweiz entwickelt, im Kanton Wallis. Auch Proton Mail kommt
   bezahlten Kontos am nächsten kommt.
 - **Eine neue Übersicht.** Die heutigen Sendungen im Verhältnis zu deinen Limits, zwei Wochen Aktivität in einem Diagramm
   und jede App mit ihrem eigenen Symbol.
+- **Ein neues Symbol.** Dieselbe Mauer, derselbe Stein und dieselbe Tür, jetzt in den Violetttönen von Proton Mail
+  Bridge, damit beide gut nebeneinander passen.
 
 ## Inhalt
 

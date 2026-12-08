@@ -83,6 +83,8 @@ Postern se desarrolla en Suiza, en el cantón del Valais. Proton Mail también e
   estar del límite real de una cuenta de pago.
 - **Un nuevo resumen.** Los envíos de hoy frente a tus límites, dos semanas de actividad en un gráfico y cada app con su
   propio icono.
+- **Un nuevo icono.** El mismo muro, la misma piedra y la misma puerta, ahora en los morados de Proton Mail Bridge,
+  para que los dos queden bien juntos.
 
 ## Contenido
 

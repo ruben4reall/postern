@@ -65,6 +65,7 @@ Postern 在瑞士瓦莱州开发。Proton Mail 同样来自瑞士。
 - **提示词。** `/triage_inbox`、`/draft_replies`、`/follow_ups`、`/find_invoices`、`/clean_up_newsletters` 和 `/weekly_digest`，只在它们所需的工具开启时才会列出。
 - **应对 Proton 的限制。** 当 Proton 暂时禁止某个账户发送邮件时，批量发送会停下来，而不是让每封邮件都失败；Postern 会记住 Proton 叫停的时间点，这是最接近付费账户真实上限的参考。
 - **全新的概览。** 今天的发送量与你的限额对比、两周活动的图表，以及每个应用各自的图标。
+- **全新的图标。** 还是那面墙、那块石头和那扇门，如今换成了 Proton Mail Bridge 的紫色，两者并排放在一起也很协调。
 
 ## 目录
 

@@ -80,6 +80,8 @@ Postern is made in Switzerland, in the canton of Valais. Proton Mail is Swiss to
   limit.
 - **A new overview.** Today's sends against your limits, two weeks of activity in a chart, and each app with its own
   icon.
+- **A new icon.** The same wall, stone and door, now in the purples of Proton Mail Bridge, so the two sit well side by
+  side.
 
 ## Contents
 

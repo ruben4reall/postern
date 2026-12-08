@@ -82,6 +82,8 @@ Postern powstaje w Szwajcarii, w kantonie Valais. Proton Mail też jest szwajcar
   płatnego konta, co da się uzyskać.
 - **Nowy przegląd.** Dzisiejsze wysyłki na tle Twoich limitów, dwa tygodnie aktywności na wykresie i każda aplikacja z
   własną ikoną.
+- **Nowa ikona.** Ten sam mur, kamień i drzwi, teraz w fioletach Proton Mail Bridge, żeby obie dobrze wyglądały obok
+  siebie.
 
 ## Spis treści
 

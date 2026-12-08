@@ -83,6 +83,8 @@ Postern è fatto in Svizzera, nel Canton Vallese. Anche Proton Mail è svizzero.
   a pagamento.
 - **Una nuova panoramica.** Gli invii di oggi rispetto ai tuoi limiti, due settimane di attività in un grafico, e ogni
   app con la sua icona.
+- **Una nuova icona.** Lo stesso muro, la stessa pietra e la stessa porta, ora nei viola di Proton Mail Bridge, così
+  le due stanno bene una accanto all'altra.
 
 ## Indice
 
