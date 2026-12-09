@@ -83,6 +83,8 @@ Postern est développé en Suisse, dans le canton du Valais. Proton Mail est sui
   la vraie limite d’un compte payant.
 - **Une nouvelle vue d’ensemble.** Les envois du jour face à vos limites, deux semaines d’activité sur un graphique, et
   chaque app avec sa propre icône.
+- **Une nouvelle icône.** Le même mur, la même pierre et la même porte, désormais dans les violets de Proton Mail
+  Bridge : les deux vont bien côte à côte.
 
 ## Sommaire
 

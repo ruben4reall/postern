@@ -83,6 +83,8 @@ O Postern é feito na Suíça, no cantão de Valais. O Proton Mail também é su
   de uma conta paga.
 - **Uma nova visão geral.** Os envios de hoje frente aos seus limites, duas semanas de atividade em um gráfico e cada
   app com seu próprio ícone.
+- **Um novo ícone.** O mesmo muro, a mesma pedra e a mesma porta, agora nos roxos do Proton Mail Bridge, para que os
+  dois fiquem bem lado a lado.
 
 ## Conteúdo
 

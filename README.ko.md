@@ -65,6 +65,7 @@ Postern은 스위스 발레주에서 만들어집니다. Proton Mail도 스위�
 - **프롬프트.** `/triage_inbox`, `/draft_replies`, `/follow_ups`, `/find_invoices`, `/clean_up_newsletters`, `/weekly_digest`. 필요한 도구가 켜져 있을 때만 목록에 나타납니다.
 - **Proton의 한도에 대응.** Proton이 한동안 계정의 전송을 막으면, 일괄 발송은 모든 메일을 실패시키는 대신 멈춥니다. Postern은 Proton이 중단을 요구한 시점을 기억하는데, 이는 유료 계정의 실제 한도에 가장 가까운 단서입니다.
 - **새로운 개요 화면.** 오늘의 발송량과 한도의 비교, 2주간의 활동 차트, 그리고 앱마다 고유한 아이콘을 보여 줍니다.
+- **새로운 아이콘.** 같은 벽, 돌, 문을 Proton Mail Bridge의 보라색으로 바꿨습니다. 나란히 두어도 잘 어울립니다.
 
 ## 목차
 

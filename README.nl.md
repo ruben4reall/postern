@@ -82,6 +82,8 @@ Postern wordt gemaakt in Zwitserland, in het kanton Wallis. Proton Mail is ook Z
   de echte limiet van een betaald account kunt komen.
 - **Een nieuw overzicht.** De verzendingen van vandaag afgezet tegen je limieten, twee weken activiteit in een grafiek,
   en elke app met een eigen pictogram.
+- **Een nieuw pictogram.** Dezelfde muur, steen en deur, nu in de paarstinten van Proton Mail Bridge, zodat de twee
+  goed naast elkaar passen.
 
 ## Inhoud
 
