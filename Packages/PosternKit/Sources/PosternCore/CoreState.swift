@@ -214,7 +214,12 @@ public final class CoreState: @unchecked Sendable {
         let session = Session(
             transport: transport, backend: LiveBackend { [weak self] in self?.backend }, version: platform.version,
             policy: { [weak self] in self?.policy ?? .initial },
-            readiness: { [weak self] in self?.readiness ?? PosternError(.notConfigured, "Postern is shutting down.") },
+            // `self?.readiness ?? …` would answer "shutting down" whenever Postern is ready: a ready core has no
+            // readiness error, and `??` cannot tell that nil from a core that is gone.
+            readiness: { [weak self] in
+                guard let self else { return PosternError(.notConfigured, "Postern is shutting down.") }
+                return self.readiness
+            },
             onCall: { [weak self, weak connection] report in
                 self?.record(report, client: connection?.clientName ?? "MCP client")
             },
