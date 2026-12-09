@@ -43,7 +43,8 @@ Postern 2: one core for macOS, Linux and Windows, new tools and prompts, and a n
 - **Words for every system.** What apps read no longer names Touch ID or the Mac: approvals come from Windows Hello
   and polkit too.
 - **A new icon in Bridge's purples.** The wall, the stone and the door keep their shapes and take the purples of
-  Proton Mail Bridge on a white ground, a Carbon ground in dark mode, on the Mac and in the Linux app.
+  Proton Mail Bridge, in gradients lit like Bridge's own icon and with a soft shadow of their own colour, on a white
+  ground, a Carbon ground in dark mode, on the Mac and in the Linux app.
 
 ## 0.3.0 (2026-11-11)
 
