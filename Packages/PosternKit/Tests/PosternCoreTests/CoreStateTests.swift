@@ -2,6 +2,7 @@ import Foundation
 import MCP
 import Testing
 import PosternApproval
+import PosternBridge
 import PosternModel
 import PosternPolicy
 import PosternServer
@@ -76,6 +77,25 @@ func makeCore(vault: any SecretStore = MemoryVault()) -> CoreState {
         #expect(core.connectedApps == ["Claude Code"])
         handle.close()
         #expect(core.connectedApps.isEmpty)
+    }
+
+    @Test func aSetUpCoreServesItsToolsToAnApp() async throws {
+        let vault = MemoryVault()
+        try vault.write(BridgeEndpoint(imap: BridgePort(port: 1143, mode: .startTLS), smtp: BridgePort(port: 1025, mode: .startTLS)),
+                        for: .bridgeEndpoint)
+        try vault.write(CertificatePin(sha256Hex: String(repeating: "ab", count: 32)), for: .certificatePin)
+        try vault.write(BridgeCredentials(username: "me@example.ch", password: "p"), for: .bridgeCredentials)
+        let core = makeCore(vault: vault)
+        try core.save(.readOnly)
+        core.reload()
+        #expect(core.readiness == nil)
+        let (clientTransport, serverTransport) = await InMemoryTransport.createConnectedPair()
+        let handle = core.openSession(transport: serverTransport, connection: NamedClient("Claude Code"))
+        let client = Client(name: "test", version: "1")
+        _ = try await client.connect(transport: clientTransport)
+        let (tools, _) = try await client.listTools()
+        #expect(tools.map(\.name).contains("search_messages"))
+        handle.close()
     }
 
     @Test func savingAPolicyTellsEveryInterface() throws {
