@@ -24,6 +24,10 @@ struct DeleteTools {
             }
         }
         let items = try await backend.deletionItems(ids)
+        // Ids whose mailbox changed since the search are left out of the panel; with none left there is nothing to ask.
+        guard !items.isEmpty else {
+            throw PosternError(.staleID, "These message ids are out of date. Search again to get fresh ones; nothing was deleted.")
+        }
         let request = DeletionRequest(tool: tool.rawValue, client: client, items: items, permanent: permanent)
         switch await desk.reviewDeletion(request) {
         case .approved(let approved):

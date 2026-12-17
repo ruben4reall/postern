@@ -18,7 +18,11 @@ public actor BridgeClient {
     private var idleTask: Task<Void, Never>?
     private var busy = false
     private var waiting: [CheckedContinuation<Void, Never>] = []
+    /// Until when Bridge is taken as frozen: calls fail at once instead of leaving one more login waiting in it.
+    private var stuckUntil: ContinuousClock.Instant?
     public static let idleTimeout: Duration = .seconds(300)
+    /// How long a frozen Bridge is left alone before Postern tries a login again.
+    public static let stuckPause: Duration = .seconds(60)
 
     public init(endpoint: BridgeEndpoint, pin: CertificatePin, credentials: BridgeCredentials) {
         self.endpoint = endpoint
@@ -34,13 +38,46 @@ public actor BridgeClient {
             scheduleIdleClose()
             passTurn()
         }
+        if let stuckUntil, ContinuousClock.now < stuckUntil { throw BridgeError.stuck }
+        var opened: IMAPConnection?
         do {
-            return try await body(try await openConnection())
+            let connection = try await openConnection()
+            opened = connection
+            await connection.beginOperation()
+            return try await body(connection)
         } catch let error as BridgeError where error == .unreachable || error == .timeout {
+            // A command that changes mail may have been applied before the connection broke: replaying it could
+            // move a message twice, or erase one Bridge still shows in its old place. Say so instead.
+            if let opened, await opened.sentChange {
+                await drop()
+                throw BridgeError.changeInterrupted
+            }
             // One retry on a fresh session: Bridge restarts and sleeping Macs drop loopback sessions.
             await drop()
-            return try await body(try await openConnection())
+            return try await retry(body)
+        } catch BridgeError.stuck {
+            await markStuck()
+            throw BridgeError.stuck
         }
+    }
+
+    private func retry<T: Sendable>(_ body: (IMAPConnection) async throws -> T) async throws -> T {
+        do {
+            let connection = try await openConnection()
+            await connection.beginOperation()
+            return try await body(connection)
+        } catch let error as BridgeError where error == .unreachable || error == .timeout {
+            await drop()
+            throw error
+        } catch BridgeError.stuck {
+            await markStuck()
+            throw BridgeError.stuck
+        }
+    }
+
+    private func markStuck() async {
+        stuckUntil = ContinuousClock.now + Self.stuckPause
+        await drop()
     }
 
     public func shutdown() async {

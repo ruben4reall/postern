@@ -53,6 +53,9 @@ public struct SMTPClient: Sendable {
                     try channel.pipeline.syncOperations.addHandler(tls, position: .first)
                     reader.expectHandshake(handshake)
                 }.get()
+                // A handshake that never ends would hold the email, and the batch behind it, for good.
+                let deadline = channel.eventLoop.scheduleTask(in: .seconds(10)) { channel.close(promise: nil) }
+                defer { deadline.cancel() }
                 try await handshake.futureResult.get()
             }
             try await reader.command("EHLO postern", expect: 250, on: channel)

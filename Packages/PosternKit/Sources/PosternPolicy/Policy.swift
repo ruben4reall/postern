@@ -54,7 +54,9 @@ public struct Policy: Codable, Sendable, Equatable {
     /// Fields added after the first release decode with their safe default, so an older policy still loads.
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        enabledTools = try container.decode(Set<ToolID>.self, forKey: .enabledTools)
+        // A tool this version does not know, written by a newer one, is left out rather than losing the whole
+        // policy: an unreadable policy would turn every tool off.
+        enabledTools = Set(try container.decode([String].self, forKey: .enabledTools).compactMap(ToolID.init(rawValue:)))
         hiddenMailboxes = try container.decodeIfPresent(Set<String>.self, forKey: .hiddenMailboxes) ?? []
         paused = try container.decodeIfPresent(Bool.self, forKey: .paused) ?? false
         pauseWhenLocked = try container.decodeIfPresent(Bool.self, forKey: .pauseWhenLocked) ?? false

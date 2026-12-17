@@ -45,6 +45,17 @@ Postern 2: one core for macOS, Linux and Windows, new tools and prompts, and a n
 - **A new icon in Bridge's purples.** The wall, the stone and the door keep their shapes and take the purples of
   Proton Mail Bridge, in gradients lit like Bridge's own icon and with a soft shadow of their own colour, on a white
   ground, a Carbon ground in dark mode, on the Mac and in the Linux app.
+- **Never a change twice.** When the connection to Bridge breaks after a move, a flag or an erasure went out, Postern
+  no longer runs the whole operation again on a fresh session: a move into Trash replayed from a view Bridge had not
+  updated could erase the message for good. Apps are told the change may be done in part, and to search again.
+- **A frozen Bridge, named.** When Bridge takes the login and never answers, as Bridge 3.27.2 did behind a creation
+  that never finished, Postern says Bridge is stuck and must be reopened, and leaves it alone for a minute instead of
+  adding a waiting login with every call. Folders and labels are created two seconds apart, which is what froze it.
+- **A slow message no longer holds up the others.** A message that keeps the reader busy past its time ends the
+  reader, and the next message goes to a fresh one.
+- **Smaller fixes.** The relay forgets requests once answered, so a lost core answers only the ones still waiting; a
+  request over 40 MB gets an error instead of silence; a policy written by a newer Postern keeps its switches; a
+  deletion whose ids are all out of date says so instead of opening an empty panel; the SMTP handshake has a deadline.
 
 ## 0.3.0 (2026-11-11)
 
