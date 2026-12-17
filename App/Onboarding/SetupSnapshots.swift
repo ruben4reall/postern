@@ -103,6 +103,15 @@ enum SetupSnapshots {
                                           client: "Claude Code", items: items, permanent: kind == "erase")
             rootView = AnyView(DeletionView(request: request, deadline: Date().addingTimeInterval(97)) { _ in })
             title = kind == "erase" ? String(localized: "Approve Erasing") : String(localized: "Approve Trash")
+        case "drive":
+            let items = [
+                FileItem(path: "Factures/2025/Swisscom novembre.pdf", isFolder: false, size: 184_320, modified: Date(timeIntervalSince1970: 1_792_051_200)),
+                FileItem(path: "Factures/2025/Swisscom novembre 2.pdf", isFolder: false, size: 184_320, modified: Date(timeIntervalSince1970: 1_792_137_600)),
+                FileItem(path: "Brouillons anciens", isFolder: true, size: nil, modified: Date(timeIntervalSince1970: 1_791_878_400)),
+            ]
+            let request = FileDeletionRequest(tool: "drive_trash_files", client: "Claude Code", folder: "Documents", items: items)
+            rootView = AnyView(FileDeletionView(request: request, deadline: Date().addingTimeInterval(97)) { _ in })
+            title = String(localized: "Approve Trash")
         case "batch":
             let messages = (0..<6).map { index -> OutgoingMessage in
                 let companies = ["Acme", "Globex", "Initech", "Umbrella", "Hooli", "Stark"]
@@ -190,6 +199,7 @@ enum SetupSnapshots {
                                       hiddenMailboxes: ["Folders/Health"], pauseWhenLocked: true,
                                       trustedRecipients: ["ruben@example.ch"], sendsPerHour: 20, sendsPerDay: 100)
                 model.connectedApps = ["Claude Code", "Claude Code", "Codex"]
+                model.driveFolder = ClientConnector.realHome.appendingPathComponent("Library/CloudStorage/ProtonDrive-ruben@example.ch-folder/Documents")
                 model.pin = pin
                 model.endpoint = BridgeEndpoint(imap: BridgePort(port: 1143, mode: .startTLS), smtp: BridgePort(port: 1025, mode: .implicit))
                 // A debug build never starts Sparkle: the section shows, its controls stay off.

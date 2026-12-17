@@ -153,7 +153,7 @@ public final class CoreService: @unchecked Sendable {
             return .init(status: await status())
         case "tools":
             let policy = core.policy
-            return .init(tools: ToolID.switchable.map { tool in
+            return .init(tools: ToolID.offeredHere.map { tool in
                 let text = ToolText.for(tool)
                 return ControlWire.ToolInfo(id: tool.rawValue, tier: tool.tier.rawValue, title: text.title, summary: text.allows,
                                             risk: text.risk, enabled: policy.enabledTools.contains(tool))

@@ -1,6 +1,8 @@
 /// The groups of tools the user switches on, from the least to the most powerful.
 public enum Tier: String, Codable, Sendable, CaseIterable {
     case read, organize, draft, send, delete
+    /// Files in the Drive folder the user shared, kept in sync by Proton Drive's own app.
+    case drive
 }
 
 /// Every tool Postern can expose. A tool that is not enabled in the policy is never listed to a client.
@@ -39,6 +41,14 @@ public enum ToolID: String, Codable, Sendable, CaseIterable {
     case cancelBatch = "cancel_batch"
     case trashMessages = "trash_messages"
     case deletePermanently = "delete_permanently"
+    case driveListFiles = "drive_list_files"
+    case driveSearchFiles = "drive_search_files"
+    case driveReadFile = "drive_read_file"
+    case driveCreateFolder = "drive_create_folder"
+    case driveWriteFile = "drive_write_file"
+    case driveSaveAttachment = "drive_save_attachment"
+    case driveMove = "drive_move"
+    case driveTrashFiles = "drive_trash_files"
 
     public var tier: Tier {
         switch self {
@@ -49,6 +59,8 @@ public enum ToolID: String, Codable, Sendable, CaseIterable {
         case .createDraft, .createDrafts, .updateDraft, .deleteDraft, .draftReply, .draftForward, .listOutbox, .batchStatus: .draft
         case .sendMessage, .replyToMessage, .forwardMessage, .sendDraft, .sendDrafts, .cancelBatch: .send
         case .trashMessages, .deletePermanently: .delete
+        case .driveListFiles, .driveSearchFiles, .driveReadFile, .driveCreateFolder, .driveWriteFile, .driveSaveAttachment,
+             .driveMove, .driveTrashFiles: .drive
         }
     }
 

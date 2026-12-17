@@ -19,7 +19,7 @@ enum Demo {
             connectedApps: ["Claude Code", "Claude Code", "Cursor"],
             protonLimits: [], approvalsReady: true, approvalMethod: "polkit", pendingApprovals: 0
         )
-        model.tools = ToolID.switchable.map { tool in
+        model.tools = ToolID.offeredHere.map { tool in
             let text = ToolText.for(tool)
             return ControlWire.ToolInfo(id: tool.rawValue, tier: tool.tier.rawValue, title: text.title, summary: text.allows, risk: text.risk,
                                         enabled: policy.enabledTools.contains(tool))

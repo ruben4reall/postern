@@ -15,7 +15,8 @@ extension CoreState {
         supportFolder: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent(PosternVariant.appName, isDirectory: true),
         version: Bundle.main.shortVersion,
-        storeClosedMessage: "Postern cannot read its settings while the Mac is locked: macOS keeps the Keychain closed until someone unlocks it. Unlock the Mac, then try again."
+        storeClosedMessage: "Postern cannot read its settings while the Mac is locked: macOS keeps the Keychain closed until someone unlocks it. Unlock the Mac, then try again.",
+        driveFolder: { DriveAccess.shared.folder }
     ))
 }
 

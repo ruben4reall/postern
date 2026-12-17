@@ -159,6 +159,24 @@ Both take `ids`: 1 to 100 message ids. Each call opens a panel that lists every 
 | `trash_messages` | Moves messages to Trash, from the folder they really are in. They can be moved back with `move_messages` until Trash is emptied. |
 | `delete_permanently` | Erases messages that are already in Trash or Spam. This cannot be undone. |
 
+## Drive
+
+On the Mac, Postern can reach one folder of Proton Drive: the folder Proton Drive's app keeps in sync, or a folder
+inside it, chosen in Postern's Tools pane with Touch ID. Postern never talks to Proton Drive's servers; the app does.
+Until a folder is chosen, apps do not see these tools. Every path starts from that folder, with folders separated by
+`/`; `..`, hidden names and links are refused. File names and contents are untrusted, like email.
+
+| Tool | Arguments | What it does |
+|---|---|---|
+| `drive_list_files` | `folder`, `depth` (1 to 5), `limit` | Lists files and folders with their size, date, and whether they are only in the cloud. |
+| `drive_search_files` | `name`, `extensions`, `folder`, `modified_since`, `limit` | Finds files by part of the name (case and accents ignored), type or date, newest first. |
+| `drive_read_file` | `path`, `max_chars` | Reads the text of a file in the sandboxed reader, as `read_attachment` does. A file only in the cloud is downloaded first. At most 17 MB. |
+| `drive_create_folder` | `path` | Creates a folder and any missing folder on the way. |
+| `drive_write_file` | `path`, `text` or `base64`, `rename_if_taken` | Writes a new file, at most 20 MB. A taken name gets a number (`Name 2.pdf`) unless `rename_if_taken` is false. Programs and scripts (`.app`, `.command`, `.sh`, `.pkg` and others) are refused. |
+| `drive_save_attachment` | `message_id`, `index`, `folder`, `name` | Saves an email's attachment in the folder, with a number if the name is taken. |
+| `drive_move` | `path`, `to_folder`, `new_name` | Moves or renames a file or folder. Never replaces anything. |
+| `drive_trash_files` | `paths` (1 to 100) | Opens a panel that lists every file, and moves them to the Trash only after Touch ID. |
+
 ## Refusals
 
 When Postern refuses, the client gets a code and a sentence it can repeat to you.

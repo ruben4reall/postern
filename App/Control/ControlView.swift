@@ -140,7 +140,7 @@ extension Tier {
     /// Purple for what only reads, writes or files; Proton's warning and danger for what leaves or is lost.
     var signal: Theme.Signal {
         switch self {
-        case .read, .organize, .draft: .accent
+        case .read, .organize, .draft, .drive: .accent
         case .send: .warning
         case .delete: .danger
         }
@@ -716,9 +716,40 @@ private struct ToolsPane: View {
         case .delete:
             Text("Each deletion waits for you on a panel that lists every message, and happens only after Touch ID. Erasing works only on messages already in Trash or Spam.")
                 .font(.system(size: 12)).foregroundStyle(Theme.textWeak).fixedSize(horizontal: false, vertical: true)
+        case .drive:
+            DriveFolderFooter(model: model)
         default:
             EmptyView()
         }
+    }
+}
+
+/// The folder the drive_ tools reach: chosen in the Finder's own panel, with Touch ID.
+private struct DriveFolderFooter: View {
+    @Bindable var model: ControlModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let folder = model.driveFolder {
+                HStack(spacing: 6) {
+                    Image(systemName: "folder.fill").foregroundStyle(Theme.interaction)
+                    Text(folder.lastPathComponent).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.text)
+                    Button("Show in Finder") { model.showDriveFolder() }.buttonStyle(.proton(.ghost))
+                    Button("Choose Another…") { Task { await model.chooseDriveFolder() } }.buttonStyle(.proton(.ghost))
+                    Button("Stop Sharing") { model.forgetDriveFolder() }.buttonStyle(.proton(.ghost))
+                }
+                if !DriveAccess.isSynced(folder) {
+                    Text("This folder is not in Proton Drive: files stay on this Mac.")
+                }
+            } else {
+                HStack(spacing: 6) {
+                    Text("Apps see the Drive tools once you choose a folder.")
+                    Button("Choose Folder…") { Task { await model.chooseDriveFolder() } }.buttonStyle(.proton(.ghost))
+                }
+            }
+            Text("Proton Drive's app keeps the folder in sync; Postern reads and writes files in it and never talks to Proton Drive itself. A file is never replaced, and each move to the Trash waits for you on a panel and Touch ID.")
+        }
+        .font(.system(size: 12)).foregroundStyle(Theme.textWeak).fixedSize(horizontal: false, vertical: true)
     }
 }
 

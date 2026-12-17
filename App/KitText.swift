@@ -66,6 +66,11 @@ enum KitText {
             }
         },
         { text in
+            count(text, #/move (\d+) files? to the Trash/#).map {
+                String(localized: "move \($0) files to the Trash", comment: "Touch ID: “Postern” is trying to …")
+            }
+        },
+        { text in
             count(text, #/send (\d+) emails?/#).map {
                 String(localized: "send \($0) emails", comment: "Touch ID: “Postern” is trying to …")
             }

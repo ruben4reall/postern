@@ -21,16 +21,19 @@ public actor Session {
     private let batchSpacing: Duration
     private let inlineWait: Duration
     private let board: BatchBoard
+    private let drive: @Sendable () -> (any DriveBackend)?
     private let provenance = Provenance()
 
     /// - Parameter readiness: returns why Postern cannot serve yet (not configured, paused), or nil when it can.
+    /// - Parameter drive: the Drive folder the user shared, or nil while there is none: the Drive tools stay hidden.
     public init(
         transport: any Transport, backend: any MailBackend, version: String,
         policy: @escaping @Sendable () -> Policy, readiness: @escaping @Sendable () -> PosternError? = { nil },
         onCall: @escaping @Sendable (ToolCallReport) -> Void = { _ in },
         desk: ApprovalDesk? = nil, ledger: (any SendLedger)? = nil,
         clientName: @escaping @Sendable () -> String = { "MCP client" }, board: BatchBoard? = nil,
-        batchSpacing: Duration = .seconds(2), inlineWait: Duration = .seconds(45)
+        batchSpacing: Duration = .seconds(2), inlineWait: Duration = .seconds(45),
+        drive: @escaping @Sendable () -> (any DriveBackend)? = { nil }
     ) {
         self.transport = transport
         self.backend = backend
@@ -43,6 +46,7 @@ public actor Session {
         self.batchSpacing = batchSpacing
         self.inlineWait = inlineWait
         self.board = board ?? BatchBoard()
+        self.drive = drive
         self.server = Server(
             name: Self.serverName, version: version, title: "Proton Mail (Postern)",
             instructions: ServerInstructions.text(for: policy()),
@@ -57,11 +61,12 @@ public actor Session {
         let onCall = self.onCall
         let context = SendContext(
             desk: desk, ledger: ledger, provenance: provenance, clientName: clientName, board: board, livePolicy: policy,
-            batchSpacing: batchSpacing, inlineWait: inlineWait
+            batchSpacing: batchSpacing, inlineWait: inlineWait, drive: drive
         )
+        let drive = self.drive
         await server.withMethodHandler(ListTools.self) { _ in
             guard readiness() == nil, !policy().paused else { return ListTools.Result(tools: []) }
-            return ListTools.Result(tools: ToolCatalog.tools(for: policy()))
+            return ListTools.Result(tools: ToolCatalog.tools(for: policy(), drive: drive() != nil))
         }
         await server.withMethodHandler(ListPrompts.self) { _ in
             guard readiness() == nil, !policy().paused else { return ListPrompts.Result(prompts: []) }
@@ -98,6 +103,7 @@ public actor Session {
         let livePolicy: @Sendable () -> Policy
         let batchSpacing: Duration
         let inlineWait: Duration
+        var drive: @Sendable () -> (any DriveBackend)? = { nil }
     }
 
     static func call(
@@ -137,6 +143,12 @@ public actor Session {
             case .delete:
                 guard let desk = send.desk else { throw PosternError(.policyDisabled, "\(tool.rawValue) is not available here.") }
                 return try await DeleteTools(backend: backend, policy: policy, desk: desk, client: send.clientName()).call(tool, arguments)
+            case .drive:
+                guard let folder = send.drive() else {
+                    throw PosternError(.notConfigured, "The user has not chosen a Drive folder in Postern yet, or Postern cannot reach it.")
+                }
+                return try await DriveTools(backend: backend, drive: folder, policy: policy, desk: send.desk, client: send.clientName())
+                    .call(tool, arguments)
             }
         } catch let error as PosternError {
             return failure(error)
@@ -178,7 +190,9 @@ public struct ToolCallReport: Sendable, Equatable {
                 items = list.count
             } else if case .array(let list)? = object["mailboxes"] {
                 items = list.count
-            } else if object["id"] != nil {
+            } else if case .array(let list)? = object["items"] {
+                items = list.count
+            } else if object["id"] != nil || object["item"] != nil {
                 items = 1
             }
         }

@@ -181,7 +181,7 @@ func describe(_ status: ControlWire.Status) {
         say("Account: \(status.account ?? "unknown") through Bridge (IMAP \(status.imapPort ?? 0), SMTP \(status.smtpPort ?? 0))")
     }
     if let problem = status.problem, status.configured { say("Problem: \(problem)") }
-    say(policy.paused ? "Paused: apps see no tool." : "Tools on: \(policy.enabledTools.count) of \(ToolID.switchable.count)")
+    say(policy.paused ? "Paused: apps see no tool." : "Tools on: \(policy.enabledTools.count) of \(ToolID.offeredHere.count)")
     say("Apps connected now: \(status.connectedApps.isEmpty ? "none" : status.connectedApps.joined(separator: ", "))")
     say("Sent through Postern: \(status.sendsLastHour) in the last hour (limit \(policy.sendsPerHour)), \(status.sendsLastDay) in the last day (limit \(policy.sendsPerDay))")
     if let hit = status.protonLimits.last {

@@ -56,6 +56,12 @@ Postern 2: one core for macOS, Linux and Windows, new tools and prompts, and a n
 - **Smaller fixes.** The relay forgets requests once answered, so a lost core answers only the ones still waiting; a
   request over 40 MB gets an error instead of silence; a policy written by a newer Postern keeps its switches; a
   deletion whose ids are all out of date says so instead of opening an empty panel; the SMTP handshake has a deadline.
+- **Your Proton Drive, through Postern (Mac).** A new Drive group of tools reaches one folder of Proton Drive: the
+  folder Proton Drive's app keeps in sync, or a folder inside it, chosen in the Tools pane with Touch ID. Apps list,
+  search and read files (in the sandboxed reader, like attachments), create folders, write new files, save an email's
+  attachment, move and rename. Nothing is ever replaced, programs and scripts are refused, links and hidden files are
+  never followed, and each move to the Trash waits for a panel that lists every file, then Touch ID. Postern never
+  talks to Proton Drive's servers. Until a folder is chosen, apps do not see these tools.
 - **Postern Dev, beside Postern.** `scripts/build-dev.sh` builds the same app under its own name, Keychain group,
   Mach services, launch agent, Downloads folder and client entry, with no update feed, so a new version can be tried
   on a Mac where Postern is in use without touching it. The entitlements now follow the bundle identifier.

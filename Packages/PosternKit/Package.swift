@@ -106,7 +106,7 @@ let package = Package(
             ]
         ),
         .testTarget(name: "PosternPolicyTests", dependencies: ["PosternPolicy", "PosternVault"]),
-        .testTarget(name: "PosternCoreTests", dependencies: ["PosternCore", "PosternServer", "PosternVault", "PosternApproval", "PosternModel", "PosternBridge"]),
+        .testTarget(name: "PosternCoreTests", dependencies: ["PosternCore", "PosternServer", "PosternVault", "PosternApproval", "PosternModel", "PosternBridge", "PosternMail"]),
         .testTarget(name: "PosternServerTests", dependencies: ["PosternServer", "PosternApproval", "PosternCompose", .product(name: "MCP", package: "swift-sdk"), .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux, .windows]))]),
     ],
     swiftLanguageModes: [.v6]

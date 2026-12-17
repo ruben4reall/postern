@@ -23,6 +23,8 @@ public enum VaultKey: String, CaseIterable, Sendable {
     case draftThreads = "draft-threads"
     /// Windows: the public key of the Windows Hello credential that signs every approval.
     case approvalKey = "approval-key"
+    /// Mac: the security-scoped bookmark of the Drive folder the user shared with Postern.
+    case driveFolder = "drive-folder"
 }
 
 public enum VaultError: Error, Equatable, Sendable {

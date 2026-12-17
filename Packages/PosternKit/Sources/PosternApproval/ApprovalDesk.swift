@@ -210,6 +210,9 @@ public protocol ApprovalPresenter: Sendable {
     /// `.send` means "delete"; `.saveAsDraft` is not offered.
     func presentDeletion(_ request: DeletionRequest, deadline: Date) async -> ApprovalIntent
     func presentBatch(_ request: BatchApprovalRequest, deadline: Date) async -> BatchIntent
+    /// Files of the shared Drive folder to move to the Trash. `.send` means "move them"; `.saveAsDraft` is not
+    /// offered. A system with no panel for it refuses (see the default in FileApproval.swift).
+    func presentFileDeletion(_ request: FileDeletionRequest, deadline: Date) async -> ApprovalIntent
 }
 
 /// Proof that the person at the Mac is the user (Touch ID or Apple Watch, the password only if allowed).
@@ -320,6 +323,30 @@ public actor ApprovalDesk {
             let reason = request.permanent ? "erase \(what) for good" : "move \(what) to Trash"
             guard await authenticator.confirm(reason: reason) else { return .notAuthenticated }
             return .approved(ApprovedDeletion(request))
+        case .reject(let reason)?:
+            return .rejected(reason: reason)
+        case .saveAsDraft?:
+            return .rejected(reason: nil)
+        case nil:
+            return .expired
+        }
+    }
+
+    /// Files of the shared Drive folder to move to the Trash: the panel lists each one, then Touch ID.
+    public func reviewFileDeletion(_ request: FileDeletionRequest) async -> FileDeletionOutcome {
+        await acquire()
+        defer { release() }
+        guard !request.items.isEmpty, request.digest == FileDeletionRequest.digest(request.items.map(\.path)) else {
+            return .rejected(reason: "Nothing to delete.")
+        }
+        let presenter = self.presenter
+        let intent = await choice { deadline in await presenter.presentFileDeletion(request, deadline: deadline) }
+        switch intent {
+        case .send?:
+            let count = request.items.count
+            let reason = count == 1 ? "move 1 file to the Trash" : "move \(count) files to the Trash"
+            guard await authenticator.confirm(reason: reason) else { return .notAuthenticated }
+            return .approved(ApprovedFileDeletion(request))
         case .reject(let reason)?:
             return .rejected(reason: reason)
         case .saveAsDraft?:

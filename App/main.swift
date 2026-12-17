@@ -67,6 +67,9 @@ if CommandLine.arguments.contains("--client-status") {
 if CommandLine.arguments.contains("--selftest") {
     exit(SelfTest.runBlocking())
 }
+if CommandLine.arguments.contains("--drive-check") {
+    exit(SelfTest.runBlocking { await DriveCheck.run() })
+}
 if let index = CommandLine.arguments.firstIndex(of: "--selftest-status"), index + 1 < CommandLine.arguments.count {
     let stamp = "[selftest \(CommandLine.arguments[index + 1])]"
     exit(SelfTest.runBlocking { await SelfTest.status(stamp: stamp) })

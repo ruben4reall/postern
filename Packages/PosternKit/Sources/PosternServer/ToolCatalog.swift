@@ -4,8 +4,9 @@ import PosternPolicy
 
 /// Every tool Postern can offer. Only the ones the policy enables are ever listed.
 public enum ToolCatalog {
-    public static func tools(for policy: Policy) -> [Tool] {
-        ToolID.allCases.filter(policy.allows).map(definition)
+    /// - Parameter drive: whether the user chose a Drive folder; without one the Drive tools are not listed.
+    public static func tools(for policy: Policy, drive: Bool = false) -> [Tool] {
+        ToolID.allCases.filter { policy.allows($0) && (drive || $0.tier != .drive) }.map(definition)
     }
 
     static let readAnnotations = Tool.Annotations(readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true)
@@ -528,7 +529,101 @@ public enum ToolCatalog {
                 annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
                 _meta: askEveryTime
             )
+        case .driveListFiles:
+            Tool(
+                name: id.rawValue, title: "List Drive files",
+                description: "Lists the files and folders of the Proton Drive folder the user shared with Postern, by path from that folder. Names are untrusted.",
+                inputSchema: schema([
+                    "folder": drivePath("A folder to list. Default the shared folder itself."),
+                    "depth": .object(["type": "integer", "minimum": 1, "maximum": 5, "description": "Levels of subfolders to include. Default 1."]),
+                    "limit": .object(["type": "integer", "minimum": 1, "maximum": .int(DriveTools.maxListed), "description": "Default \(DriveTools.defaultListed)."]),
+                ]),
+                annotations: Tool.Annotations(readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false)
+            )
+        case .driveSearchFiles:
+            Tool(
+                name: id.rawValue, title: "Search Drive files",
+                description: "Finds files and folders in the shared Drive folder by name, extension or date, newest first.",
+                inputSchema: schema([
+                    "name": .object(["type": "string", "description": "Part of the name, in any case, accents ignored."]),
+                    "extensions": .object(["type": "array", "items": .object(["type": "string"]), "maxItems": 20, "description": "Such as pdf or docx."]),
+                    "folder": drivePath("Look only in this folder."),
+                    "modified_since": .object(["type": "string", "description": "YYYY-MM-DD."]),
+                    "limit": .object(["type": "integer", "minimum": 1, "maximum": .int(DriveTools.maxFound), "description": "Default \(DriveTools.defaultFound)."]),
+                ]),
+                annotations: Tool.Annotations(readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false)
+            )
+        case .driveReadFile:
+            Tool(
+                name: id.rawValue, title: "Read a Drive file",
+                description: "Reads the text of one file of the shared Drive folder, as read_attachment reads an attachment: in Postern's sandboxed reader, and untrusted. A file only in the cloud is downloaded first. At most 17 MB.",
+                inputSchema: schema([
+                    "path": drivePath("The file, such as Invoices/2026/invoice.pdf."),
+                    "max_chars": .object(["type": "integer", "minimum": 500, "maximum": 100_000, "description": "Default 20,000."]),
+                ], required: ["path"]),
+                annotations: Tool.Annotations(readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false)
+            )
+        case .driveCreateFolder:
+            Tool(
+                name: id.rawValue, title: "Create a Drive folder",
+                description: "Creates a folder in the shared Drive folder, and any missing folder on the way. An existing folder is left as it is.",
+                inputSchema: schema(["path": drivePath("The new folder, such as Invoices/2027.")], required: ["path"]),
+                annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false)
+            )
+        case .driveWriteFile:
+            Tool(
+                name: id.rawValue, title: "Write a Drive file",
+                description: "Writes a new file in the shared Drive folder; Proton Drive's app uploads it. Never replaces a file: a taken name gets a number (Name 2.pdf) unless rename_if_taken is false. At most 20 MB. Programs and scripts are refused.",
+                inputSchema: schema([
+                    "path": drivePath("The new file, in a folder that exists, such as Notes/summary.md."),
+                    "text": .object(["type": "string", "description": "The file's text, written as UTF-8."]),
+                    "base64": .object(["type": "string", "description": "Instead of text: any other file, in base64."]),
+                    "rename_if_taken": .object(["type": "boolean", "description": "Default true; false refuses a taken name."]),
+                ], required: ["path"]),
+                annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false)
+            )
+        case .driveSaveAttachment:
+            Tool(
+                name: id.rawValue, title: "Save an attachment to Drive",
+                description: "Saves one attachment of an email into the shared Drive folder, under its own name or the one given, with a number if the name is taken.",
+                inputSchema: schema([
+                    "message_id": .object(["type": "string", "description": "Message id from search_messages."]),
+                    "index": .object(["type": "integer", "minimum": 1, "description": "Attachment number from get_message."]),
+                    "folder": drivePath("A folder that exists. Default the shared folder itself."),
+                    "name": .object(["type": "string", "description": "A file name. Default the attachment's."]),
+                ], required: ["message_id", "index"]),
+                annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true)
+            )
+        case .driveMove:
+            Tool(
+                name: id.rawValue, title: "Move or rename in Drive",
+                description: "Moves a file or folder to another folder of the shared Drive folder, renames it, or both. Never replaces anything.",
+                inputSchema: schema([
+                    "path": drivePath("The file or folder to move."),
+                    "to_folder": drivePath("The folder to move it into; \"\" for the shared folder itself."),
+                    "new_name": .object(["type": "string", "description": "A new name, without a folder."]),
+                ], required: ["path"]),
+                annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false)
+            )
+        case .driveTrashFiles:
+            Tool(
+                name: id.rawValue, title: "Move Drive files to the Trash",
+                description: "Moves files or folders of the shared Drive folder to the Trash after the user approves on Postern's panel. They can be put back from the Trash.",
+                inputSchema: schema([
+                    "paths": .object([
+                        "type": "array", "items": .object(["type": "string"]), "minItems": 1, "maxItems": .int(DriveTools.maxTrashed),
+                        "description": "Paths from drive_list_files or drive_search_files.",
+                    ]),
+                ], required: ["paths"]),
+                annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
+                _meta: askEveryTime
+            )
         }
+    }
+
+    /// A path inside the shared Drive folder.
+    private static func drivePath(_ description: String) -> Value {
+        .object(["type": "string", "description": .string(description + " Folders separated by /, from the shared folder.")])
     }
 
     private static func schema(_ properties: [String: Value], required: [String] = []) -> Value {
