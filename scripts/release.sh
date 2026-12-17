@@ -106,6 +106,10 @@ xcodebuild -exportArchive -archivePath "$WORK/Postern.xcarchive" -exportPath "$W
   || { tail -n 40 "$WORK/export.log" >&2; exit 1; }
 APP="$WORK/export/Postern.app"
 check_signed "$APP"
+[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = "ch.rubencatalao.postern" ] \
+  || fail "the exported app is not ch.rubencatalao.postern: a Postern Dev build is never released"
+codesign -d --entitlements - "$APP" 2>/dev/null | grep -q "postern-dev" \
+  && fail "the exported app carries Postern Dev's groups"
 codesign -d --entitlements - "$APP" 2>/dev/null | grep -q "keychain-access-groups" \
   || fail "the exported app has no Keychain access group: the provisioning profile is missing"
 # Updates: the production feed, the key the feed is checked against, and what a sandboxed app needs to install.

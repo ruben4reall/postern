@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let host = NSHostingController(rootView: ControlView(model: control))
             host.sceneBridgingOptions = [.toolbars, .title]
             let window = NSWindow(contentViewController: host)
-            window.title = "Postern"
+            window.title = PosternVariant.appName
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.toolbarStyle = .unified
             window.isReleasedWhenClosed = false
@@ -173,11 +173,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func updateStatusItem() {
         let shows = UserDefaults.standard.bool(forKey: Self.showsMenuBarIconKey)
         if shows, statusItem == nil {
-            let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+            let item = NSStatusBar.system.statusItem(
+                withLength: PosternVariant.isDevelopment ? NSStatusItem.variableLength : NSStatusItem.squareLength
+            )
             let image = NSImage(named: "MenuBarIcon")
             image?.isTemplate = true
-            image?.accessibilityDescription = "Postern"
+            image?.accessibilityDescription = PosternVariant.appName
             item.button?.image = image
+            if PosternVariant.isDevelopment {
+                // Never mistaken for the Postern in use: the development copy says so next to its icon.
+                item.button?.title = "DEV"
+                item.button?.imagePosition = .imageLeading
+            }
             let menu = NSMenu()
             menu.delegate = self
             item.menu = menu

@@ -121,9 +121,8 @@ connection makes on the other side all carry the developer's team identifier. To
 replace `D8HG34L8XK` with your team identifier in:
 
 - `project.yml` (`DEVELOPMENT_TEAM`)
-- `Shared/XPCProtocols.swift` (service names and `teamRequirement`)
-- `App/LaunchAgents/ch.rubencatalao.postern.core.plist` (Mach services)
-- `App/CoreState.swift` (`accessGroup`)
+- `Shared/PosternVariant.swift` (`team`: the service names, the Keychain group and `teamRequirement` follow it)
+- `App/LaunchAgents/ch.rubencatalao.postern.core.plist` and `ch.rubencatalao.postern-dev.core.plist` (Mach services)
 
 and the bundle identifiers in `project.yml` if you want to keep your build apart from a released Postern. Then:
 
@@ -135,6 +134,11 @@ scripts/build.sh
 `scripts/build.sh` generates the Xcode project, builds a Debug version at background priority, installs it in
 `~/Applications` and registers the launch agent. The data protection Keychain needs a provisioning profile, which
 Xcode creates when you sign in with your Apple account (`-allowProvisioningUpdates`).
+
+`scripts/build-dev.sh` builds Postern Dev from `project-dev.yml` instead: the same app under its own bundle
+identifier, Keychain group, Mach services, launch agent, `~/Downloads/Postern Dev` folder and client entry
+(`proton-mail-postern-dev`), with no update feed and "DEV" in the menu bar. It never stops or replaces an installed
+Postern, so a change can be tried on a Mac where Postern is in use.
 
 `scripts/render-ui.sh <folder>` draws every pane and panel, light and dark, with sample data, to PNG files without
 putting anything on screen or needing screen recording. The images in `docs/assets` come from it.

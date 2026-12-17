@@ -29,7 +29,7 @@ struct ControlView: View {
                 if model.configured { detail } else { WelcomePane(model: model) }
             }
             .background(Theme.canvas)
-            .navigationTitle(model.configured ? model.pane.title : "Postern")
+            .navigationTitle(model.configured ? model.pane.title : PosternVariant.appName)
             .navigationSubtitle(model.statusLine)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -91,7 +91,7 @@ struct ControlSnapshot: View {
             Sidebar(model: model).frame(width: 250).background(Theme.sidebar)
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(model.configured ? model.pane.title : "Postern").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                    Text(model.configured ? model.pane.title : PosternVariant.appName).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
                     Text(model.statusLine).font(.system(size: 12)).foregroundStyle(Theme.textWeak)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 12)
@@ -160,7 +160,7 @@ private struct Sidebar: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 8) {
                     PosternMark().fill(.white).frame(width: 18, height: 18)
-                    Text(verbatim: "Postern").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.sidebarText)
+                    Text(verbatim: PosternVariant.appName).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.sidebarText)
                 }
                 .padding(.horizontal, 12)
                 .frame(height: 44, alignment: .leading)

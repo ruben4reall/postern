@@ -119,9 +119,15 @@ public enum ClientConfiguratorError: Error, Equatable {
 /// into these files. Pure functions over the file's bytes; reading and writing belong to the caller.
 public enum ClientConfigurator {
     /// The name apps list Postern under: what people search for is Proton Mail.
-    public static let serverName = "proton-mail-postern"
+    nonisolated(unsafe) public private(set) static var serverName = "proton-mail-postern"
     /// The names Postern used before 0.2.0. An entry under one of them is Postern's, and connecting again renames it.
-    public static let formerNames = ["postern"]
+    nonisolated(unsafe) public private(set) static var formerNames = ["postern"]
+
+    /// A development copy lists itself under its own name and leaves every entry of the Postern in use alone.
+    public static func useDevelopmentNames() {
+        serverName = "proton-mail-postern-dev"
+        formerNames = []
+    }
     static var allNames: [String] { [serverName] + formerNames }
 
     public static func status(of data: Data?, kind: ClientKind, relayPath: String) -> ConnectionStatus {
@@ -190,7 +196,7 @@ public enum ClientConfigurator {
     // MARK: TOML (Codex)
 
     private static func section(_ name: String) -> String { "[mcp_servers.\(name)]" }
-    private static let section = section(serverName)
+    private static var section: String { section(serverName) }
 
     private static func connectingTOML(_ data: Data?, relayPath: String) -> Data {
         var lines = data.map { String(decoding: $0, as: UTF8.self) }?.components(separatedBy: "\n") ?? []

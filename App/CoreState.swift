@@ -5,7 +5,7 @@ import PosternVault
 
 /// The Mac's core: the shared `CoreState` with the Keychain, the XPC reader, the panels and Touch ID.
 extension CoreState {
-    static let accessGroup = "D8HG34L8XK.ch.rubencatalao.postern"
+    static let accessGroup = PosternVariant.group
 
     static let shared = CoreState(platform: CorePlatform(
         vault: KeychainVault(accessGroup: accessGroup),
@@ -13,7 +13,7 @@ extension CoreState {
         presenter: PanelPresenter(),
         authenticator: PolicyAuthenticator(),
         supportFolder: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Postern", isDirectory: true),
+            .appendingPathComponent(PosternVariant.appName, isDirectory: true),
         version: Bundle.main.shortVersion,
         storeClosedMessage: "Postern cannot read its settings while the Mac is locked: macOS keeps the Keychain closed until someone unlocks it. Unlock the Mac, then try again."
     ))

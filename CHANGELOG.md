@@ -56,6 +56,9 @@ Postern 2: one core for macOS, Linux and Windows, new tools and prompts, and a n
 - **Smaller fixes.** The relay forgets requests once answered, so a lost core answers only the ones still waiting; a
   request over 40 MB gets an error instead of silence; a policy written by a newer Postern keeps its switches; a
   deletion whose ids are all out of date says so instead of opening an empty panel; the SMTP handshake has a deadline.
+- **Postern Dev, beside Postern.** `scripts/build-dev.sh` builds the same app under its own name, Keychain group,
+  Mach services, launch agent, Downloads folder and client entry, with no update feed, so a new version can be tried
+  on a Mac where Postern is in use without touching it. The entitlements now follow the bundle identifier.
 
 ## 0.3.0 (2026-11-11)
 
