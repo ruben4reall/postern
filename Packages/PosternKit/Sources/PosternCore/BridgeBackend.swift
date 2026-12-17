@@ -448,6 +448,10 @@ public final class BridgeBackend: MailBackend, Sendable {
             PosternError(.sendRefused, "Proton refused this email (\(reply.prefix(200))). It was not sent.")
         case .commandFailed(let reply) where reply.hasPrefix("SMTP 4"):
             PosternError(.bridgeUnreachable, "Proton asked to try again later (\(reply.prefix(200))). It was not sent.")
+        case .stuck:
+            PosternError(.bridgeUnreachable, "Proton Mail Bridge has stopped answering: it accepts connections but never finishes the login. Quit Bridge and open it again, then try again in a minute. Nothing was changed.")
+        case .changeInterrupted:
+            PosternError(.bridgeUnreachable, "The connection to Bridge broke during the change, so it may be done in part. Postern did not try again on its own: search again to see where the messages are before repeating it.")
         case .sendInterrupted:
             PosternError(.sendUncertain, "The connection to Bridge broke while the email was handed over, so it may have left. Check Sent before sending it again.")
         case .notBridge, .starttlsRefused, .tlsFailed, .commandFailed:

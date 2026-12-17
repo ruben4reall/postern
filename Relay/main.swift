@@ -13,19 +13,44 @@ func write(_ data: Data) {
     }
 }
 
-/// Answers a request the client is waiting for when the app cannot be reached, so the client shows a reason.
+/// The requests the client is still waiting for, so that each gets an answer with a reason when the app cannot be
+/// reached. A request leaves the list when its answer goes out: answering it twice would break JSON-RPC, and a long
+/// session would otherwise keep every id it ever sent.
 final class PendingRequests: @unchecked Sendable {
     private let lock = NSLock()
-    private var ids: [Any] = []
+    private var ids: [String: Any] = [:]
 
+    /// The same key for the number 7 and the string "7" would mix up two requests, so the type is part of it.
+    private static func key(_ id: Any) -> String? {
+        switch id {
+        case let text as String: "s:" + text
+        case let number as NSNumber: "n:" + number.stringValue
+        default: nil
+        }
+    }
+
+    private static func object(_ line: Data) -> [String: Any]? {
+        try? JSONSerialization.jsonObject(with: line) as? [String: Any]
+    }
+
+    /// A request on its way to the app.
     func note(_ line: Data) {
-        guard let object = try? JSONSerialization.jsonObject(with: line) as? [String: Any],
-              object["method"] != nil, let id = object["id"] else { return }
-        lock.withLock { ids.append(id) }
+        guard let object = Self.object(line), object["method"] != nil, let id = object["id"], let key = Self.key(id) else { return }
+        lock.withLock { ids[key] = id }
+    }
+
+    /// A line from the app: when it answers a request, that request is no longer pending.
+    func answered(_ line: Data) {
+        guard let object = Self.object(line), object["method"] == nil, let id = object["id"], let key = Self.key(id) else { return }
+        _ = lock.withLock { ids.removeValue(forKey: key) }
     }
 
     func failAll(_ message: String) {
-        let pending = lock.withLock { ids }
+        let pending = lock.withLock { () -> [Any] in
+            let values = Array(ids.values)
+            ids.removeAll()
+            return values
+        }
         for id in pending {
             let error: [String: Any] = ["jsonrpc": "2.0", "id": id, "error": ["code": -32000, "message": message]]
             if let data = try? JSONSerialization.data(withJSONObject: error) { write(data) }
@@ -34,7 +59,10 @@ final class PendingRequests: @unchecked Sendable {
 }
 
 final class Receiver: NSObject, RelayXPC {
-    func receive(_ message: Data) { write(message) }
+    func receive(_ message: Data) {
+        pending.answered(message)
+        write(message)
+    }
 }
 
 func parentName() -> String {

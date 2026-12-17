@@ -30,6 +30,15 @@ public actor IMAPConnection {
     private var router: ResponseRouter?
     private var nextTag = 0
     private var mailboxCache: [String: BridgeMailbox] = [:]
+    /// Whether the operation running now has sent a command that changes mail. `BridgeClient` replays an
+    /// operation after a broken connection only when it has not.
+    public private(set) var sentChange = false
+    /// When the last mailbox was created. Bridge 3.27.2 froze on a CREATE sent while it applied the label events
+    /// of the ones just before (17.12.2026, a dozen in four seconds): creations keep a pause between them.
+    private var lastCreate: ContinuousClock.Instant?
+    static let createSpacing: Duration = .seconds(2)
+    /// How long a login may take before Bridge is taken as frozen. Tests shorten it.
+    nonisolated(unsafe) static var loginTimeout: TimeAmount = .seconds(30)
 
     public init(endpoint: BridgeEndpoint, pin: CertificatePin, credentials: BridgeCredentials) {
         self.endpoint = endpoint
@@ -86,7 +95,13 @@ public actor IMAPConnection {
                 }.get()
                 try await withDeadline(channel, seconds: 10, handshake)
             }
-            let login = try await send(.login(username: credentials.username, password: credentials.password))
+            let login: CommandResult
+            do {
+                login = try await send(.login(username: credentials.username, password: credentials.password), timeout: Self.loginTimeout)
+            } catch BridgeError.timeout {
+                // Bridge greeted us and took the login, then said nothing for 30 seconds: it is frozen.
+                throw BridgeError.stuck
+            }
             guard login.isOK else { throw BridgeError.authenticationFailed }
         } catch {
             await close()
@@ -200,6 +215,28 @@ public actor IMAPConnection {
 
     // MARK: Plumbing
 
+    /// Starts an operation: nothing it does has changed mail yet.
+    public func beginOperation() { sentChange = false }
+
+    /// Waits until the pause after the last creation is over, then counts this one.
+    func paceCreation() async {
+        if let lastCreate {
+            let ready = lastCreate + Self.createSpacing
+            if ready > ContinuousClock.now { try? await Task.sleep(until: ready, clock: .continuous) }
+        }
+        lastCreate = ContinuousClock.now
+    }
+
+    /// Commands after which a replay could move, flag, erase or create something twice.
+    static func changesMail(_ command: Command) -> Bool {
+        switch command {
+        case .uidMove, .move, .uidStore, .store, .uidExpunge, .expunge, .create, .delete, .rename, .uidCopy, .copy:
+            true
+        default:
+            false
+        }
+    }
+
     func sendCommand(_ command: Command, timeout: TimeAmount = .seconds(30)) async throws -> CommandResult {
         try await send(command, timeout: timeout)
     }
@@ -207,6 +244,7 @@ public actor IMAPConnection {
     /// APPEND is a stream of parts under one tag; the client handler waits for Bridge's continuation request.
     func sendAppend(to mailbox: MailboxName, parts: [CommandStreamPart]) async throws -> CommandResult {
         guard let channel, let router else { throw BridgeError.unreachable }
+        sentChange = true
         nextTag += 1
         let tag = "P\(nextTag)"
         let promise = channel.eventLoop.makePromise(of: CommandResult.self)
@@ -228,6 +266,7 @@ public actor IMAPConnection {
 
     private func send(on channel: any Channel, _ command: Command, timeout: TimeAmount) async throws -> CommandResult {
         guard let router else { throw BridgeError.unreachable }
+        if Self.changesMail(command) { sentChange = true }
         nextTag += 1
         let tag = "P\(nextTag)"
         let promise = channel.eventLoop.makePromise(of: CommandResult.self)

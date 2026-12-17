@@ -71,6 +71,14 @@ public enum BridgeError: Error, Equatable, Sendable {
     case tooLarge
     /// The connection broke after the message was handed to Bridge, before Bridge said it took it: it may have left.
     case sendInterrupted
+    /// Bridge took the connection but never answered the login: its IMAP side is frozen, as seen on 17.12.2026 with
+    /// Bridge 3.27.2, where one CREATE never finished and every later login waited behind it. Only a restart of
+    /// Bridge clears it, so Postern says so instead of opening more sessions that would wait too.
+    case stuck
+    /// The connection broke after a command that changes mail was sent: it may have been applied in part. Postern
+    /// never replays such an operation on its own, since a move into Trash from a view Bridge has not updated yet
+    /// erases the message for good.
+    case changeInterrupted
 }
 
 extension BridgeError {

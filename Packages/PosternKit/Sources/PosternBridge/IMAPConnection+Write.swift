@@ -41,6 +41,7 @@ extension IMAPConnection {
     /// Creates `Folders/...` or `Labels/...`, encoding non-ASCII names the way IMAP requires.
     public func create(path components: [String]) async throws -> BridgeMailbox {
         guard let first = components.first else { throw BridgeError.commandFailed("Empty mailbox name") }
+        await paceCreation()
         var path = try MailboxPath.makeRootMailbox(displayName: first, pathSeparator: "/")
         for component in components.dropFirst() { path = try path.makeSubMailbox(displayName: component) }
         let reply = try await sendCommand(.create(path.name, []))

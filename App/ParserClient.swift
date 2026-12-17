@@ -13,8 +13,8 @@ final class ParserClient: MessageReading, @unchecked Sendable {
                 let fresh = NSXPCConnection(serviceName: PosternXPC.parserService)
                 fresh.setCodeSigningRequirement(PosternXPC.teamRequirement)
                 fresh.remoteObjectInterface = NSXPCInterface(with: ParserXPC.self)
-                fresh.invalidationHandler = { [weak self] in self?.reset() }
-                fresh.interruptionHandler = { [weak self] in self?.reset() }
+                fresh.invalidationHandler = { [weak self, weak fresh] in self?.reset(fresh) }
+                fresh.interruptionHandler = { [weak self, weak fresh] in self?.reset(fresh) }
                 fresh.resume()
                 connection = fresh
             }
@@ -22,7 +22,22 @@ final class ParserClient: MessageReading, @unchecked Sendable {
         }
     }
 
-    private func reset() { lock.withLock { connection = nil } }
+    /// Forgets `ended` if it is still the current connection: the handler of an old connection must not drop a newer one.
+    private func reset(_ ended: NSXPCConnection?) {
+        lock.withLock { if connection === ended || ended == nil { connection = nil } }
+    }
+
+    /// A request took too long. Its connection may still be busy with it, and the service answers one message at a
+    /// time on a connection, so the next request goes to a fresh one; the service ends the stuck reading itself
+    /// (`ParserService/main.swift`).
+    func abandon() {
+        let stale = lock.withLock { () -> NSXPCConnection? in
+            let current = connection
+            connection = nil
+            return current
+        }
+        stale?.invalidate()
+    }
 
     func sanitize(_ raw: Data, maxChars: Int) async throws -> SanitizedMessage {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<SanitizedMessage, any Error>) in
@@ -38,7 +53,12 @@ final class ParserClient: MessageReading, @unchecked Sendable {
                 }
                 if once.claim() { continuation.resume(returning: message) }
             }
-            DispatchQueue.global().asyncAfter(deadline: .now() + 20) { fail("Reading this message took too long.") }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 20) { [weak self] in
+                if once.claim() {
+                    self?.abandon()
+                    continuation.resume(throwing: PosternError(.parseFailed, "Reading this message took too long."))
+                }
+            }
         }
     }
 }
@@ -58,7 +78,12 @@ extension ParserClient {
                 }
                 if once.claim() { continuation.resume(returning: (data, filename, mimeType)) }
             }
-            DispatchQueue.global().asyncAfter(deadline: .now() + 30) { fail("Reading this attachment took too long.") }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 30) { [weak self] in
+                if once.claim() {
+                    self?.abandon()
+                    continuation.resume(throwing: PosternError(.parseFailed, "Reading this attachment took too long."))
+                }
+            }
         }
     }
 }
@@ -79,7 +104,12 @@ extension ParserClient {
                 if once.claim() { continuation.resume(returning: content) }
             }
             // Recognizing the text of ten scanned pages takes a while.
-            DispatchQueue.global().asyncAfter(deadline: .now() + 90) { fail("Reading this attachment took too long.") }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 90) { [weak self] in
+                if once.claim() {
+                    self?.abandon()
+                    continuation.resume(throwing: PosternError(.parseFailed, "Reading this attachment took too long."))
+                }
+            }
         }
     }
 }

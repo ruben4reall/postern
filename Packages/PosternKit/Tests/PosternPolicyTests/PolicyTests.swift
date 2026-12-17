@@ -22,6 +22,15 @@ import PosternVault
         #expect(!Policy.readOnly.isHidden("All Mail"))
     }
 
+    /// A policy saved by a newer Postern, with a tool this one does not know, keeps everything else.
+    @Test func aToolFromANewerVersionDoesNotWipeThePolicy() throws {
+        let json = #"{"enabledTools":["list_mailboxes","drive_read_file_from_the_future"],"hiddenMailboxes":["Folders/Private"],"paused":false,"sendsPerHour":20}"#
+        let policy = try JSONDecoder().decode(Policy.self, from: Data(json.utf8))
+        #expect(policy.enabledTools == [.listMailboxes])
+        #expect(policy.hiddenMailboxes == ["Folders/Private"])
+        #expect(policy.sendsPerHour == 20)
+    }
+
     @Test func storeRoundTripsAndFailsClosed() throws {
         let vault = MemoryVault()
         let store = PolicyStore(vault: vault)

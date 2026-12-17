@@ -32,7 +32,13 @@ struct TestCertificate {
 
 /// Speaks just enough IMAP to test how Postern opens a session, and records every line it received in clear.
 final class FakeIMAPServer: @unchecked Sendable {
-    enum Behavior { case normal, refuseStartTLS }
+    enum Behavior {
+        case normal, refuseStartTLS
+        /// Applies a MOVE, then drops the connection before answering it: Bridge restarting mid-command.
+        case dropOnMove
+        /// Never answers LOGIN, like Bridge 3.27.2 frozen behind a CREATE that never finished.
+        case hangOnLogin
+    }
 
     private let lock = NSLock()
     private var _plainLines: [String] = []
@@ -143,6 +149,8 @@ final class FakeIMAPServer: @unchecked Sendable {
                 try? context.pipeline.syncOperations.addHandler(tls, position: .first)
                 encrypted = true
             case "LOGIN":
+                server.store.record("LOGIN")
+                if server.behavior == .hangOnLogin { return }
                 send(context, "\(tag) OK LOGIN completed")
             case "LIST":
                 for name in server.store.mailboxNames {
@@ -210,6 +218,10 @@ final class FakeIMAPServer: @unchecked Sendable {
                     guard let index = store.index(ofUID: uid, in: selected) else { continue }
                     sources.append(uid)
                     targets.append(store.move(index: index, from: selected, to: destination))
+                }
+                if server.behavior == .dropOnMove {
+                    context.close(promise: nil)
+                    return
                 }
                 if !sources.isEmpty {
                     let list = { (values: [UInt32]) in values.map(String.init).joined(separator: ",") }
