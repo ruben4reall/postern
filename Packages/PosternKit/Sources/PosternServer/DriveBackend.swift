@@ -5,7 +5,7 @@ import PosternModel
 
 /// A file or folder of the Drive folder the user shared with Postern, by its path from that folder.
 public struct DriveEntry: Sendable, Equatable {
-    /// Folders separated by `/`, such as `Factures/2026/Swisscom.pdf`. Empty for the shared folder itself.
+    /// Folders separated by `/`, such as `Invoices/2026/Phone bill.pdf`. Empty for the shared folder itself.
     public let path: String
     public let isFolder: Bool
     public let size: Int?

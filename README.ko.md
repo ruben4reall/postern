@@ -39,7 +39,7 @@
   <a href="#linux">Linux</a> ·
   <a href="#windows-미리보기">Windows</a> ·
   <a href="https://getpostern.vercel.app/ko/">웹사이트</a> ·
-  <a href="docs/tools.md">34개 도구 전체</a> ·
+  <a href="docs/tools.md">44개 도구 전체</a> ·
   <a href="#자주-묻는-질문">자주 묻는 질문</a>
 </p>
 
@@ -50,7 +50,7 @@
   </picture>
 </p>
 
-**Postern**은 무료 오픈 소스 **Proton Mail용 MCP 서버**입니다. [Proton Mail Bridge](https://proton.me/mail/bridge)를 통해 사용자의 컴퓨터에서 AI 어시스턴트를 Proton Mail에 연결하며, 메일을 검색하고, 읽고, 요약하고, 정리하고, 초안을 쓰고, 답장하고, 전달하고, 보내는 34개의 도구를 제공합니다. 첨부 파일도 지원하며, `/triage_inbox`와 `/find_invoices` 같은 바로 쓸 수 있는 프롬프트도 여섯 개 있습니다. **macOS**, **Linux**, 그리고 미리보기로 **Windows**에서 실행됩니다.
+**Postern**은 무료 오픈 소스 **Proton Mail용 MCP 서버**입니다. [Proton Mail Bridge](https://proton.me/mail/bridge)를 통해 사용자의 컴퓨터에서 AI 어시스턴트를 Proton Mail에 연결하며, 메일을 검색하고, 읽고, 요약하고, 정리하고, 초안을 쓰고, 답장하고, 전달하고, 보내는 34개의 도구를 제공합니다. 첨부 파일도 지원하며, `/triage_inbox`와 `/find_invoices` 같은 바로 쓸 수 있는 프롬프트도 여섯 개 있습니다. **macOS**, **Linux**, 그리고 미리보기로 **Windows**에서 실행됩니다. Mac에서는 도구 10개가 더 있어 **Proton Drive**의 폴더 하나에 접근합니다.
 
 Postern이 다른 점은 AI 앱 자체를 용의자로 취급한다는 것입니다. 각 권한은 사용자가 직접 켜고, 모르는 사람이 보낸 메일에 숨겨진 텍스트는 모델이 읽기 전에 제거되며, 나가는 모든 메일은 먼저 Postern 윈도우에서, 그다음에는 사용자의 지문, 얼굴 또는 암호를 기다립니다.
 
@@ -59,6 +59,7 @@ Postern은 스위스 발레주에서 만들어집니다. Proton Mail도 스위�
 ## Postern 2의 새로운 기능
 
 - **Linux와 Windows.** 하나의 코어, 세 가지 시스템. Linux에서는 GTK 앱, 데스크톱 키링, polkit 승인(암호 또는 지문), 격리된 메시지 리더, `.deb` 및 `.rpm` 패키지, 완전한 명령줄을 제공합니다. 미리보기인 Windows에서는 Windows Hello 승인, DPAPI, AppContainer 안의 리더를 제공합니다.
+- **Mac에서 Proton Drive.** Touch ID로 고른 Drive 폴더 하나에 도구 10개로 접근합니다. 파일 목록 보기, 검색, 읽기, 새 파일 쓰기, 첨부 파일 저장, 다운로드 폴더와의 복사, 이동, 이름 바꾸기, 그리고 Drive 파일을 메일에 첨부하기까지 할 수 있습니다. 파일을 덮어쓰는 일은 없고, 휴지통으로 옮길 때는 승인을 기다립니다. Postern은 Proton Drive 앱이 동기화하는 폴더만 다루며, Proton Drive 서버와는 직접 통신하지 않습니다.
 - **빠른 시작.** 읽기 전용, 어시스턴트, 전체 중에서 고르면 도구 모음이 한 단계, 승인 한 번으로 켜집니다.
 - **답장과 전달을 초안으로.** `draft_reply`와 `draft_forward`는 대화의 맥락을 유지합니다. Proton은 초안의 스레드 헤더를 버리지만, Postern은 초안이 전송될 때 이를 되살려 넣습니다.
 - **더 빠르게 읽고, 더 빠르게 정리.** `get_messages`는 한 번의 호출로 메시지 10개를 읽고, `search_messages`는 `mailbox: "*"`로 모든 메일함을 한꺼번에 검색하며, `top_senders`는 받은편지함을 가득 채우는 뉴스레터를 찾아냅니다.
@@ -89,6 +90,8 @@ Postern을 연결한 뒤에는 평소 말하듯이 앱에 요청하세요. Poste
 | “받은편지함을 가득 채우는 뉴스레터는 뭐야? 상위 5곳에서 한 달 넘은 메일을 모두 보관해 줘.” | 읽기, 정리 |
 | “Anna에게 목요일 괜찮다고 답장하고, 서명한 계약서를 첨부해 줘.” | 보내기: 윈도우가 열리면 확인하고 승인합니다 |
 | “jobs.csv에 있는 회사마다 내 이력서와 그 회사에 맞춰 쓴 자기소개서를 보내 줘.” | 초안, 보내기: 윈도우 하나, 승인 한 번 |
+| “이번 달 메일에 첨부된 청구서를 내 Drive의 청구서/2026 폴더에 저장해 줘.” | 읽기, Drive(Mac) |
+| “jobs.csv에 있는 회사마다 내 이력서와, Drive의 자기소개서 폴더에 있는 그 회사용 자기소개서를 보내 줘.” | Drive, 초안, 보내기: 윈도우 하나, 승인 한 번 |
 
 또는 Claude Code에서 `/triage_inbox`나 `/find_invoices`처럼 슬래시 명령으로 프롬프트를 입력할 수도 있습니다.
 
@@ -117,6 +120,7 @@ LM Studio 같은 앱에서 로컬 모델을 사용하면, 메일이 컴퓨터 �
 - **숨겨진 텍스트 제거.** 서른 가지가 넘는 방식으로 HTML이나 CSS에 숨긴 텍스트, 보이지 않는 Unicode 문자, 원격 이미지는 모델이 메시지를 읽기 전에 제거되며, 모든 메시지에는 신뢰할 수 없음 표시가 붙습니다.
 - **첨부 파일을 더는 잊지 않습니다.** “첨부합니다”, “please find attached”, “ci-joint”, “anbei”, “in allegato”라고 쓰여 있는데 파일이 없는 메일은 사용자에게 도달하기 전에 거부되며, 11개 언어를 지원합니다.
 - **무엇이든 첨부.** 전용 보낼 파일 폴더에 있는 파일, AI가 직접 작성한 파일(CSV, 요약), 받은 메일의 첨부 파일을 붙일 수 있습니다.
+- **내 Proton Drive(Mac).** Touch ID로 폴더 하나를 공유합니다. 앱은 격리된 리더에서 그 파일을 나열하고 검색하고 읽으며, 첨부 파일을 저장하고, 파일을 메일로 보냅니다. 아무것도 덮어쓰지 않고, 어떤 링크도 폴더 밖으로 이어지지 않으며, 휴지통은 당신의 승인을 기다립니다.
 - **5,000통의 편지 병합.** 템플릿이나 스프레드시트 하나로 행마다 각자의 파일이 붙은 초안을 하나씩 만들고, 윈도우 하나, 승인 한 번으로 보냅니다. 일괄 발송은 설정한 한도 안에서 일정한 속도로 나가며, 재시동해도 유지됩니다.
 - **별칭 지원.** 허용한 Proton 주소와 별칭으로 보낼 수 있습니다.
 - **저장도, 추적도 없습니다.** 메일 사본도, 분석도, 서버도 없습니다. Postern은 컴퓨터의 Bridge와만 통신합니다.
@@ -201,7 +205,7 @@ Linux에서는 명령이 `/usr/bin/postern-mcp`입니다.
 
 ## 앱이 할 수 있는 일
 
-34개의 도구가 5단계로 나뉩니다. 도구마다 스위치가 있고, 모든 스위치는 꺼진 상태로 시작합니다. 도구를 켜려면 본인임을 증명해야 하고, 끄는 것은 즉시 적용되며, 연결된 앱에도 바로 반영됩니다.
+44개의 도구가 6단계로 나뉩니다. 도구마다 스위치가 있고, 모든 스위치는 꺼진 상태로 시작합니다. 도구를 켜려면 본인임을 증명해야 하고, 끄는 것은 즉시 적용되며, 연결된 앱에도 바로 반영됩니다.
 
 | 단계 | 도구 | 동작 |
 |---|---|---|
@@ -210,6 +214,12 @@ Linux에서는 명령이 `/usr/bin/postern-mcp`입니다.
 | **초안** | `create_draft`, `create_drafts`, `update_draft`, `delete_draft`, `draft_reply`, `draft_forward` | 초안은 임시 보관함에 남고, 아무것도 전송되지 않습니다. 답장은 원래 대화에 남습니다. `create_drafts`는 템플릿이나 스프레드시트로 최대 5,000개의 초안을 작성합니다. |
 | **보내기** | `send_message`, `reply_to_message`, `forward_message`, `send_draft`, `send_drafts` | 모든 메일은 윈도우에서 기다립니다. 최대 5,000개 초안의 일괄 발송도 승인 한 번이면 되고, 그 뒤 설정한 한도 안에서 나갑니다(기본값은 시간당 10통, 하루 30통, 최대 300통과 1,000통까지). |
 | **삭제** | `trash_messages`, `delete_permanently` | 삭제할 때마다 각 메시지가 나열되고 승인이 필요합니다. 영구 삭제는 이미 휴지통이나 스팸에 있는 메시지에만 가능합니다. |
+| **Drive**(Mac) | `drive_list_files`, `drive_search_files`, `drive_read_file`, `drive_export_file`, `drive_create_folder`, `drive_write_file`, `drive_import_file`, `drive_save_attachment`, `drive_move`, `drive_trash_files` | Touch ID로 고른 Proton Drive 폴더 하나. 폴더를 고르기 전에는 앱에 이 도구들이 보이지 않습니다. 파일은 격리된 리더에서 읽고, 읽기가 켜져 있으면 메일에 Drive 파일을 첨부할 수 있습니다. 아무것도 덮어쓰지 않으며, 프로그램과 스크립트는 거부하고, 링크와 숨김 파일은 따라가지 않습니다. 휴지통으로 옮길 때는 모든 파일을 보여 주고 승인을 받아야 합니다. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/approval-drive-dark.png">
+  <img src="docs/assets/approval-drive-light.png" alt="Mac에서 본 Postern 승인 패널: 앱이 공유된 Drive 폴더의 파일 3개를 휴지통으로 옮기려 하며, 각 파일의 크기와 날짜가 나옵니다" width="620">
+</picture>
 
 모든 도구, 모든 인수, 그리고 여섯 개의 프롬프트는 [docs/tools.md](docs/tools.md)에 있습니다.
 
@@ -225,6 +235,7 @@ Linux에서는 명령이 `/usr/bin/postern-mcp`입니다.
 | 앱이 같은 메일을 두 번 보냄 | 각 메일의 상태는 나가기 전에 기록되며, 같은 메일은 10분 동안 거부됩니다. |
 | 어떤 프로그램이 Bridge로 위장함 | Postern은 설정할 때 Bridge의 인증서를 고정하며, 연결이 암호화되기 전에는 절대 암호를 보내지 않습니다. |
 | 구성 파일에서 Bridge 암호가 도난당함 | 앱 설정에는 경로만 들어갈 뿐, 비밀은 들어가지 않습니다. 암호는 시스템의 비밀 저장소에 보관됩니다. |
+| 앱이 공유한 Drive 폴더 밖으로 나가려 함 | 모든 경로를 그 폴더와 대조합니다. `..`, 링크, 하드 링크, 숨김 이름은 거부합니다. Postern은 Touch ID로 허락한 접근 권한으로 폴더를 붙잡고 있어서, 어떤 앱도 다른 곳을 가리키게 할 수 없습니다. |
 
 Postern은 메일 사본을 보관하지 않습니다. 활동 로그에는 어떤 앱이 언제 어떤 도구를 호출했는지만 기록되고, 메일 내용은 절대 기록되지 않으며, 각 항목은 바로 앞 항목과 사슬처럼 이어져 있습니다. 분석도, 원격 측정도 없습니다. 전체 위협 모델은 [docs/threat-model.md](docs/threat-model.md)에 있습니다.
 
@@ -238,6 +249,7 @@ Postern은 메일 사본을 보관하지 않습니다. 활동 로그에는 어�
 | 비밀 정보 | 키체인, Postern의 접근 그룹 | 데스크톱 키링(Secret Service) | DPAPI, 사용자 계정 |
 | 메시지 리더 | 권한 없는 샌드박스 | seccomp, Landlock, 자원 제한 | AppContainer, 작업 제한 |
 | PDF와 스캔을 텍스트로 | 지원 | 아직 미지원 | 아직 미지원 |
+| Proton Drive | 폴더 하나, Proton Drive 앱을 통해 | 아직 미지원 | 아직 미지원 |
 | 앱 | SwiftUI | GTK 4와 libadwaita | 현재는 명령줄만, 앱은 곧 제공 |
 
 한 가지 경계가 달라집니다. Linux와 Windows에서는 사용자 권한으로 실행되는 프로그램이 Bridge의 것을 포함해 사용자의 다른 프로그램의 비밀 정보를 읽을 수 있습니다. 그곳에서 Postern은 모르는 사람이 보낸 메일과 MCP를 통해 움직이는 앱으로부터는 보호하지만, 사용자 권한으로 임의의 프로그램을 실행하는 앱으로부터는 보호하지 못합니다. AI 앱은 샌드박스를 켠 채로 실행하세요. 자세한 내용은 [위협 모델](docs/threat-model.md#linux-and-windows)에 설명되어 있습니다.
@@ -287,6 +299,12 @@ Proton Mail Bridge와 Postern을 설치하고, Postern을 설정한 다음, Clau
 </details>
 
 <details>
+<summary><strong>Proton Drive에도 접근할 수 있나요?</strong></summary>
+
+Mac에서는 됩니다. Proton Drive 앱을 설치한 다음, Postern의 도구 화면에서 Touch ID로 폴더 하나를 고르세요. 앱은 그 파일을 나열, 검색, 읽기하고, 새 파일을 쓰고, 첨부 파일을 저장하고, 옮기고, 이름을 바꾸고, 메일로 보낼 수 있습니다. 휴지통으로 옮기는 일은 승인을 기다립니다. Postern은 Proton Drive 앱이 동기화하는 폴더를 다룰 뿐, Proton Drive 서버와 직접 통신하지 않습니다. Linux와 Windows는 아직 지원하지 않습니다.
+</details>
+
+<details>
 <summary><strong>Postern이 내 Proton 암호를 볼 수 있나요?</strong></summary>
 
 아니요. Postern은 Proton Mail Bridge가 메일 앱용으로 만든 암호를 사용하며, 이 암호는 시스템의 비밀 저장소에 보관됩니다. 앱의 설정이나 AI에 전달되는 일은 절대 없습니다.
@@ -326,6 +344,7 @@ flowchart LR
     relay -- "XPC (Mac), Unix 소켓 (Linux),<br>명명된 파이프 (Windows)" --> core["Postern 코어<br>정책, 승인, 비밀 정보"]
     core -- "메시지마다 프로세스 하나" --> parser["메시지 리더<br>격리: 네트워크 없음,<br>파일 없음, 비밀 없음"]
     core -- "TLS, 고정된 인증서" --> bridge["Proton Mail Bridge"]
+    core -- "고른 폴더 하나(Mac)" --> drive["Proton Drive 폴더<br>앱이 동기화"]
     you(("사용자")) -- "Touch ID, polkit,<br>Windows Hello" --> core
 ```
 

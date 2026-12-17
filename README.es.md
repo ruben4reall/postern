@@ -41,7 +41,7 @@ desaparece hasta que lo apruebas.</strong></p>
   <a href="#linux">Linux</a> ·
   <a href="#windows-versión-preliminar">Windows</a> ·
   <a href="https://getpostern.vercel.app/es/">Sitio web</a> ·
-  <a href="docs/tools.md">Las 34 herramientas</a> ·
+  <a href="docs/tools.md">Las 44 herramientas</a> ·
   <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
 </p>
 
@@ -57,6 +57,7 @@ Proton Mail a través de [Proton Mail Bridge](https://proton.me/mail/bridge), en
 herramientas para buscar, leer, resumir, organizar, redactar, responder, reenviar y enviar correo, adjuntos incluidos, y
 seis prompts listos para usar como `/triage_inbox` y `/find_invoices`. Funciona en **macOS**, **Linux** y, en versión
 preliminar, **Windows**.
+En el Mac, diez herramientas más llegan a una carpeta de tu **Proton Drive**.
 
 Lo que lo distingue: Postern trata a la propia app de IA como sospechosa. Tú activas cada permiso, el texto oculto en
 el correo de un desconocido se elimina antes de que lo lea ningún modelo, y cada correo que sale te espera primero en la
@@ -69,6 +70,11 @@ Postern se desarrolla en Suiza, en el cantón del Valais. Proton Mail también e
 - **Linux y Windows.** Un solo núcleo, tres sistemas. En Linux: una app GTK, el llavero del escritorio, aprobaciones con
   polkit (contraseña o huella), un lector de mensajes aislado, paquetes `.deb` y `.rpm` y una línea de comandos
   completa. En Windows, en versión preliminar: aprobaciones con Windows Hello, DPAPI y un lector en un AppContainer.
+- **Proton Drive, en el Mac.** Diez herramientas llegan a una carpeta de tu Drive, elegida con Touch ID: listar,
+  buscar y leer archivos, escribir otros nuevos, guardar ahí archivos adjuntos, copiar archivos desde y hacia
+  Descargas, mover, renombrar y adjuntar archivos del Drive a un correo. Nada se reemplaza nunca, y la Papelera
+  espera tu aprobación. Postern trabaja sobre la carpeta que sincroniza la app de Proton Drive, nunca con los
+  servidores de Proton Drive.
 - **Inicio rápido.** Solo lectura, Asistente o Completo: un conjunto de herramientas en un solo paso, con una sola
   aprobación.
 - **Respuestas y reenvíos como borradores.** `draft_reply` y `draft_forward` mantienen la conversación: Proton descarta
@@ -108,6 +114,8 @@ Una vez conectado Postern, pídeselo a tu app con tus palabras. Postern funciona
 | «¿Qué boletines llenan mi bandeja de entrada? Archiva todo lo de hace más de un mes de los cinco primeros». | Leer, Organizar |
 | «Responde a Anna que el jueves me va bien y adjunta el contrato firmado». | Enviar: se abre la ventana, lo revisas, lo apruebas |
 | «Envía mi CV y una carta escrita para cada empresa de jobs.csv». | Borradores, Enviar: una sola ventana, una sola aprobación |
+| «Guarda en mi Drive, en Facturas/2026, las facturas adjuntas a los correos de este mes». | Leer, Drive (Mac) |
+| «Envía a cada empresa de jobs.csv mi CV y su propia carta, de la carpeta Cartas de mi Drive». | Drive, Borradores, Enviar: una sola ventana, una sola aprobación |
 
 O escribe un prompt como comando con barra, por ejemplo `/triage_inbox` o `/find_invoices` en Claude Code.
 
@@ -147,6 +155,9 @@ propósito, así que usa sus apps de escritorio o Codex.
   «in allegato» y no lleva ningún archivo se rechaza antes de llegar a ti, en once idiomas.
 - **Adjunta lo que quieras.** Archivos de una carpeta de salida dedicada, archivos que la propia IA escribe (un CSV, un
   resumen) o los adjuntos de un correo que recibiste.
+- **Tu Proton Drive (Mac).** Comparte una carpeta con Touch ID. Las apps listan, buscan y leen sus archivos en el
+  lector aislado, guardan ahí archivos adjuntos y envían sus archivos por correo. Nada se reemplaza, ningún enlace
+  lleva fuera de la carpeta, y la Papelera te espera.
 - **Combinación de correspondencia para 5000 correos.** Una plantilla o una hoja de cálculo, un borrador por fila con
   sus propios archivos, una sola ventana, una sola aprobación. El lote sale a un ritmo constante dentro de tus límites y
   sobrevive a un reinicio.
@@ -254,7 +265,7 @@ envía el resto a un ritmo constante.
 
 ## Qué pueden hacer las apps
 
-34 herramientas en cinco niveles. Cada herramienta tiene su propio interruptor, y todos empiezan desactivados. Activar
+44 herramientas en seis niveles. Cada herramienta tiene su propio interruptor, y todos empiezan desactivados. Activar
 una herramienta pide una prueba de que eres tú; desactivarla es inmediato, y las apps conectadas ven el cambio al
 instante.
 
@@ -265,6 +276,12 @@ instante.
 | **Borradores** | `create_draft`, `create_drafts`, `update_draft`, `delete_draft`, `draft_reply`, `draft_forward` | Los borradores se quedan en Borradores. No se envía nada. Las respuestas se quedan en su conversación. `create_drafts` escribe hasta 5000 a partir de una plantilla o una hoja de cálculo. |
 | **Enviar** | `send_message`, `reply_to_message`, `forward_message`, `send_draft`, `send_drafts` | Cada correo te espera en la ventana. Un lote de hasta 5000 borradores necesita una sola aprobación y luego sale dentro de tus límites (10 por hora y 30 al día por defecto, hasta 300 y 1000). |
 | **Eliminar** | `trash_messages`, `delete_permanently` | Cada eliminación muestra cada mensaje y necesita tu aprobación. El borrado definitivo solo funciona con mensajes que ya están en la Papelera o en Spam. |
+| **Drive** (Mac) | `drive_list_files`, `drive_search_files`, `drive_read_file`, `drive_export_file`, `drive_create_folder`, `drive_write_file`, `drive_import_file`, `drive_save_attachment`, `drive_move`, `drive_trash_files` | Una carpeta de Proton Drive, elegida con Touch ID; las apps solo ven estas herramientas una vez elegida. Los archivos se leen en el lector aislado y, con la lectura activada, un correo puede llevar archivos del Drive. Nada se reemplaza nunca, los programas y scripts se rechazan, los enlaces y archivos ocultos nunca se siguen. Cada envío a la Papelera muestra cada archivo y necesita tu aprobación. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/approval-drive-dark.png">
+  <img src="docs/assets/approval-drive-light.png" alt="El panel de aprobación de Postern en un Mac: una app pide mover a la Papelera tres archivos de la carpeta compartida del Drive, cada uno con su tamaño y su fecha" width="620">
+</picture>
 
 Cada herramienta, cada argumento y los seis prompts están en [docs/tools.md](docs/tools.md).
 
@@ -280,6 +297,7 @@ Cada herramienta, cada argumento y los seis prompts están en [docs/tools.md](do
 | Una app envía dos veces el mismo correo | El estado de cada correo se guarda antes de que salga; el mismo correo se rechaza durante diez minutos. |
 | Un programa se hace pasar por Bridge | Postern fija el certificado de Bridge durante la configuración y nunca envía tu contraseña antes de que la conexión esté cifrada. |
 | Te roban la contraseña de Bridge de un archivo de configuración | Los ajustes de las apps contienen una ruta, nunca un secreto. La contraseña vive en el almacén de secretos de tu sistema. |
+| Una app va más allá de la carpeta del Drive que compartiste | Cada ruta se comprueba contra esa carpeta: `..`, los enlaces, los enlaces duros y los nombres ocultos se rechazan. Postern mantiene la carpeta mediante el acceso que diste con Touch ID, así que ninguna app puede apuntarla a otro sitio. |
 
 Postern no guarda ninguna copia de tu correo. Su registro de actividad anota qué app llamó a qué herramienta y cuándo,
 nunca lo que dice tu correo, con cada entrada encadenada a la anterior. Sin analítica, sin telemetría. El modelo de
@@ -295,6 +313,7 @@ El núcleo es el mismo código en todos los sistemas. Lo que aporta el sistema c
 | Secretos | Llavero, grupo de acceso de Postern | Llavero del escritorio (Secret Service) | DPAPI, tu cuenta |
 | Lector de mensajes | Sandbox sin ningún permiso | seccomp, Landlock, límites | AppContainer, límites de trabajo |
 | PDF y escaneos como texto | Sí | Todavía no | Todavía no |
+| Proton Drive | Una carpeta, mediante la app de Proton Drive | Todavía no | Todavía no |
 | App | SwiftUI | GTK 4 y libadwaita | Línea de comandos por ahora, app en camino |
 
 Una línea se desplaza: en Linux y Windows, los programas que se ejecutan como tú pueden leer los secretos de tus otros
@@ -360,6 +379,16 @@ lo lee: oculta los buzones que quieras dejar fuera de su alcance.
 </details>
 
 <details>
+<summary><strong>¿Puede acceder a Proton Drive?</strong></summary>
+
+En el Mac, sí. Instala la app de Proton Drive y elige una carpeta en el panel Herramientas de Postern con Touch ID.
+Las apps pueden listar, buscar y leer sus archivos, escribir otros nuevos, guardar ahí archivos adjuntos, moverlos,
+renombrarlos y enviarlos por correo; mover archivos a la Papelera espera tu aprobación. Postern trabaja sobre la
+carpeta que sincroniza la app de Proton Drive y nunca habla por sí mismo con los servidores de Proton Drive. Todavía
+no en Linux ni en Windows.
+</details>
+
+<details>
 <summary><strong>¿Ve Postern mi contraseña de Proton?</strong></summary>
 
 No. Usa la contraseña que Proton Mail Bridge genera para las apps de correo, guardada en el almacén de secretos de tu
@@ -405,6 +434,7 @@ flowchart LR
     relay -- "XPC (Mac), socket Unix (Linux),<br>canal con nombre (Windows)" --> core["Núcleo de Postern<br>política, aprobaciones, secretos"]
     core -- "un proceso por mensaje" --> parser["Lector de mensajes<br>aislado: sin red,<br>sin archivos, sin secretos"]
     core -- "TLS, certificado fijado" --> bridge["Proton Mail Bridge"]
+    core -- "una carpeta elegida (Mac)" --> drive["Carpeta de Proton Drive<br>sincronizada por su app"]
     you(("Tú")) -- "Touch ID, polkit,<br>Windows Hello" --> core
 ```
 

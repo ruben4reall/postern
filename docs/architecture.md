@@ -102,6 +102,15 @@ decodes mail itself.
 5. You choose Send, then pass Touch ID. The desk returns an `ApprovedMessage` bound to the message's SHA-256.
 6. The SMTP client sends exactly those bytes. Bcc recipients get the email but never appear in its headers.
 
+## The Drive (Mac)
+
+`DriveAccess`, in the app, keeps the folder you chose as a security-scoped bookmark in the Keychain and opens it for
+the core. `DriveFolder`, in PosternCore, does the file work: it checks every path part by part, reads a file away from
+the sessions' threads and hands its bytes to the parser for text, writes with `O_EXCL`, and copies files between the
+folder and `~/Downloads/Postern`. The ten tools live in `PosternServer/DriveTools.swift` and appear only once a folder
+is chosen. Moving files to the Trash goes through the desk, with a panel of its own, like deleting mail. Proton
+Drive's app syncs the folder; Postern never talks to Proton Drive's servers.
+
 ## Code layout
 
 The app targets live at the root (`App`, `ParserService`, `Relay`, `Shared`). Everything testable lives in the Swift

@@ -105,9 +105,9 @@ enum SetupSnapshots {
             title = kind == "erase" ? String(localized: "Approve Erasing") : String(localized: "Approve Trash")
         case "drive":
             let items = [
-                FileItem(path: "Factures/2025/Swisscom novembre.pdf", isFolder: false, size: 184_320, modified: Date(timeIntervalSince1970: 1_792_051_200)),
-                FileItem(path: "Factures/2025/Swisscom novembre 2.pdf", isFolder: false, size: 184_320, modified: Date(timeIntervalSince1970: 1_792_137_600)),
-                FileItem(path: "Brouillons anciens", isFolder: true, size: nil, modified: Date(timeIntervalSince1970: 1_791_878_400)),
+                FileItem(path: "Invoices/2025/Phone bill November.pdf", isFolder: false, size: 184_320, modified: Date(timeIntervalSince1970: 1_792_051_200)),
+                FileItem(path: "Invoices/2025/Phone bill November 2.pdf", isFolder: false, size: 184_320, modified: Date(timeIntervalSince1970: 1_792_137_600)),
+                FileItem(path: "Old drafts", isFolder: true, size: nil, modified: Date(timeIntervalSince1970: 1_791_878_400)),
             ]
             let request = FileDeletionRequest(tool: "drive_trash_files", client: "Claude Code", folder: "Documents", items: items)
             rootView = AnyView(FileDeletionView(request: request, deadline: Date().addingTimeInterval(97)) { _ in })
