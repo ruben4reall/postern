@@ -44,8 +44,10 @@ public enum ToolID: String, Codable, Sendable, CaseIterable {
     case driveListFiles = "drive_list_files"
     case driveSearchFiles = "drive_search_files"
     case driveReadFile = "drive_read_file"
+    case driveExportFile = "drive_export_file"
     case driveCreateFolder = "drive_create_folder"
     case driveWriteFile = "drive_write_file"
+    case driveImportFile = "drive_import_file"
     case driveSaveAttachment = "drive_save_attachment"
     case driveMove = "drive_move"
     case driveTrashFiles = "drive_trash_files"
@@ -59,8 +61,8 @@ public enum ToolID: String, Codable, Sendable, CaseIterable {
         case .createDraft, .createDrafts, .updateDraft, .deleteDraft, .draftReply, .draftForward, .listOutbox, .batchStatus: .draft
         case .sendMessage, .replyToMessage, .forwardMessage, .sendDraft, .sendDrafts, .cancelBatch: .send
         case .trashMessages, .deletePermanently: .delete
-        case .driveListFiles, .driveSearchFiles, .driveReadFile, .driveCreateFolder, .driveWriteFile, .driveSaveAttachment,
-             .driveMove, .driveTrashFiles: .drive
+        case .driveListFiles, .driveSearchFiles, .driveReadFile, .driveExportFile, .driveCreateFolder, .driveWriteFile,
+             .driveImportFile, .driveSaveAttachment, .driveMove, .driveTrashFiles: .drive
         }
     }
 

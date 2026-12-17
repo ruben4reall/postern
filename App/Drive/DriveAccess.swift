@@ -25,16 +25,26 @@ final class DriveAccess: @unchecked Sendable {
         }
     }
 
-    /// Where Proton Drive's app keeps its folder, when it is installed: the place the chooser opens first.
+    /// Where Proton Drive's app keeps its folder, when it is installed: the place the chooser opens first. Postern
+    /// is sandboxed, so its own home is its container: the real one holds CloudStorage. The sandbox may not let
+    /// Postern list it; the chooser can still open there.
     static var suggestedFolder: URL? {
-        let storage = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/CloudStorage")
+        let storage = ClientConnector.realHome.appendingPathComponent("Library/CloudStorage", isDirectory: true)
         let found = (try? FileManager.default.contentsOfDirectory(at: storage, includingPropertiesForKeys: nil)) ?? []
-        return found.first { $0.lastPathComponent.hasPrefix("ProtonDrive") } ?? FileManager.default.homeDirectoryForCurrentUser
+        return found.first { isProtonDrive($0.lastPathComponent) } ?? storage
+    }
+
+    /// The folder macOS makes for Proton Drive's app in CloudStorage, such as `ProtonDrive-name@proton.me-folder`.
+    static func isProtonDrive(_ name: String) -> Bool {
+        name.replacingOccurrences(of: " ", with: "").lowercased().hasPrefix("protondrive")
     }
 
     /// Whether a folder is inside the one Proton Drive's app keeps in sync, so files written there reach the Drive.
     static func isSynced(_ url: URL) -> Bool {
-        url.standardizedFileURL.path.contains("/Library/CloudStorage/ProtonDrive")
+        let parts = url.standardizedFileURL.pathComponents
+        guard let index = parts.lastIndex(of: "CloudStorage"), index > 0, parts[index - 1] == "Library",
+              index + 1 < parts.count else { return false }
+        return isProtonDrive(parts[index + 1])
     }
 
     /// Keeps the folder the user picked in the chooser, which this process may reach until it quits.

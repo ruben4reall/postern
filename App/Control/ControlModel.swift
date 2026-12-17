@@ -537,7 +537,11 @@ struct ToolCopy {
         case .driveReadFile:
             ToolCopy(title: String(localized: "Read Drive files"), verb: String(localized: "read the files in your Drive folder", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
                      allows: String(localized: "Read the text of PDFs, scans, photos of documents, spreadsheets and text files in that folder, in Postern's sandboxed reader."),
-                     risk: String(localized: "Apps read what those files say."))
+                     risk: String(localized: "Apps read what those files say, and can attach them to an email that waits for your approval."))
+        case .driveExportFile:
+            ToolCopy(title: String(localized: "Copy Drive files to Downloads"), verb: String(localized: "copy files from your Drive to Downloads", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Copy a file of the Drive folder into Downloads › Postern on this Mac, marked as downloaded from the internet. Up to 20 MB; programs and scripts are refused."),
+                     risk: String(localized: "Copies of your Drive files land on this Mac."))
         case .driveCreateFolder:
             ToolCopy(title: String(localized: "Create Drive folders"), verb: String(localized: "create folders in your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
                      allows: String(localized: "Create folders inside the Drive folder you chose."),
@@ -546,6 +550,10 @@ struct ToolCopy {
             ToolCopy(title: String(localized: "Write Drive files"), verb: String(localized: "write files in your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
                      allows: String(localized: "Write new files, up to 20 MB, that Proton Drive uploads. A file is never replaced, and programs and scripts are refused."),
                      risk: String(localized: "New files appear in your Drive, written by an app."))
+        case .driveImportFile:
+            ToolCopy(title: String(localized: "Copy outbox files to Drive"), verb: String(localized: "copy files from the outbox to your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Copy a file you put in Downloads › Postern › Outbox into the Drive folder, with a number if the name is taken."),
+                     risk: String(localized: "Files from your Mac appear in your Drive."))
         case .driveSaveAttachment:
             ToolCopy(title: String(localized: "Save attachments to Drive"), verb: String(localized: "save attachments to your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
                      allows: String(localized: "Save an attachment of your mail into the Drive folder, with a number if the name is taken."),

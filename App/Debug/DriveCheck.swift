@@ -1,6 +1,7 @@
 #if DEBUG
 import AppKit
 import Foundation
+import PosternCompose
 import PosternCore
 import PosternModel
 import PosternServer
@@ -54,6 +55,27 @@ enum DriveCheck {
             let listed = Set(try drive.list("", depth: 5, limit: 100).items.map(\.path))
             check(listed == ["Factures", "Factures/2026", "Factures/2026/facture.pdf", "Factures/2026/note 2.txt",
                              "Factures/2026/note.txt", "Factures/liste 2026.csv"], "lists the folder, links left out")
+
+            let attached = try await drive.attachment("Factures/2026/facture.pdf")
+            check(attached.filename == "facture.pdf" && attached.mimeType == "application/pdf", "attaches a file as it is")
+
+            // Downloads › Postern and its outbox: what the check puts there, it removes.
+            let exported = try await drive.export("Factures/2026/facture.pdf")
+            defer { try? FileManager.default.removeItem(atPath: exported.path) }
+            let marked = try? URL(fileURLWithPath: exported.path).resourceValues(forKeys: [.quarantinePropertiesKey]).quarantineProperties
+            check(FileManager.default.fileExists(atPath: exported.path) && marked != nil, "copies a file to Downloads, marked as downloaded")
+            let outboxName = "Drive check \(UUID().uuidString.prefix(8)).txt"
+            let outboxFile = PosternFolders.outbox.appendingPathComponent(outboxName)
+            try Data("depuis l'outbox".utf8).write(to: outboxFile)
+            defer { try? FileManager.default.removeItem(at: outboxFile) }
+            let imported = try drive.importFromOutbox(outboxName, toFolder: "Factures")
+            check(imported.path == "Factures/\(outboxName)", "copies an outbox file into the folder")
+
+            check(DriveAccess.isSynced(URL(fileURLWithPath: "/Users/a/Library/CloudStorage/ProtonDrive-a@proton.me-folder/Docs")),
+                  "knows Proton Drive's folder")
+            check(DriveAccess.isSynced(URL(fileURLWithPath: "/Users/a/Library/CloudStorage/Proton Drive")), "knows it with a space")
+            check(!DriveAccess.isSynced(URL(fileURLWithPath: "/Users/a/Library/CloudStorage/GoogleDrive-a@gmail.com")), "not another drive")
+            check(!DriveAccess.isSynced(URL(fileURLWithPath: "/Users/a/Documents/ProtonDrive")), "not a folder elsewhere")
         } catch {
             check(false, "unexpected error: \(error)")
         }

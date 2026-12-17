@@ -4,6 +4,7 @@
 import Darwin
 import Foundation
 import PosternApproval
+import PosternCompose
 import PosternModel
 import PosternServer
 import UniformTypeIdentifiers
@@ -158,21 +159,7 @@ public final class DriveFolder: DriveBackend, @unchecked Sendable {
     }
 
     public func read(_ path: String, maxChars: Int) async throws -> (entry: DriveEntry, content: AttachmentContent) {
-        let parts = try Self.parts(path)
-        guard !parts.isEmpty else { throw PosternError(.invalidArgument, "path names a file, such as Factures/2026/facture.pdf.") }
-        let url = try url(parts, .existing)
-        guard let item = entry(url, path: Self.joined(parts)), !item.isFolder else {
-            throw PosternError(.invalidArgument, "\(path) is a folder; drive_list_files lists it.")
-        }
-        // A file only in the cloud is downloaded by Proton Drive's app while open() waits: off Swift's own threads,
-        // and within two minutes.
-        let data = try await ReaderCall.run(seconds: 120, timeoutMessage: "\(item.name) took too long to come down from Proton Drive.") {
-            try await withCheckedThrowingContinuation { continuation in
-                DispatchQueue.global(qos: .userInitiated).async {
-                    continuation.resume(with: Result { try Self.readPlainFile(url, name: item.path) })
-                }
-            }
-        }
+        let (item, data) = try await bytes(path, limit: Self.maxReadBytes, limitText: "17 MB, which Postern reads at most")
         let mimeType = Self.mimeType(of: item.name)
         // The file is read like an attachment, in the sandboxed reader: a PDF or an image crafted against PDFKit or
         // ImageIO never runs in the core.
@@ -181,6 +168,41 @@ public final class DriveFolder: DriveBackend, @unchecked Sendable {
         }
         content.filename = item.name
         return (item, content)
+    }
+
+    public func attachment(_ path: String) async throws -> OutgoingAttachment {
+        let (item, data) = try await bytes(path, limit: OutgoingMessage.maxAttachmentBytes, limitText: "20 MB, the most an email carries")
+        do {
+            return try OutgoingAttachment.make(filename: item.name, data: data)
+        } catch {
+            throw PosternError(.invalidArgument, "\(item.path) cannot be attached: its name is not one an email can carry.")
+        }
+    }
+
+    public func export(_ path: String) async throws -> SavedAttachment {
+        let parts = try Self.parts(path)
+        if let name = parts.last { try Self.refuseProgram(name, "copy") }
+        let (item, data) = try await bytes(path, limit: Self.maxWriteBytes, limitText: "20 MB, which Postern copies at most")
+        return try PosternFolders.save(data, suggestedName: item.name, mimeType: Self.mimeType(of: item.name))
+    }
+
+    /// The bytes of a file, read off Swift's own threads: a file only in the cloud is downloaded by Proton Drive's
+    /// app while open() waits, within two minutes.
+    private func bytes(_ path: String, limit: Int, limitText: String) async throws -> (DriveEntry, Data) {
+        let parts = try Self.parts(path)
+        guard !parts.isEmpty else { throw PosternError(.invalidArgument, "path names a file, such as Factures/2026/facture.pdf.") }
+        let url = try url(parts, .existing)
+        guard let item = entry(url, path: Self.joined(parts)), !item.isFolder else {
+            throw PosternError(.invalidArgument, "\(path) is a folder; drive_list_files lists it.")
+        }
+        let data = try await ReaderCall.run(seconds: 120, timeoutMessage: "\(item.name) took too long to come down from Proton Drive.") {
+            try await withCheckedThrowingContinuation { continuation in
+                DispatchQueue.global(qos: .userInitiated).async {
+                    continuation.resume(with: Result { try Self.readPlainFile(url, name: item.path, limit: limit, limitText: limitText) })
+                }
+            }
+        }
+        return (item, data)
     }
 
     /// One file as the only attachment of a message, which is what the sandboxed reader reads.
@@ -211,16 +233,17 @@ public final class DriveFolder: DriveBackend, @unchecked Sendable {
         }
     }
 
-    /// A regular file opened without following a link, within the size Postern reads.
-    static func readPlainFile(_ url: URL, name: String) throws -> Data {
+    /// A regular file with a single name, opened without following a link: neither a link swapped in after the
+    /// checks nor a hard link to a file outside the folder is read.
+    static func readPlainFile(_ url: URL, name: String, limit: Int, limitText: String) throws -> Data {
         let descriptor = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
         guard descriptor >= 0 else { throw PosternError(.notFound, "\(name) could not be opened.") }
         let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
         var info = stat()
-        guard fstat(descriptor, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG else {
+        guard fstat(descriptor, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG, info.st_nlink == 1 else {
             throw PosternError(.invalidArgument, "\(name) is not a plain file.")
         }
-        guard Int(info.st_size) <= maxReadBytes else { throw PosternError(.tooLarge, "\(name) is larger than 17 MB, which Postern reads at most.") }
+        guard Int(info.st_size) <= limit else { throw PosternError(.tooLarge, "\(name) is larger than \(limitText).") }
         guard let data = try? handle.readToEnd() else { throw PosternError(.invalidArgument, "\(name) could not be read.") }
         return data
     }
@@ -256,9 +279,7 @@ public final class DriveFolder: DriveBackend, @unchecked Sendable {
         var parts = try Self.parts(path)
         guard let name = parts.last else { throw PosternError(.invalidArgument, "path names the new file, such as Factures/2026/facture.pdf.") }
         let ext = (name as NSString).pathExtension.lowercased()
-        guard !Self.blockedExtensions.contains(ext) else {
-            throw PosternError(.invalidArgument, "Postern does not write .\(ext) files: the Mac could run them on a double-click.")
-        }
+        try Self.refuseProgram(name, "write")
         guard data.count <= Self.maxWriteBytes else { throw PosternError(.tooLarge, "A file Postern writes is at most 20 MB.") }
         if numbered {
             let base = (name as NSString).deletingPathExtension
@@ -286,6 +307,19 @@ public final class DriveFolder: DriveBackend, @unchecked Sendable {
         PosternFolders.markDownloaded(target)
         guard let written = entry(target, path: Self.joined(parts)) else { throw PosternError(.notFound, "The new file could not be read back.") }
         return written
+    }
+
+    public func importFromOutbox(_ name: String, toFolder folder: String) throws -> DriveEntry {
+        let file = try PosternFolders.outboxFile(named: name)
+        return try write(file.data, to: Self.joined(try Self.parts(folder) + [PosternFolders.safeName(file.filename)]), numbered: true)
+    }
+
+    /// Files the Mac runs or opens as a program on a double-click: Postern neither writes nor copies them.
+    static func refuseProgram(_ name: String, _ verb: String) throws {
+        let ext = (name as NSString).pathExtension.lowercased()
+        guard !blockedExtensions.contains(ext) else {
+            throw PosternError(.invalidArgument, "Postern does not \(verb) .\(ext) files: the Mac could run them on a double-click.")
+        }
     }
 
     public func move(_ path: String, toFolder folder: String?, newName: String?) throws -> DriveEntry {

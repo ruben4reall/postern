@@ -138,7 +138,7 @@ public actor Session {
                 return try await SendTools(
                     backend: backend, policy: policy, desk: desk, ledger: ledger, provenance: send.provenance,
                     client: send.clientName(), board: send.board, livePolicy: send.livePolicy,
-                    batchSpacing: send.batchSpacing, inlineWait: send.inlineWait
+                    batchSpacing: send.batchSpacing, inlineWait: send.inlineWait, drive: send.drive()
                 ).call(tool, arguments)
             case .delete:
                 guard let desk = send.desk else { throw PosternError(.policyDisabled, "\(tool.rawValue) is not available here.") }

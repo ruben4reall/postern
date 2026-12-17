@@ -8172,66 +8172,66 @@
         }
       }
     },
-    "Apps read what those files say." : {
+    "Apps read what those files say, and can attach them to an email that waits for your approval." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps lesen, was in diesen Dateien steht."
+            "value" : "Apps lesen, was in diesen Dateien steht, und können sie an eine E-Mail anhängen, die auf deine Bestätigung wartet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las apps leen lo que dicen esos archivos."
+            "value" : "Las apps leen lo que dicen esos archivos y pueden adjuntarlos a un correo que espera tu aprobación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les apps lisent ce que disent ces fichiers."
+            "value" : "Les apps lisent ce que disent ces fichiers, et peuvent les joindre à un e-mail qui attend votre validation."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le app leggono il contenuto di quei file."
+            "value" : "Le app leggono il contenuto di quei file e possono allegarli a un’email che attende la tua approvazione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリはそれらのファイルの内容を読みます。"
+            "value" : "アプリはそれらのファイルの内容を読み、あなたの承認を待つメールに添付できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱이 해당 파일의 내용을 읽습니다."
+            "value" : "앱이 해당 파일의 내용을 읽고, 승인을 기다리는 메일에 첨부할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps lezen wat er in die bestanden staat."
+            "value" : "Apps lezen wat er in die bestanden staat, en kunnen ze bijvoegen bij een e-mail die op je goedkeuring wacht."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacje czytają treść tych plików."
+            "value" : "Aplikacje czytają treść tych plików i mogą załączyć je do e-maila, który czeka na Twoje zatwierdzenie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os apps leem o que esses arquivos dizem."
+            "value" : "Os apps leem o que esses arquivos dizem e podem anexá-los a um e-mail que aguarda sua aprovação."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "应用会读取这些文件的内容。"
+            "value" : "应用会读取这些文件的内容，并可将其附加到等待你批准的邮件中。"
           }
         }
       }
@@ -11054,6 +11054,70 @@
         }
       }
     },
+    "Copies of your Drive files land on this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopien deiner Drive-Dateien landen auf diesem Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las copias de tus archivos de Drive llegan a este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des copies de vos fichiers du Drive arrivent sur ce Mac."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie dei tuoi file di Drive finiscono su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルのコピーがこの Mac に置かれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일의 사본이 이 Mac에 저장됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieën van je Drive-bestanden komen op deze Mac terecht."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopie plików z Drive trafiają na tego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópias dos seus arquivos do Drive chegam a este Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Drive 文件的副本会保存到这台 Mac 上。"
+          }
+        }
+      }
+    },
     "Copy" : {
       "localizations" : {
         "de" : {
@@ -11114,6 +11178,262 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拷贝"
+          }
+        }
+      }
+    },
+    "Copy Drive files to Downloads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Dateien in Downloads kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar archivos de Drive a Descargas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier des fichiers du Drive dans Téléchargements"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia file di Drive in Download"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルをダウンロードにコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일을 다운로드로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-bestanden naar Downloads kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiowanie plików z Drive do Pobranych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar arquivos do Drive para Downloads"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Drive 文件复制到“下载”"
+          }
+        }
+      }
+    },
+    "Copy a file of the Drive folder into Downloads › Postern on this Mac, marked as downloaded from the internet. Up to 20 MB; programs and scripts are refused." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Datei des Drive-Ordners in Downloads › Postern auf diesem Mac kopieren, als aus dem Internet heruntergeladen markiert. Bis 20 MB; Programme und Skripte werden abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar un archivo de la carpeta de Drive en Descargas › Postern en este Mac, marcado como descargado de internet. Hasta 20 MB; se rechazan programas y scripts."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier un fichier du dossier Drive dans Téléchargements › Postern sur ce Mac, marqué comme téléchargé depuis Internet. Jusqu’à 20 Mo ; les programmes et scripts sont refusés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia un file della cartella di Drive in Download › Postern su questo Mac, contrassegnato come scaricato da internet. Fino a 20 MB; programmi e script vengono rifiutati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive フォルダのファイルを、インターネットからダウンロードした印を付けてこの Mac の「ダウンロード › Postern」にコピーします。最大 20 MB で、プログラムとスクリプトは拒否されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더의 파일을 인터넷에서 다운로드됨 표시와 함께 이 Mac의 다운로드 › Postern으로 복사합니다. 최대 20MB이며, 프로그램과 스크립트는 거부됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bestand van de Drive-map naar Downloads › Postern op deze Mac kopiëren, gemarkeerd als gedownload van internet. Tot 20 MB; programma’s en scripts worden geweigerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiuje plik z folderu Drive do folderu Pobrane › Postern na tym Macu, z oznaczeniem jako pobrany z internetu. Do 20 MB; programy i skrypty są odrzucane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar um arquivo da pasta do Drive para Downloads › Postern neste Mac, marcado como baixado da internet. Até 20 MB; programas e scripts são recusados."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Drive 文件夹中的文件复制到这台 Mac 的“下载 › Postern”，并标记为从互联网下载。最大 20 MB；程序和脚本会被拒绝。"
+          }
+        }
+      }
+    },
+    "Copy a file you put in Downloads › Postern › Outbox into the Drive folder, with a number if the name is taken." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Datei, die du in Downloads › Postern › Outbox legst, in den Drive-Ordner kopieren, mit einer Nummer, wenn der Name schon vergeben ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar un archivo que pongas en Descargas › Postern › Outbox en la carpeta de Drive, con un número si el nombre ya existe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier un fichier que vous placez dans Téléchargements › Postern › Outbox vers le dossier Drive, avec un numéro si le nom est déjà pris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia un file che metti in Download › Postern › Outbox nella cartella di Drive, con un numero se il nome è già usato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ダウンロード › Postern › Outbox」に置いたファイルを Drive フォルダにコピーします。同じ名前があれば番号を付けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드 › Postern › Outbox에 넣어 둔 파일을 Drive 폴더로 복사합니다. 같은 이름이 있으면 번호를 붙입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bestand dat je in Downloads › Postern › Outbox zet naar de Drive-map kopiëren, met een nummer als de naam al bestaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiuje plik umieszczony przez Ciebie w folderze Pobrane › Postern › Outbox do folderu Drive, z numerem, jeśli nazwa jest zajęta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar um arquivo que você coloca em Downloads › Postern › Outbox para a pasta do Drive, com um número se o nome já existir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将你放在“下载 › Postern › Outbox”中的文件复制到 Drive 文件夹，若名称已被占用则加上编号。"
+          }
+        }
+      }
+    },
+    "Copy outbox files to Drive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox-Dateien in Drive kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar archivos de Outbox a Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier des fichiers de l’Outbox dans le Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia file di Outbox in Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox のファイルを Drive にコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox 파일을 Drive로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox-bestanden naar Drive kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiowanie plików z Outbox na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar arquivos da Outbox para o Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Outbox 中的文件复制到 Drive"
           }
         }
       }
@@ -13290,6 +13610,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "文件可能会出现在你意想不到的位置，但不会丢失。"
+          }
+        }
+      }
+    },
+    "Files from your Mac appear in your Drive." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien von deinem Mac erscheinen in deinem Drive."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparecen archivos de tu Mac en tu Drive."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des fichiers de votre Mac apparaissent dans votre Drive."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel tuo Drive compaiono file del tuo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac のファイルが Drive に現れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac의 파일이 Drive에 생깁니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er verschijnen bestanden van je Mac in je Drive."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Drive pojawiają się pliki z Twojego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos do seu Mac aparecem no seu Drive."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Mac 上的文件会出现在你的 Drive 中。"
           }
         }
       }
@@ -33957,6 +34341,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更改草稿"
+          }
+        }
+      }
+    },
+    "copy files from the outbox to your Drive" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien aus der Outbox in deinen Drive zu kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiar archivos de Outbox a tu Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copier des fichiers de l’Outbox dans votre Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiare file da Outbox nel tuo Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox から Drive へのファイルのコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox의 파일을 Drive로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bestanden uit de Outbox naar je Drive te kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kopiować pliki z Outbox na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiem arquivos da Outbox para o seu Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Outbox 中的文件复制到你的 Drive"
+          }
+        }
+      }
+    },
+    "copy files from your Drive to Downloads" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien aus deinem Drive in Downloads zu kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiar archivos de tu Drive a Descargas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copier des fichiers de votre Drive dans Téléchargements"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiare file dal tuo Drive in Download"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive からダウンロードへのファイルのコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive의 파일을 다운로드로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bestanden van je Drive naar Downloads te kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kopiować pliki z Drive do Pobranych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiem arquivos do seu Drive para Downloads"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将你的 Drive 中的文件复制到“下载”"
           }
         }
       }

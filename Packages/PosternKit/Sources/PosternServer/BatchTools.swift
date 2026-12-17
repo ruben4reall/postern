@@ -9,7 +9,7 @@ import PosternPolicy
 /// and one Touch ID, at a pace the user's limits allow. Both run on the board, so a call never has to last as long
 /// as the batch.
 extension SendTools {
-    static let templateFields: Set<String> = ["subject", "body", "attachments", "inline_attachments", "email_attachments", "from", "cc", "bcc"]
+    static let templateFields: Set<String> = ["subject", "body", "attachments", "inline_attachments", "email_attachments", "drive_attachments", "from", "cc", "bcc"]
     /// A batch answer lists every item up to this many; longer batches list only the items that need attention.
     static let listedItems = 50
     /// How long a batch waits before trying an email Bridge did not take again: then every ten minutes.
@@ -151,8 +151,9 @@ extension SendTools {
         for key in ["subject", "body"] {
             if case .string(let text)? = merged[key] { merged[key] = .string(try Self.fill(text, row.values)) }
         }
-        if case .array(let names)? = merged["attachments"] {
-            merged["attachments"] = .array(try names.map { name in
+        for key in ["attachments", "drive_attachments"] {
+            guard case .array(let names)? = merged[key] else { continue }
+            merged[key] = .array(try names.map { name in
                 guard case .string(let text) = name else { return name }
                 return .string(try Self.fill(text, row.values))
             })

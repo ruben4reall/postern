@@ -59,7 +59,9 @@ Postern 2: one core for macOS, Linux and Windows, new tools and prompts, and a n
 - **Your Proton Drive, through Postern (Mac).** A new Drive group of tools reaches one folder of Proton Drive: the
   folder Proton Drive's app keeps in sync, or a folder inside it, chosen in the Tools pane with Touch ID. Apps list,
   search and read files (in the sandboxed reader, like attachments), create folders, write new files, save an email's
-  attachment, move and rename. Nothing is ever replaced, programs and scripts are refused, links and hidden files are
+  attachment, copy files between the Drive and Downloads › Postern, move and rename. Emails can carry Drive files
+  (`drive_attachments`, with `{{name}}` in a batch, so each application takes its own letter), shown on the panel
+  before they leave. Nothing is ever replaced, programs and scripts are refused, links, hard links and hidden files are
   never followed, and each move to the Trash waits for a panel that lists every file, then Touch ID. Postern never
   talks to Proton Drive's servers. Until a folder is chosen, apps do not see these tools.
 - **Postern Dev, beside Postern.** `scripts/build-dev.sh` builds the same app under its own name, Keychain group,

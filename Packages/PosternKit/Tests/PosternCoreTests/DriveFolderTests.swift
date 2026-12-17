@@ -127,6 +127,22 @@ struct InProcessReader: MessageReading {
         #expect(cut.items.count == 2 && cut.truncated)
     }
 
+    @Test func anAttachmentCarriesTheFileAsItIs() async throws {
+        let (root, outside, drive) = try folders()
+        defer { cleanUp(root) }
+        let bytes = Data((0..<3000).map { UInt8($0 % 251) })
+        try bytes.write(to: root.appendingPathComponent("scan.pdf"))
+        let file = try await drive.attachment("scan.pdf")
+        #expect(file.filename == "scan.pdf" && file.data == bytes && file.mimeType == "application/pdf")
+        // A hard link to a file outside the folder is a file with two names: neither attached nor read.
+        try FileManager.default.linkItem(at: outside.appendingPathComponent("secret.txt"), to: root.appendingPathComponent("copy.txt"))
+        await #expect(throws: PosternError.self) { _ = try await drive.attachment("copy.txt") }
+        await #expect(throws: PosternError.self) { _ = try await drive.read("copy.txt", maxChars: 1000) }
+        await #expect(throws: PosternError.self) { _ = try await drive.attachment("missing.pdf") }
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("Folder"), withIntermediateDirectories: true)
+        await #expect(throws: PosternError.self) { _ = try await drive.attachment("Folder") }
+    }
+
     @Test func aFolderCannotMoveInsideItself() throws {
         let (root, _, drive) = try folders()
         defer { cleanUp(root) }
@@ -143,6 +159,54 @@ struct InProcessReader: MessageReading {
         #expect(try drive.entries(["a.txt"]).map(\.path) == ["a.txt"])
         #expect(throws: PosternError.self) { _ = try drive.entries(["gone.txt"]) }
         #expect(throws: PosternError.self) { _ = try drive.entries([""]) }
+    }
+}
+extension FoldersTests {
+    /// Downloads and a shared Drive folder, both temporary; in this suite, so no other test moves Downloads meanwhile.
+    func withDownloadsAndDrive(_ body: (URL, URL, DriveFolder) async throws -> Void) async throws {
+        let base = FileManager.default.temporaryDirectory.appendingPathComponent("postern-copy-\(UUID().uuidString)")
+        let downloads = base.appendingPathComponent("Downloads")
+        let root = base.appendingPathComponent("Proton Drive")
+        try FileManager.default.createDirectory(at: downloads, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        PosternFolders.downloadsOverride = downloads
+        defer {
+            PosternFolders.downloadsOverride = nil
+            try? FileManager.default.removeItem(at: base)
+        }
+        PosternFolders.prepare()
+        try await body(downloads, root, DriveFolder(root: root, reader: InProcessReader()))
+    }
+
+    @Test func aDriveFileIsCopiedToDownloadsMarkedAsDownloaded() async throws {
+        try await withDownloadsAndDrive { _, root, drive in
+            try FileManager.default.createDirectory(at: root.appendingPathComponent("Factures"), withIntermediateDirectories: true)
+            try Data("facture".utf8).write(to: root.appendingPathComponent("Factures/a.pdf"))
+            let first = try await drive.export("Factures/a.pdf")
+            let second = try await drive.export("Factures/a.pdf")
+            #expect(first.path == PosternFolders.saved.appendingPathComponent("a.pdf").path)
+            #expect(second.filename == "a 2.pdf")
+            #expect(try Data(contentsOf: URL(fileURLWithPath: first.path)) == Data("facture".utf8))
+            let quarantine = try URL(fileURLWithPath: first.path).resourceValues(forKeys: [.quarantinePropertiesKey]).quarantineProperties
+            #expect(quarantine != nil)
+            try Data("echo hi".utf8).write(to: root.appendingPathComponent("run.command"))
+            await #expect(throws: PosternError.self) { _ = try await drive.export("run.command") }
+        }
+    }
+
+    @Test func anOutboxFileIsCopiedIntoTheDriveWithoutReplacingAnything() async throws {
+        try await withDownloadsAndDrive { _, root, drive in
+            try FileManager.default.createDirectory(at: root.appendingPathComponent("Candidatures"), withIntermediateDirectories: true)
+            try Data("cv".utf8).write(to: PosternFolders.outbox.appendingPathComponent("CV.pdf"))
+            let first = try drive.importFromOutbox("CV.pdf", toFolder: "Candidatures")
+            let second = try drive.importFromOutbox("CV.pdf", toFolder: "Candidatures")
+            #expect(first.path == "Candidatures/CV.pdf" && second.path == "Candidatures/CV 2.pdf")
+            #expect(try Data(contentsOf: root.appendingPathComponent("Candidatures/CV.pdf")) == Data("cv".utf8))
+            try Data("echo hi".utf8).write(to: PosternFolders.outbox.appendingPathComponent("run.command"))
+            #expect(throws: PosternError.self) { _ = try drive.importFromOutbox("run.command", toFolder: "") }
+            #expect(throws: PosternError.self) { _ = try drive.importFromOutbox("../secret.txt", toFolder: "") }
+            #expect(throws: PosternError.self) { _ = try drive.importFromOutbox("CV.pdf", toFolder: "Missing") }
+        }
     }
 }
 #endif

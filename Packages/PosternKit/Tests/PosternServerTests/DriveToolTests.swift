@@ -4,6 +4,7 @@ import Testing
 import PosternModel
 import PosternPolicy
 @testable import PosternApproval
+import PosternCompose
 @testable import PosternServer
 
 /// A Drive folder in memory: paths and bytes, and what was moved to the Trash.
@@ -11,6 +12,8 @@ final class MemoryDrive: DriveBackend, @unchecked Sendable {
     let lock = NSLock()
     var files: [String: Data]
     var trashed: [String] = []
+    var exported: [String] = []
+    var imported: [String] = []
 
     init(_ files: [String: Data]) { self.files = files }
 
@@ -35,6 +38,28 @@ final class MemoryDrive: DriveBackend, @unchecked Sendable {
         let text = String(decoding: data, as: UTF8.self)
         return (entry(path), AttachmentContent(filename: path, mimeType: "text/plain", size: data.count, kind: .text, text: text,
                                                pages: nil, recognized: false, truncated: false))
+    }
+
+    func attachment(_ path: String) async throws -> OutgoingAttachment {
+        guard let data = lock.withLock({ files[path] }) else { throw PosternError(.notFound, "\(path) is not there.") }
+        return try OutgoingAttachment.make(filename: entry(path).name, data: data)
+    }
+
+    func export(_ path: String) async throws -> SavedAttachment {
+        guard let data = lock.withLock({ files[path] }) else { throw PosternError(.notFound, "\(path) is not there.") }
+        lock.withLock { exported.append(path) }
+        let name = entry(path).name
+        return SavedAttachment(path: "/Users/me/Downloads/Postern/\(name)", filename: name, mimeType: "application/pdf",
+                               size: data.count, sha256: "")
+    }
+
+    func importFromOutbox(_ name: String, toFolder folder: String) throws -> DriveEntry {
+        let path = folder.isEmpty ? name : "\(folder)/\(name)"
+        lock.withLock {
+            imported.append(path)
+            files[path] = Data("from the outbox".utf8)
+        }
+        return entry(path)
     }
 
     func createFolder(_ path: String) throws -> DriveEntry { DriveEntry(path: path, isFolder: true, size: nil, modified: nil, downloaded: nil) }
@@ -82,11 +107,16 @@ final class FilePresenter: ApprovalPresenter, @unchecked Sendable {
 @Suite(.serialized) struct DriveToolTests {
     let everything = Policy(enabledTools: Set(ToolID.allCases))
 
-    func connect(drive: MemoryDrive?, presenter: any ApprovalPresenter = FilePresenter(.send)) async throws -> Client {
+    var withoutReading: Policy { Policy(enabledTools: Set(ToolID.allCases).subtracting([.driveReadFile])) }
+
+    func connect(
+        drive: MemoryDrive?, presenter: any ApprovalPresenter = FilePresenter(.send), policy: Policy? = nil,
+        backend: FakeBackend = FakeBackend()
+    ) async throws -> Client {
         let desk = ApprovalDesk(presenter: presenter, authenticator: AlwaysAuthenticated(), timeout: .seconds(5))
         let (clientTransport, serverTransport) = await InMemoryTransport.createConnectedPair()
-        let policy = everything
-        let session = Session(transport: serverTransport, backend: FakeBackend(), version: "test", policy: { policy },
+        let policy = policy ?? everything
+        let session = Session(transport: serverTransport, backend: backend, version: "test", policy: { policy },
                               desk: desk, ledger: MemoryLedger(), clientName: { "Claude Code" }, drive: { drive })
         try await session.start()
         let client = Client(name: "test", version: "1")
@@ -166,6 +196,104 @@ final class FilePresenter: ApprovalPresenter, @unchecked Sendable {
         #expect(drive.lock.withLock { drive.files["Notes/a.md"] } == Data("# Bonjour".utf8))
         #expect(drive.lock.withLock { drive.files["b.bin"] } == Data([0, 1, 2]))
         #expect(bothError == true && both.hasPrefix("invalid_argument"))
+    }
+
+    @Test func aDriveFileLeavesWithAnEmailOnlyAfterThePanel() async throws {
+        let cv = Data("%PDF-1.7 CV".utf8)
+        let drive = MemoryDrive(["Candidatures/CV.pdf": cv])
+        let backend = FakeBackend()
+        let presenter = CapturingPresenter(.send)
+        let client = try await connect(drive: drive, presenter: presenter, backend: backend)
+        let (text, structured, isError) = try await call(client, "send_message", [
+            "to": .array([.string("rh@example.com")]), "subject": .string("Candidature"),
+            "body": .string("Bonjour, voici mon CV en pièce jointe."),
+            "drive_attachments": .array([.string("Candidatures/CV.pdf")]),
+        ])
+        #expect(isError != true, "\(text)")
+        // The panel showed the file before it left, and the email carried its very bytes.
+        let shown = try #require(presenter.lock.withLock { presenter.requests.first })
+        #expect(shown.message.attachments.map(\.filename) == ["CV.pdf"])
+        let sent = try #require(backend.lock.withLock { backend.sent.first })
+        #expect(sent.attachments.map(\.filename) == ["CV.pdf"] && sent.attachments.first?.data == cv)
+        #expect(String(describing: structured).contains("CV.pdf"))
+    }
+
+    @Test func refusedSendingLeavesNothing() async throws {
+        let backend = FakeBackend()
+        let client = try await connect(drive: MemoryDrive(["CV.pdf": Data("cv".utf8)]),
+                                       presenter: CapturingPresenter(.reject(reason: "Pas maintenant")), backend: backend)
+        let (text, _, isError) = try await call(client, "send_message", [
+            "to": .array([.string("rh@example.com")]), "subject": .string("CV"), "body": .string("Mon CV, ci-joint."),
+            "drive_attachments": .array([.string("CV.pdf")]),
+        ])
+        #expect(isError == true && text.hasPrefix("approval_rejected"), "\(text)")
+        #expect(backend.lock.withLock { backend.sent }.isEmpty)
+    }
+
+    @Test func driveFilesNeedAFolderAndTheReadTool() async throws {
+        let drive = MemoryDrive(["a.pdf": Data("a".utf8)])
+        let email: [String: Value] = [
+            "to": .array([.string("a@example.com")]), "subject": .string("Fichier"), "body": .string("Le voici."),
+            "drive_attachments": .array([.string("a.pdf")]),
+        ]
+        let (noReading, _, readingError) = try await call(try await connect(drive: drive, policy: withoutReading), "create_draft", email)
+        #expect(readingError == true && noReading.hasPrefix("policy_disabled"), "\(noReading)")
+        let (noFolder, _, folderError) = try await call(try await connect(drive: nil), "create_draft", email)
+        #expect(folderError == true && noFolder.hasPrefix("not_configured"), "\(noFolder)")
+        let (missing, _, missingError) = try await call(try await connect(drive: drive), "create_draft",
+                                                        email.merging(["drive_attachments": .array([.string("b.pdf")])]) { $1 })
+        #expect(missingError == true && missing.hasPrefix("not_found"), "\(missing)")
+        let tooMany = Value.array((0...20).map { .string("f\($0).pdf") })
+        let (many, _, manyError) = try await call(try await connect(drive: drive), "create_draft",
+                                                  email.merging(["drive_attachments": tooMany]) { $1 })
+        #expect(manyError == true && many.hasPrefix("invalid_argument"), "\(many)")
+    }
+
+    @Test func theEmailToolsOfferDriveFilesOnlyWhenTheyCanBeRead() async throws {
+        func offered(_ drive: MemoryDrive?, _ policy: Policy) async throws -> [String] {
+            let tools = try await connect(drive: drive, policy: policy).listTools().tools
+            return tools.filter { String(describing: $0.inputSchema).contains("drive_attachments") }.map(\.name).sorted()
+        }
+        let writers = ["create_draft", "create_drafts", "draft_forward", "draft_reply", "forward_message", "reply_to_message", "send_message", "update_draft"]
+        #expect(try await offered(MemoryDrive([:]), everything) == writers)
+        #expect(try await offered(nil, everything).isEmpty)
+        #expect(try await offered(MemoryDrive([:]), withoutReading).isEmpty)
+    }
+
+    @Test func eachDraftOfABatchTakesItsOwnDriveFile() async throws {
+        let drive = MemoryDrive(["Lettres/Acme.pdf": Data("acme".utf8), "Lettres/Globex.pdf": Data("globex".utf8), "CV.pdf": Data("cv".utf8)])
+        let backend = FakeBackend()
+        let client = try await connect(drive: drive, backend: backend)
+        func draft(_ to: String, _ company: String) -> Value {
+            .object(["to": .array([.string(to)]), "values": .array([.object(["name": .string("company"), "value": .string(company)])])])
+        }
+        let (text, _, isError) = try await call(client, "create_drafts", [
+            "template": .object([
+                "subject": .string("Candidature chez {{company}}"), "body": .string("Bonjour,\n\nmon CV et ma lettre en pièce jointe."),
+                "drive_attachments": .array([.string("CV.pdf"), .string("Lettres/{{company}}.pdf")]),
+            ]),
+            "drafts": .array([draft("rh@acme.example", "Acme"), draft("jobs@globex.example", "Globex")]),
+        ])
+        #expect(isError != true, "\(text)")
+        let saved = backend.lock.withLock { backend.drafts }
+        #expect(saved.map { $0.attachments.map(\.filename) } == [["CV.pdf", "Acme.pdf"], ["CV.pdf", "Globex.pdf"]])
+        #expect(saved.last?.attachments.last?.data == Data("globex".utf8))
+    }
+
+    @Test func filesGoBetweenTheOutboxTheDriveAndDownloads() async throws {
+        let drive = MemoryDrive(["Factures/a.pdf": Data("a".utf8)])
+        let client = try await connect(drive: drive)
+        let (imported, importedStructured, importError) = try await call(client, "drive_import_file",
+                                                                         ["name": .string("CV.pdf"), "to_folder": .string("Candidatures")])
+        #expect(importError != true, "\(imported)")
+        #expect(drive.lock.withLock { drive.imported } == ["Candidatures/CV.pdf"])
+        #expect(String(describing: importedStructured).contains("Candidatures/CV.pdf"))
+        let (exported, exportedStructured, exportError) = try await call(client, "drive_export_file", ["path": .string("Factures/a.pdf")])
+        #expect(exportError != true && exported.contains("Downloads/Postern/a.pdf"), "\(exported)")
+        #expect(drive.lock.withLock { drive.exported } == ["Factures/a.pdf"])
+        #expect(String(describing: exportedStructured).contains("saved_path"))
+        let (noName, _, noNameError) = try await call(client, "drive_import_file", [:])
+        #expect(noNameError == true && noName.hasPrefix("invalid_argument"))
     }
 
     @Test func anAttachmentNameBecomesOneFileName() {

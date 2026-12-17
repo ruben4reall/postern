@@ -26,8 +26,10 @@ struct DriveTools {
         case .driveListFiles: return try list(arguments)
         case .driveSearchFiles: return try search(arguments)
         case .driveReadFile: return try await read(arguments)
+        case .driveExportFile: return try await export(arguments)
         case .driveCreateFolder: return try createFolder(arguments)
         case .driveWriteFile: return try write(arguments)
+        case .driveImportFile: return try importFile(arguments)
         case .driveSaveAttachment: return try await saveAttachment(arguments)
         case .driveMove: return try move(arguments)
         case .driveTrashFiles: return try await trash(arguments)
@@ -89,6 +91,18 @@ struct DriveTools {
         ])
     }
 
+    private func export(_ arguments: [String: Value]) async throws -> CallTool.Result {
+        let path = try required(arguments, "path", "path names a file, such as Invoices/2026/invoice.pdf.")
+        let saved = try await drive.export(path)
+        return result(
+            "Copied \(UntrustedRenderer.defuse(path)) to \(UntrustedRenderer.defuse(saved.path)) (\(Self.size(saved.size))), marked as downloaded from the internet.",
+            [
+                "untrusted_path": .string(UntrustedRenderer.defuse(path)), "saved_path": .string(UntrustedRenderer.defuse(saved.path)),
+                "size": .int(saved.size), "sha256": .string(saved.sha256),
+            ]
+        )
+    }
+
     // MARK: Writing
 
     private func createFolder(_ arguments: [String: Value]) throws -> CallTool.Result {
@@ -116,6 +130,16 @@ struct DriveTools {
         return result(
             "Wrote \(UntrustedRenderer.defuse(written.path)) (\(data.count) bytes). Proton Drive's app uploads it.",
             ["item": value(written)]
+        )
+    }
+
+    private func importFile(_ arguments: [String: Value]) throws -> CallTool.Result {
+        let name = try required(arguments, "name", "name is a file of Downloads › Postern › Outbox, as list_outbox gives it.")
+        let folder = string(arguments["to_folder"]) ?? ""
+        let imported = try drive.importFromOutbox(name, toFolder: folder)
+        return result(
+            "Copied \(UntrustedRenderer.defuse(name)) from the outbox to \(UntrustedRenderer.defuse(imported.path)). Proton Drive's app uploads it.",
+            ["item": value(imported)]
         )
     }
 

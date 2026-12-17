@@ -5,8 +5,11 @@ import PosternPolicy
 /// Every tool Postern can offer. Only the ones the policy enables are ever listed.
 public enum ToolCatalog {
     /// - Parameter drive: whether the user chose a Drive folder; without one the Drive tools are not listed.
+    /// - Parameter drive: whether the user shared a Drive folder: the Drive tools show only then, and the tools that
+    ///   write an email take drive_attachments when drive_read_file is on too.
     public static func tools(for policy: Policy, drive: Bool = false) -> [Tool] {
-        ToolID.allCases.filter { policy.allows($0) && (drive || $0.tier != .drive) }.map(definition)
+        let driveFiles = drive && policy.allows(.driveReadFile)
+        return ToolID.allCases.filter { policy.allows($0) && (drive || $0.tier != .drive) }.map { definition($0, driveFiles: driveFiles) }
     }
 
     static let readAnnotations = Tool.Annotations(readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true)
@@ -62,10 +65,19 @@ public enum ToolCatalog {
         "description": "true when the text mentions a file (attached, ci-joint) but none is meant; otherwise such an email is refused.",
     ])
 
-    /// Every way to attach files, for the tools that write an email.
-    static let files: [String: Value] = [
-        "attachments": outbox, "inline_attachments": inline, "email_attachments": fromEmails, "no_attachment": noAttachment,
-    ]
+    static let fromDrive: Value = .object([
+        "type": "array", "items": .object(["type": "string"]), "maxItems": 20,
+        "description": "Files of the shared Drive folder, by path from drive_list_files or drive_search_files, such as Invoices/2026/invoice.pdf. 20 MB in all.",
+    ])
+
+    /// Every way to attach files, for the tools that write an email; files of the Drive only when it is shared.
+    static func files(drive: Bool) -> [String: Value] {
+        var fields: [String: Value] = [
+            "attachments": outbox, "inline_attachments": inline, "email_attachments": fromEmails, "no_attachment": noAttachment,
+        ]
+        if drive { fields["drive_attachments"] = fromDrive }
+        return fields
+    }
 
     static let ids: Value = .object([
         "type": "array", "items": .object(["type": "string"]), "minItems": 1, "maxItems": 100,
@@ -112,7 +124,7 @@ public enum ToolCatalog {
         """
     #endif
 
-    static func definition(_ id: ToolID) -> Tool {
+    static func definition(_ id: ToolID, driveFiles: Bool = false) -> Tool {
         switch id {
         case .listMailboxes:
             Tool(
@@ -284,7 +296,7 @@ public enum ToolCatalog {
                 inputSchema: schema([
                     "to": recipients, "cc": moreRecipients, "bcc": moreRecipients, "from": sender,
                     "subject": .object(["type": "string"]), "body": .object(["type": "string", "description": "Plain text."]),
-                ].merging(files) { $1 }, required: ["to", "subject", "body"]),
+                ].merging(files(drive: driveFiles)) { $1 }, required: ["to", "subject", "body"]),
                 annotations: draftAnnotations
             )
         case .draftReply:
@@ -302,7 +314,7 @@ public enum ToolCatalog {
                         "type": "string",
                         "description": "The address to send from. Default: the address of the user's the message was sent to, else the account's.",
                     ]),
-                ].merging(files) { $1 }, required: ["id", "body"]),
+                ].merging(files(drive: driveFiles)) { $1 }, required: ["id", "body"]),
                 annotations: draftAnnotations
             )
         case .draftForward:
@@ -314,7 +326,7 @@ public enum ToolCatalog {
                     "to": recipients, "note": .object(["type": "string", "description": "Optional text above the forwarded message."]),
                     "include_attachments": .object(["type": "boolean", "description": "The original's attachments. Default true."]),
                     "from": sender,
-                ].merging(files) { $1 }, required: ["id", "to"]),
+                ].merging(files(drive: driveFiles)) { $1 }, required: ["id", "to"]),
                 annotations: draftAnnotations
             )
         case .createDrafts:
@@ -335,8 +347,8 @@ public enum ToolCatalog {
                         "properties": .object([
                             "subject": .object(["type": "string"]), "body": .object(["type": "string", "description": "Plain text."]),
                             "attachments": outbox, "from": sender, "cc": moreRecipients, "bcc": moreRecipients,
-                        ]),
-                        "description": "What the drafts share. It also takes inline_attachments and email_attachments as create_draft does.",
+                        ].merging(driveFiles ? ["drive_attachments": fromDrive] : [:]) { $1 }),
+                        "description": .string("What the drafts share. It also takes inline_attachments and email_attachments as create_draft does" + (driveFiles ? "; {{name}} works in drive_attachments too." : ".")),
                     ]),
                     "drafts": .object([
                         "type": "array", "minItems": 1, "maxItems": .int(SendTools.batchLimit),
@@ -371,12 +383,12 @@ public enum ToolCatalog {
         case .updateDraft:
             Tool(
                 name: id.rawValue, title: "Change a draft",
-                description: "Changes fields of an email draft; fields left out keep their value. Its files stay unless attachments, inline_attachments or email_attachments are given, which replace them all (email_attachments can name the draft's own files). Returns the draft's new id.",
+                description: "Changes fields of an email draft; fields left out keep their value. Its files stay unless attachments, inline_attachments, email_attachments or drive_attachments are given, which replace them all (email_attachments can name the draft's own files). Returns the draft's new id.",
                 inputSchema: schema([
                     "id": .object(["type": "string", "description": "Draft id."]),
                     "to": recipients, "cc": moreRecipients, "bcc": moreRecipients, "from": sender,
                     "subject": .object(["type": "string"]), "body": .object(["type": "string"]),
-                ].merging(files) { $1 }, required: ["id"]),
+                ].merging(files(drive: driveFiles)) { $1 }, required: ["id"]),
                 annotations: draftAnnotations
             )
         case .deleteDraft:
@@ -397,7 +409,7 @@ public enum ToolCatalog {
                 inputSchema: schema([
                     "to": recipients, "cc": moreRecipients, "bcc": moreRecipients, "from": sender,
                     "subject": .object(["type": "string"]), "body": .object(["type": "string", "description": "Plain text."]),
-                ].merging(files) { $1 }, required: ["to", "subject", "body"]),
+                ].merging(files(drive: driveFiles)) { $1 }, required: ["to", "subject", "body"]),
                 annotations: sendAnnotations, _meta: askEveryTime
             )
         case .replyToMessage:
@@ -412,7 +424,7 @@ public enum ToolCatalog {
                         "type": "string",
                         "description": "The address to send from. Default: the address of the user's the message was sent to, else the account's.",
                     ]),
-                ].merging(files) { $1 }, required: ["id", "body"]),
+                ].merging(files(drive: driveFiles)) { $1 }, required: ["id", "body"]),
                 annotations: sendAnnotations, _meta: askEveryTime
             )
         case .forwardMessage:
@@ -424,7 +436,7 @@ public enum ToolCatalog {
                     "to": recipients, "note": .object(["type": "string", "description": "Optional text above the forwarded message."]),
                     "include_attachments": .object(["type": "boolean", "description": "The original's attachments. Default true."]),
                     "from": sender,
-                ].merging(files) { $1 }, required: ["id", "to"]),
+                ].merging(files(drive: driveFiles)) { $1 }, required: ["id", "to"]),
                 annotations: sendAnnotations, _meta: askEveryTime
             )
         case .sendDraft:
@@ -563,6 +575,13 @@ public enum ToolCatalog {
                 ], required: ["path"]),
                 annotations: Tool.Annotations(readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false)
             )
+        case .driveExportFile:
+            Tool(
+                name: id.rawValue, title: "Copy a Drive file to Downloads",
+                description: "Copies one file of the shared Drive folder into Downloads › Postern on this Mac, marked as downloaded from the internet, with a number if the name is taken. At most 20 MB. Programs and scripts are refused.",
+                inputSchema: schema(["path": drivePath("The file, such as Invoices/2026/invoice.pdf.")], required: ["path"]),
+                annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false)
+            )
         case .driveCreateFolder:
             Tool(
                 name: id.rawValue, title: "Create a Drive folder",
@@ -580,6 +599,16 @@ public enum ToolCatalog {
                     "base64": .object(["type": "string", "description": "Instead of text: any other file, in base64."]),
                     "rename_if_taken": .object(["type": "boolean", "description": "Default true; false refuses a taken name."]),
                 ], required: ["path"]),
+                annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false)
+            )
+        case .driveImportFile:
+            Tool(
+                name: id.rawValue, title: "Copy an outbox file to Drive",
+                description: "Copies a file the user put in Downloads › Postern › Outbox (see list_outbox) into the shared Drive folder; Proton Drive's app uploads it. A taken name gets a number; nothing is replaced. Programs and scripts are refused.",
+                inputSchema: schema([
+                    "name": .object(["type": "string", "description": "The file as list_outbox gives it, such as CV.pdf or Letters/Acme.pdf."]),
+                    "to_folder": drivePath("A folder that exists. Default the shared folder itself."),
+                ], required: ["name"]),
                 annotations: Tool.Annotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false)
             )
         case .driveSaveAttachment:
