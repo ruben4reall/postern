@@ -188,8 +188,8 @@ talks to Proton Drive's servers; Proton Drive's app does, outside Postern.
 - **Files that leave.** A Drive file reaches an email only through `drive_attachments`, with `drive_read_file` on,
   and the approval panel shows it with its size and SHA-256 fingerprint like any attachment. A copy to Downloads
   (`drive_export_file`) is marked as downloaded from the internet, so the Mac checks it before it opens.
-- **The Trash.** `drive_trash_files` lists every file and folder in a panel and moves nothing before Touch ID. Nothing
-  is ever erased.
+- **The Trash.** `drive_trash_files` lists every file and folder in a panel and moves nothing before Touch ID. Postern
+  moves files to the Trash and never erases them itself.
 
 ## What Postern cannot protect against
 
