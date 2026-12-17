@@ -25,7 +25,7 @@ enum ClientConnector {
     private static let profilesKey = "ClaudeCodeProfileBookmarks"
 
     /// The real home folder: inside the sandbox, `homeDirectoryForCurrentUser` is the container.
-    static var realHome: URL {
+    nonisolated static var realHome: URL {
         guard let entry = getpwuid(getuid()), let directory = entry.pointee.pw_dir else {
             return FileManager.default.homeDirectoryForCurrentUser
         }

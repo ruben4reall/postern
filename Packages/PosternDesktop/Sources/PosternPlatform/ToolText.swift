@@ -44,6 +44,22 @@ public struct ToolText: Sendable {
         case .saveAttachment: ToolText(title: "Save attachments", verb: "save attachments to your computer", allows: "Save an attachment to Downloads › Postern, marked as downloaded.", risk: "A file from a stranger lands on your computer, marked as downloaded from the internet.")
         case .trashMessages: ToolText(title: "Move to Trash", verb: "move mail to Trash", allows: "Move messages to Trash. Each time, you approve the list.", risk: "Messages leave your folders; you can move them back until Trash is emptied.")
         case .deletePermanently: ToolText(title: "Erase for good", verb: "erase mail for good", allows: "Erase messages already in Trash or Spam. Each time, you approve it.", risk: "Erased messages cannot be recovered.")
+        // The Drive tools are offered on the Mac only for now; these words wait for the day they come here.
+        case .driveListFiles: ToolText(title: "List Drive files", verb: "see the files in your Drive folder", allows: "List the files and folders of the Drive folder you chose.", risk: "Apps learn the names, sizes and dates of those files.")
+        case .driveSearchFiles: ToolText(title: "Search Drive files", verb: "search your Drive folder", allows: "Find files of that folder by name, type or date.", risk: "Apps learn the names, sizes and dates of those files.")
+        case .driveReadFile: ToolText(title: "Read Drive files", verb: "read the files in your Drive folder", allows: "Read the text of the files in that folder, in Postern's jailed reader.", risk: "Apps read what those files say.")
+        case .driveCreateFolder: ToolText(title: "Create Drive folders", verb: "create folders in your Drive", allows: "Create folders inside the Drive folder you chose.", risk: "New folders appear in your Drive.")
+        case .driveExportFile: ToolText(title: "Copy Drive files to Downloads", verb: "copy files from your Drive to Downloads", allows: "Copy a file of the Drive folder into Downloads › Postern. Up to 20 MB; programs and scripts are refused.", risk: "Copies of your Drive files land on this computer.")
+        case .driveImportFile: ToolText(title: "Copy outbox files to Drive", verb: "copy files from the outbox to your Drive", allows: "Copy a file of Downloads › Postern › Outbox into the Drive folder, with a number if the name is taken.", risk: "Files from your computer appear in your Drive.")
+        case .driveWriteFile: ToolText(title: "Write Drive files", verb: "write files in your Drive", allows: "Write new files, up to 20 MB. A file is never replaced, and programs and scripts are refused.", risk: "New files appear in your Drive, written by an app.")
+        case .driveSaveAttachment: ToolText(title: "Save attachments to Drive", verb: "save attachments to your Drive", allows: "Save an attachment of your mail into the Drive folder, with a number if the name is taken.", risk: "A file from a stranger lands in your Drive.")
+        case .driveMove: ToolText(title: "Move and rename in Drive", verb: "move and rename files in your Drive", allows: "Move files and folders inside the Drive folder, or rename them. Nothing is replaced.", risk: "Files can end up somewhere you don't expect; nothing is lost.")
+        case .driveTrashFiles: ToolText(title: "Move Drive files to the Trash", verb: "move files of your Drive to the Trash", allows: "Move files to the Trash. Each time, you approve the list.", risk: "Files leave your Drive folder; you can put them back from the Trash.")
         }
     }
+}
+
+extension ToolID {
+    /// The tools this version offers: the Drive tools need Proton Drive's app and a folder chooser, on the Mac only for now.
+    public static var offeredHere: [ToolID] { switchable.filter { $0.tier != .drive } }
 }

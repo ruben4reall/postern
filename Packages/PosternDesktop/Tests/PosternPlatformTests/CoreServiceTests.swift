@@ -42,7 +42,7 @@ final class RunningCore: @unchecked Sendable {
         #expect(status.version == CoreService.version)
         #expect(status.policy == .initial)
         let tools = try #require(try await client.call("tools").tools)
-        #expect(tools.count == ToolID.switchable.count)
+        #expect(tools.count == ToolID.offeredHere.count)
         #expect(tools.allSatisfy { !$0.enabled && !$0.title.isEmpty && !$0.risk.isEmpty })
         _ = core
         client.close()

@@ -509,7 +509,8 @@ final class MemoryLedger: SendLedger, @unchecked Sendable {
     @Test func sendToolsAskEveryTimeInClaudeCode() async throws {
         let (client, _) = try await connect()
         let tools = try await client.listTools().tools
-        #expect(tools.count == ToolID.allCases.count)
+        // The Drive tools wait for a Drive folder, which this session has none of.
+        #expect(tools.count == ToolID.allCases.filter { $0.tier != .drive }.count)
         for name in ["send_message", "reply_to_message", "forward_message", "send_draft", "delete_draft"] {
             let tool = try #require(tools.first { $0.name == name })
             #expect(tool._meta?["anthropic/requiresUserInteraction"] == .bool(true))

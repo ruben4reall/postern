@@ -39,7 +39,7 @@
   <a href="#linux">Linux</a> ·
   <a href="#windows-预览版">Windows</a> ·
   <a href="https://getpostern.vercel.app/zh/">网站</a> ·
-  <a href="docs/tools.md">全部 34 个工具</a> ·
+  <a href="docs/tools.md">全部 44 个工具</a> ·
   <a href="#常见问题">常见问题</a>
 </p>
 
@@ -50,7 +50,7 @@
   </picture>
 </p>
 
-**Postern** 是一款免费、开源的 **Proton Mail MCP 服务器**。它通过 [Proton Mail Bridge](https://proton.me/mail/bridge) 在你自己的电脑上把 AI 助手连接到你的 Proton Mail，提供 34 个工具，用于搜索、阅读、总结、整理、起草、回复、转发和发送邮件，支持附件，另有六个现成的提示词，例如 `/triage_inbox` 和 `/find_invoices`。它可在 **macOS**、**Linux** 上运行，并以预览版支持 **Windows**。
+**Postern** 是一款免费、开源的 **Proton Mail MCP 服务器**。它通过 [Proton Mail Bridge](https://proton.me/mail/bridge) 在你自己的电脑上把 AI 助手连接到你的 Proton Mail，提供 34 个工具，用于搜索、阅读、总结、整理、起草、回复、转发和发送邮件，支持附件，另有六个现成的提示词，例如 `/triage_inbox` 和 `/find_invoices`。它可在 **macOS**、**Linux** 上运行，并以预览版支持 **Windows**。在 Mac 上，另有 10 个工具可以访问你 **Proton Drive** 中的一个文件夹。
 
 它的与众不同之处在于：Postern 把 AI 应用本身当作嫌疑对象。每一项权限都由你亲自开启，陌生人邮件中隐藏的文本会在任何模型读取之前被清除，每一封要发出的邮件都会先在 Postern 的窗口中等你，再等待你的指纹、面容或密码。
 
@@ -59,6 +59,7 @@ Postern 在瑞士瓦莱州开发。Proton Mail 同样来自瑞士。
 ## Postern 2 的新功能
 
 - **Linux 和 Windows。** 一个核心，三种系统。在 Linux 上：GTK 应用、桌面密钥环、通过 polkit 的审批（密码或指纹）、隔离的邮件读取器、`.deb` 和 `.rpm` 软件包，以及完整的命令行。在 Windows 上（预览版）：通过 Windows Hello 的审批、DPAPI，以及运行在 AppContainer 中的读取器。
+- **Mac 上的 Proton Drive。** 10 个工具可以访问你用 Touch ID 选定的一个 Drive 文件夹：列出、搜索和读取文件，写入新文件，把附件保存到那里，在它和下载文件夹之间复制文件，移动、重命名，还能把 Drive 中的文件附加到邮件。任何文件都不会被覆盖，移到废纸篓前会等待你的批准。Postern 只使用 Proton Drive 应用同步的文件夹，从不连接 Proton Drive 的服务器。
 - **快速开始。** 仅限阅读、助理或完整：一步启用一组工具，只需一次批准。
 - **回复和转发作为草稿。** `draft_reply` 和 `draft_forward` 会保持会话的串联：Proton 会丢掉草稿的会话串联邮件头，Postern 会在草稿发送时把它们补回去。
 - **读得更快，整理得更快。** `get_messages` 一次调用就能读取十封邮件，`search_messages` 用 `mailbox: "*"` 一次搜索所有邮箱，`top_senders` 能找出塞满你收件箱的新闻通讯。
@@ -89,6 +90,8 @@ Postern 连接好之后，用日常语言向你的应用提出请求即可。无
 | “哪些新闻通讯塞满了我的收件箱？把排名前五的发件人一个月前的邮件全部归档。” | 读取、整理 |
 | “回复 Anna 说周四可以，并附上已签署的合同。” | 发送：窗口打开，你检查，然后批准 |
 | “把我的简历和为每家公司写的求职信发给 jobs.csv 里的每家公司。” | 草稿、发送：一个窗口，一次批准 |
+| “把本月邮件里附带的发票存到我 Drive 的 发票/2026 文件夹。” | 读取、Drive（Mac） |
+| “把我的简历和 Drive 求职信文件夹里为每家公司写的求职信，发给 jobs.csv 里的每家公司。” | Drive、草稿、发送：一个窗口，一次批准 |
 
 也可以像在 Claude Code 中那样，输入斜杠命令形式的提示词，例如 `/triage_inbox` 或 `/find_invoices`。
 
@@ -117,6 +120,7 @@ Postern 通过 stdio 支持 [Model Context Protocol](https://modelcontextprotoco
 - **清除隐藏文本。** 通过 HTML 或 CSS 以三十多种方式隐藏的文本、不可见的 Unicode 字符和远程图片，都会在模型读取邮件之前被移除，每封邮件都会被标记为不可信。
 - **再也不会忘带附件。** 如果邮件写着“见附件”“please find attached”“ci-joint”“anbei”或“in allegato”，却没有带任何文件，它会在到达你面前之前就被拒绝，支持十一种语言。
 - **什么都能附上。** 专用发件文件夹中的文件、AI 自己写出的文件（CSV、摘要），或你收到的邮件中的附件。
+- **你的 Proton Drive（Mac）。** 用 Touch ID 共享一个文件夹。应用可以在隔离的读取器中列出、搜索和读取其中的文件，把附件存到那里，并通过邮件发送其中的文件。任何文件都不会被覆盖，没有链接能通向文件夹之外，移到废纸篓前会等待你的批准。
 - **5,000 封邮件的邮件合并。** 一个模板或一张表格，每行生成一份带有各自文件的草稿，一个窗口，一次批准。批量发送会在你的限额内按稳定节奏发出，即使重新启动也不会丢失。
 - **支持你的别名。** 可以从你允许的 Proton 地址和别名发送邮件。
 - **不存储、不追踪。** 没有邮件副本，没有分析统计，没有服务器：Postern 只与你电脑上的 Bridge 通信，不与其他任何地方通信。
@@ -201,7 +205,7 @@ postern setup
 
 ## 应用能做什么
 
-34 个工具，分为五个级别。每个工具都有独立的开关，所有开关初始均为关闭。开启工具需要证明是你本人；关闭则立即生效，已连接的应用会马上看到变化。
+44 个工具，分为六个级别。每个工具都有独立的开关，所有开关初始均为关闭。开启工具需要证明是你本人；关闭则立即生效，已连接的应用会马上看到变化。
 
 | 级别 | 工具 | 效果 |
 |---|---|---|
@@ -210,6 +214,12 @@ postern setup
 | **草稿** | `create_draft`, `create_drafts`, `update_draft`, `delete_draft`, `draft_reply`, `draft_forward` | 草稿留在“草稿”中，不会发送任何邮件。回复会留在它所属的会话中。`create_drafts` 可根据模板或表格写出最多 5,000 份草稿。 |
 | **发送** | `send_message`, `reply_to_message`, `forward_message`, `send_draft`, `send_drafts` | 每封邮件都在窗口中等你。最多 5,000 份草稿的批量发送只需一次批准，之后会在你的限额内发出（默认每小时 10 封、每天 30 封，最多可设为 300 封和 1,000 封）。 |
 | **删除** | `trash_messages`, `delete_permanently` | 每次删除都会逐一列出邮件，并需要你的批准。彻底删除只适用于已在回收站或垃圾邮件中的邮件。 |
+| **Drive**（Mac） | `drive_list_files`, `drive_search_files`, `drive_read_file`, `drive_export_file`, `drive_create_folder`, `drive_write_file`, `drive_import_file`, `drive_save_attachment`, `drive_move`, `drive_trash_files` | 用 Touch ID 选定的一个 Proton Drive 文件夹；选定之前，应用看不到这些工具。文件在隔离的读取器中读取；开启读取后，邮件可以附带 Drive 中的文件。任何文件都不会被覆盖，程序和脚本会被拒绝，链接和隐藏文件从不跟随。每次移到废纸篓都会列出每个文件，并需要你的批准。 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/approval-drive-dark.png">
+  <img src="docs/assets/approval-drive-light.png" alt="Mac 上的 Postern 批准面板：一个应用请求把共享 Drive 文件夹中的 3 个文件移到废纸篓，每个文件都显示大小和日期" width="620">
+</picture>
 
 每个工具、每个参数以及六个提示词都列在 [docs/tools.md](docs/tools.md) 中。
 
@@ -225,6 +235,7 @@ postern setup
 | 应用把同一封邮件发送两次 | 每封邮件的状态会在发出前写入；同一封邮件在十分钟内会被拒绝。 |
 | 某个程序冒充 Bridge | Postern 在你设置时固定 Bridge 的证书，并且绝不会在连接加密之前发送你的密码。 |
 | 你的 Bridge 密码从配置文件中被盗 | 应用设置中只有一个路径，绝无机密。密码存放在系统的机密存储中。 |
+| 应用试图越出你共享的 Drive 文件夹 | 每个路径都会对照该文件夹检查：`..`、链接、硬链接和隐藏名称都会被拒绝。Postern 通过你用 Touch ID 授予的访问权限持有该文件夹，任何应用都无法让它指向别处。 |
 
 Postern 不保留你邮件的任何副本。它的活动日志记录哪个应用在何时调用了哪个工具，从不记录你的邮件内容，每条记录都与前一条链接在一起。没有分析统计，没有遥测。完整的威胁模型见 [docs/threat-model.md](docs/threat-model.md)。
 
@@ -238,6 +249,7 @@ Postern 不保留你邮件的任何副本。它的活动日志记录哪个应用
 | 机密 | 钥匙串，Postern 的访问组 | 桌面密钥环（Secret Service） | DPAPI，你的账户 |
 | 邮件读取器 | 无任何权限的沙盒 | seccomp、Landlock、资源限制 | AppContainer、作业限制 |
 | 把 PDF 和扫描件转成文本 | 支持 | 暂不支持 | 暂不支持 |
+| Proton Drive | 一个文件夹，通过 Proton Drive 应用 | 暂不支持 | 暂不支持 |
 | 应用 | SwiftUI | GTK 4 和 libadwaita | 目前只有命令行，应用即将推出 |
 
 有一条界线发生了变化：在 Linux 和 Windows 上，以你的身份运行的程序可以读取你其他程序的机密，包括 Bridge 的机密。在那里，Postern 保护你免受陌生人邮件和通过 MCP 行事的应用的影响，但无法防范以你的身份运行任意程序的应用：请在开启沙盒的情况下运行你的 AI 应用。[威胁模型](docs/threat-model.md#linux-and-windows)对此有完整说明。
@@ -287,6 +299,12 @@ Postern 不保留你邮件的任何副本。它的活动日志记录哪个应用
 </details>
 
 <details>
+<summary><strong>它能访问 Proton Drive 吗？</strong></summary>
+
+在 Mac 上可以。安装 Proton Drive 应用，然后在 Postern 的工具面板中用 Touch ID 选择一个文件夹。应用可以列出、搜索和读取其中的文件，写入新文件，把附件存到那里，移动、重命名文件，并通过邮件发送它们；移到废纸篓需要等待你的批准。Postern 只使用 Proton Drive 应用同步的文件夹，自己从不连接 Proton Drive 的服务器。Linux 和 Windows 暂不支持。
+</details>
+
+<details>
 <summary><strong>Postern 会看到我的 Proton 密码吗？</strong></summary>
 
 不会。它使用 Proton Mail Bridge 为邮件应用生成的密码，存放在系统的机密存储中。这个密码绝不会进入任何应用的设置，也不会交给 AI。
@@ -326,6 +344,7 @@ flowchart LR
     relay -- "XPC (Mac)、Unix 套接字 (Linux)、<br>命名管道 (Windows)" --> core["Postern 核心<br>策略、审批、机密"]
     core -- "每封邮件一个进程" --> parser["邮件读取器<br>隔离：无网络，<br>无文件，无机密"]
     core -- "TLS，固定证书" --> bridge["Proton Mail Bridge"]
+    core -- "选定的一个文件夹（Mac）" --> drive["Proton Drive 文件夹<br>由其应用同步"]
     you(("你")) -- "Touch ID、polkit、<br>Windows Hello" --> core
 ```
 

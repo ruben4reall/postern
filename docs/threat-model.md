@@ -12,6 +12,7 @@ Windows](#linux-and-windows) says what is the same there and what is not, starti
 - **The power to send as you.**
 - **The Bridge password**, which opens the whole mailbox.
 - **Your choices**: which tools are on, which mailboxes are hidden, how much an app may send.
+- **The files of the Drive folder you share**, on the Mac.
 
 ## Who might try
 
@@ -167,6 +168,29 @@ reads Bridge's own window; a compromised Proton account.
   text and 10 recognized pages are read, and the text comes back marked untrusted.
 - Hard limits on message size (25 MB), MIME depth and part counts.
 
+### The Drive folder (Mac)
+
+The Drive tools reach one folder: the one Proton Drive's app keeps in sync, or a folder inside it. Postern never
+talks to Proton Drive's servers; Proton Drive's app does, outside Postern.
+
+- **Which folder.** You pick it in a standard open panel, then Touch ID confirms it. Postern keeps a security-scoped
+  bookmark to it in its Keychain access group, and the sandbox lets it reach nothing else. No argument, setting or
+  file can point it elsewhere; taking the folder away needs no proof, since it gives apps less.
+- **Leaving the folder (A2).** Every path starts from the folder and is checked part by part with `lstat`: `..`,
+  hidden names, unsafe characters and more than 12 levels are refused, and a link anywhere on the way stops the call.
+  A file with a second name (a hard link) is neither read nor attached: it may be another file of yours under a new
+  name.
+- **A stranger's file (A1).** File names and contents are untrusted, like email. A file is read in
+  `PosternParser.xpc`, the jail that reads attachments, and its text reaches the app marked as untrusted.
+- **Writing.** Files are created with `O_EXCL | O_NOFOLLOW`, so nothing is ever replaced, even by a file that appears
+  between the check and the write. Names that the Mac could run (`.app`, `.command`, `.sh`, `.pkg` and others) are
+  refused, and a file is at most 20 MB.
+- **Files that leave.** A Drive file reaches an email only through `drive_attachments`, with `drive_read_file` on,
+  and the approval panel shows it with its size and SHA-256 fingerprint like any attachment. A copy to Downloads
+  (`drive_export_file`) is marked as downloaded from the internet, so the Mac checks it before it opens.
+- **The Trash.** `drive_trash_files` lists every file and folder in a panel and moves nothing before Touch ID. Postern
+  moves files to the Trash and never erases them itself.
+
 ## What Postern cannot protect against
 
 - **What you approve.** If you approve an email, it leaves.
@@ -174,6 +198,8 @@ reads Bridge's own window; a compromised Proton account.
 - **What an app does with what it read.** Postern controls access to the mailbox, not the app's own network.
 - **Administrator-level malware, or malware that controls your screen or Bridge's window.**
 - **Bridge and Proton.** Postern trusts the Bridge it pinned, and the delivery results Proton records.
+- **The Drive folder on disk.** Proton Drive's app keeps the folder on your Mac, where an app that runs programs as
+  you can reach it like your other files. Postern guards what goes through Postern.
 
 ## Data at rest
 
@@ -184,7 +210,8 @@ reads Bridge's own window; a compromised Proton account.
 | Activity log (time, app, tool, result, count) | Postern's sandbox container | Postern, and you through the window |
 | Update settings, and a downloaded update until it is installed | Same | Postern |
 | Mail | Nowhere | |
-| Attachments an app saved | `~/Downloads/Postern`, marked as downloaded | You |
+| The shared Drive folder, as a bookmark | Data protection Keychain, Postern's access group | Postern |
+| Attachments and Drive files an app saved | `~/Downloads/Postern`, marked as downloaded | You |
 
 ## Linux and Windows
 

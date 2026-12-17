@@ -62,13 +62,13 @@ whether Postern saw it applied.
 
 | Tool | Arguments | What it does |
 |---|---|---|
-| `create_draft` | `to`, `cc`, `bcc`, `from`, `subject`, `body` (plain text), and files: `attachments`, `inline_attachments`, `email_attachments`; `no_attachment` | Saves a draft in Drafts, then reads back how many files Bridge kept: a draft that lost one is removed and the call fails with `attachments_lost`. Nothing is sent. |
-| `create_drafts` | `template`: `subject`, `body`, `attachments`, `inline_attachments`, `email_attachments`, `from`, `cc`, `bcc`; and either `drafts` (1 to 5,000, each with `to`, `values` as a list of `{name, value}` and any field of its own) or `data_file` (a spreadsheet in the outbox); `dry_run`; `skip_invalid`; `no_attachment` | Saves up to 5,000 drafts from one template. `{{name}}` in the subject, body and attachment names is replaced by each draft's value. Every draft is checked first; if one has a problem, none is saved unless `skip_invalid` is true. `dry_run` checks them all and shows the first one, saving nothing. Each draft is composed again when its turn to be saved comes, so thousands never sit in memory, and each is checked to still hold its files. A long batch goes on in the background and the answer gives its `batch` id. Nothing is sent. |
+| `create_draft` | `to`, `cc`, `bcc`, `from`, `subject`, `body` (plain text), and files: `attachments`, `inline_attachments`, `email_attachments`, `drive_attachments`; `no_attachment` | Saves a draft in Drafts, then reads back how many files Bridge kept: a draft that lost one is removed and the call fails with `attachments_lost`. Nothing is sent. |
+| `create_drafts` | `template`: `subject`, `body`, `attachments`, `inline_attachments`, `email_attachments`, `drive_attachments`, `from`, `cc`, `bcc`; and either `drafts` (1 to 5,000, each with `to`, `values` as a list of `{name, value}` and any field of its own) or `data_file` (a spreadsheet in the outbox); `dry_run`; `skip_invalid`; `no_attachment` | Saves up to 5,000 drafts from one template. `{{name}}` in the subject, body, attachment names and Drive paths is replaced by each draft's value. Every draft is checked first; if one has a problem, none is saved unless `skip_invalid` is true. `dry_run` checks them all and shows the first one, saving nothing. Each draft is composed again when its turn to be saved comes, so thousands never sit in memory, and each is checked to still hold its files. A long batch goes on in the background and the answer gives its `batch` id. Nothing is sent. |
 | `draft_reply` | `id`, `body`, `reply_all` (default `false`), `from`, files, `no_attachment` | Saves a reply in Drafts, above a quote of the original, in the same conversation. Proton does not keep a draft's In-Reply-To, so Postern remembers it and puts it back when the draft is sent. Nothing is sent. |
 | `draft_forward` | `id`, `to`, `note`, `include_attachments` (default `true`), `from`, files, `no_attachment` | Saves a forward in Drafts, with the original's attachments. Nothing is sent. |
 | `list_outbox` | none | Lists the files in `~/Downloads/Postern/Outbox` and its subfolders, with their size. On whenever `create_draft`, `create_drafts`, `update_draft`, `draft_reply`, `draft_forward` or `send_message` is. |
 | `batch_status` | `id` (none lists every batch), `all`, `offset`, `limit` (1 to 100) | Shows how a batch stands: what is saved or sent, what waits and why, and the items that need attention. On whenever `create_drafts` or `send_drafts` is. |
-| `update_draft` | `id`, and any of `to`, `cc`, `bcc`, `from`, `subject`, `body`, `attachments`, `inline_attachments`, `email_attachments`, `no_attachment` | Replaces those fields; the others keep their value. The files stay unless one of the three file arguments is given: then they replace them all (`email_attachments` can name the draft's own files). Returns the draft's new id. |
+| `update_draft` | `id`, and any of `to`, `cc`, `bcc`, `from`, `subject`, `body`, `attachments`, `inline_attachments`, `email_attachments`, `drive_attachments`, `no_attachment` | Replaces those fields; the others keep their value. The files stay unless one of the file arguments is given: then they replace them all (`email_attachments` can name the draft's own files). Returns the draft's new id. |
 | `delete_draft` | `id` | Deletes one draft from Drafts. The client also asks you each time. |
 
 ## Send
@@ -79,7 +79,7 @@ nobody else can be written to.
 
 | Tool | Arguments | What it does |
 |---|---|---|
-| `send_message` | `to`, `cc`, `bcc`, `from`, `subject`, `body` (plain text), files (`attachments`, `inline_attachments`, `email_attachments`), `no_attachment` | Writes and sends a new email. |
+| `send_message` | `to`, `cc`, `bcc`, `from`, `subject`, `body` (plain text), files (`attachments`, `inline_attachments`, `email_attachments`, `drive_attachments`), `no_attachment` | Writes and sends a new email. |
 | `reply_to_message` | `id`, `body`, `reply_all` (default `false`), `from`, files, `no_attachment` | Replies above a quote of the original, with files if given. Recipients come from the original; it leaves from your address the original was sent to, unless `from` says otherwise. |
 | `forward_message` | `id`, `to`, `note`, `include_attachments` (default `true`), `from`, files, `no_attachment` | Forwards a message with an optional note, its attachments and any files given. |
 | `send_draft` | `id` | Sends a draft as it is, attachments included, then removes it from Drafts. A draft a batch holds is refused (`duplicate`). |
@@ -98,6 +98,9 @@ Files come three ways, at most 20 files and 20 MB in all per email:
   other, 10 MB in all. Useful for apps that cannot reach the outbox, such as a chat app that just made a CSV.
 - `email_attachments`: attachments of emails the app can read, each `{id, index}` with the index `get_message`
   gives, such as the invoice of one email sent on to your accountant.
+- `drive_attachments` (Mac, once a Drive folder is shared and `drive_read_file` is on): paths of files in that
+  folder, such as `Candidatures/CV.pdf`, up to 20. In `create_drafts`, `{{name}}` works in them too, so each
+  application can carry its own letter.
 
 An email whose subject or text announces a file (`ci-joint`, `pièce jointe`, `en PJ`, `attached`, `anbei`,
 `adjunto`, `in allegato`, `em anexo`, `bijlage` and their variants) and carries none is refused with
@@ -158,6 +161,26 @@ Both take `ids`: 1 to 100 message ids. Each call opens a panel that lists every 
 |---|---|
 | `trash_messages` | Moves messages to Trash, from the folder they really are in. They can be moved back with `move_messages` until Trash is emptied. |
 | `delete_permanently` | Erases messages that are already in Trash or Spam. This cannot be undone. |
+
+## Drive
+
+On the Mac, Postern can reach one folder of Proton Drive: the folder Proton Drive's app keeps in sync, or a folder
+inside it, chosen in Postern's Tools pane with Touch ID. Postern never talks to Proton Drive's servers; the app does.
+Until a folder is chosen, apps do not see these tools. Every path starts from that folder, with folders separated by
+`/`; `..`, hidden names and links are refused. File names and contents are untrusted, like email.
+
+| Tool | Arguments | What it does |
+|---|---|---|
+| `drive_list_files` | `folder`, `depth` (1 to 5), `limit` | Lists files and folders with their size, date, and whether they are only in the cloud. |
+| `drive_search_files` | `name`, `extensions`, `folder`, `modified_since`, `limit` | Finds files by part of the name (case and accents ignored), type or date, newest first. |
+| `drive_read_file` | `path`, `max_chars` | Reads the text of a file in the sandboxed reader, as `read_attachment` does. A file only in the cloud is downloaded first. At most 17 MB. With it on, the tools that write an email take `drive_attachments`. |
+| `drive_export_file` | `path` | Copies a file into `~/Downloads/Postern`, marked as downloaded from the internet, with a number if the name is taken. At most 20 MB; programs and scripts are refused. |
+| `drive_create_folder` | `path` | Creates a folder and any missing folder on the way. |
+| `drive_write_file` | `path`, `text` or `base64`, `rename_if_taken` | Writes a new file, at most 20 MB. A taken name gets a number (`Name 2.pdf`) unless `rename_if_taken` is false. Programs and scripts (`.app`, `.command`, `.sh`, `.pkg` and others) are refused. |
+| `drive_import_file` | `name`, `to_folder` | Copies a file of `~/Downloads/Postern/Outbox` (as `list_outbox` gives it) into the folder, with a number if the name is taken. Programs and scripts are refused. |
+| `drive_save_attachment` | `message_id`, `index`, `folder`, `name` | Saves an email's attachment in the folder, with a number if the name is taken. |
+| `drive_move` | `path`, `to_folder`, `new_name` | Moves or renames a file or folder. Never replaces anything. |
+| `drive_trash_files` | `paths` (1 to 100) | Opens a panel that lists every file, and moves them to the Trash only after Touch ID. |
 
 ## Refusals
 

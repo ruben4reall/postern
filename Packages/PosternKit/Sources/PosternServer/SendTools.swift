@@ -21,6 +21,8 @@ struct SendTools {
     var batchSpacing: Duration = .seconds(2)
     /// How long a batch call waits for its batch before answering with its progress.
     var inlineWait: Duration = .seconds(45)
+    /// The Drive folder the user shared, for drive_attachments; nil while there is none.
+    var drive: (any DriveBackend)?
 
     static let quoteLimit = 20_000
     static let batchLimit = 5000
@@ -333,8 +335,9 @@ struct SendTools {
         return message
     }
 
-    /// The three ways a client gives files: outbox names, content it wrote, and attachments of emails it read.
-    static let fileArguments = ["attachments", "inline_attachments", "email_attachments"]
+    /// The ways a client gives files: outbox names, content it wrote, attachments of emails it read, and files of
+    /// the shared Drive folder.
+    static let fileArguments = ["attachments", "inline_attachments", "email_attachments", "drive_attachments"]
 
     static func givesFiles(_ arguments: [String: Value]) -> Bool {
         fileArguments.contains { arguments[$0] != nil }
@@ -345,6 +348,7 @@ struct SendTools {
         try await outboxFiles(arguments["attachments"], cache: cache)
             + inlineFiles(arguments["inline_attachments"])
             + emailFiles(arguments["email_attachments"], cache: cache)
+            + driveFiles(arguments["drive_attachments"], cache: cache)
     }
 
     /// An email whose text announces a file ("ci-joint", "attached", "anbei"…) and carries none is stopped: the
@@ -352,7 +356,7 @@ struct SendTools {
     func requireAnnouncedFiles(_ message: OutgoingMessage, _ arguments: [String: Value], subject: Bool = true) throws {
         guard bool(arguments["no_attachment"]) != true, message.attachments.isEmpty else { return }
         guard let words = (subject ? AttachmentMention.found(in: message.subject) : nil) ?? AttachmentMention.found(in: AttachmentMention.ownText(message.body)) else { return }
-        throw PosternError(.attachmentMissing, "The email says \"\(words)\" but no file is attached, so nothing was done. Attach the files (attachments from the outbox, inline_attachments, or email_attachments), or pass no_attachment: true if no file is meant.")
+        throw PosternError(.attachmentMissing, "The email says \"\(words)\" but no file is attached, so nothing was done. Attach the files (attachments from the outbox, inline_attachments, email_attachments or drive_attachments), or pass no_attachment: true if no file is meant.")
     }
 
     /// Files the client wrote itself: text, or base64 for anything else, 10 MB at most in all.
@@ -411,6 +415,36 @@ struct SendTools {
                 files.append(known)
             } else {
                 let file = try await backend.attachment(id, index: index)
+                cache?.keep(file, as: key)
+                files.append(file)
+            }
+        }
+        return files
+    }
+
+    /// Files of the shared Drive folder, by path. Attaching one gives its content away, as reading it does: it needs
+    /// drive_read_file, and the panel shows each file before anything leaves.
+    func driveFiles(_ value: Value?, cache: AttachmentCache? = nil) async throws -> [OutgoingAttachment] {
+        guard let value else { return [] }
+        guard let drive else {
+            throw PosternError(.notConfigured, "drive_attachments needs a Drive folder; the user has not shared one in Postern.")
+        }
+        guard policy.allows(.driveReadFile) else {
+            throw PosternError(.policyDisabled, "drive_attachments needs drive_read_file, which the user has not enabled in Postern.")
+        }
+        guard case .array(let list) = value, list.count <= 20 else {
+            throw PosternError(.invalidArgument, "drive_attachments is a list of at most 20 paths from drive_list_files or drive_search_files.")
+        }
+        var files: [OutgoingAttachment] = []
+        for item in list {
+            guard case .string(let path) = item, !path.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                throw PosternError(.invalidArgument, "drive_attachments is a list of paths, such as Invoices/2026/invoice.pdf.")
+            }
+            let key = "drive:\(path)"
+            if let known = cache?.file(key) {
+                files.append(known)
+            } else {
+                let file = try await drive.attachment(path)
                 cache?.keep(file, as: key)
                 files.append(file)
             }

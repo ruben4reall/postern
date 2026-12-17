@@ -271,7 +271,7 @@ final class PosternApp {
         } else if policy.paused {
             state = "Paused"
         } else {
-            state = "On, \(policy.enabledTools.count) of \(ToolID.switchable.count) tools on"
+            state = "On, \(policy.enabledTools.count) of \(ToolID.offeredHere.count) tools on"
         }
         adw_window_title_set_subtitle(opaque(windowTitle), state)
         gtk_button_set_label(cast(pauseButton), policy.paused ? "Resume" : "Pause")

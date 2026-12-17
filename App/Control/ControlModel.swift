@@ -58,6 +58,8 @@ final class ControlModel {
     var policy: Policy = .initial
     var configured = false
     var connectedApps: [String] = []
+    /// The Drive folder the drive_ tools reach; nil until the user chooses one.
+    var driveFolder: URL?
     var mailboxes: [MailboxInfo] = []
     var mailboxState: MailboxState = .idle
     var clients: [ClientRow] = []
@@ -129,6 +131,7 @@ final class ControlModel {
         pin = try? state.vault.read(.certificatePin, as: CertificatePin.self)
         endpoint = try? state.vault.read(.bridgeEndpoint, as: BridgeEndpoint.self)
         clients = ClientConnector.rows()
+        driveFolder = DriveAccess.shared.folder
         Task { batches = await state.board.all() }
     }
 
@@ -274,6 +277,50 @@ final class ControlModel {
         await update(String(localized: "allow your Mac password for Postern", comment: "Touch ID: “Postern” is trying to …")) { $0.allowPasswordFallback = value }
     }
 
+    // MARK: Drive
+
+    /// Lets the user pick the Drive folder apps may reach, then proves it is them: it gives apps more.
+    func chooseDriveFolder() async {
+        guard isLive else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
+        panel.canCreateDirectories = true
+        panel.prompt = String(localized: "Share with Postern")
+        panel.message = String(localized: "Choose your Proton Drive folder, or a folder inside it. Apps will reach only this folder.")
+        panel.directoryURL = DriveAccess.suggestedFolder
+        NSApp.activate()
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        switch await Authenticator.confirm(String(localized: "let your apps reach the folder \(url.lastPathComponent)", comment: "Touch ID: “Postern” is trying to … (a folder name)"),
+                                           allowPassword: policy.allowPasswordFallback) {
+        case .confirmed: break
+        case .cancelled: return
+        case .unavailable:
+            notice = String(localized: "Touch ID isn't available right now. Open the lid or connect your Apple Watch, or allow the Mac password in Security.")
+            return
+        }
+        do {
+            try DriveAccess.shared.choose(url)
+            notice = nil
+        } catch {
+            notice = String(localized: "Postern couldn't keep access to this folder.")
+        }
+        refresh()
+    }
+
+    /// Taking the folder away gives apps less: no Touch ID.
+    func forgetDriveFolder() {
+        guard isLive else { return }
+        try? DriveAccess.shared.forget()
+        refresh()
+    }
+
+    func showDriveFolder() {
+        guard isLive, let driveFolder else { return }
+        NSWorkspace.shared.activateFileViewerSelecting([driveFolder])
+    }
+
     func showOutbox() {
         guard isLive else { return }
         PosternFolders.prepare()
@@ -328,6 +375,8 @@ struct TierCopy {
                              summary: String(localized: "Every email waits for you on a panel, and leaves only after Touch ID."))
         case .delete: TierCopy(title: String(localized: "tier.delete", defaultValue: "Delete", comment: "A tier of tools, as a heading"), verb: String(localized: "delete mail", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"), symbol: "trash",
                                summary: String(localized: "Each deletion lists every message and needs Touch ID."))
+        case .drive: TierCopy(title: String(localized: "tier.drive", defaultValue: "Drive", comment: "A tier of tools, as a heading"), verb: String(localized: "reach your Drive folder", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"), symbol: "externaldrive.connected.to.line.below",
+                              summary: String(localized: "One folder of your Proton Drive. Nothing is replaced; the Trash needs Touch ID."))
         }
     }
 }
@@ -477,6 +526,46 @@ struct ToolCopy {
             ToolCopy(title: String(localized: "Erase for good"), verb: String(localized: "erase mail for good", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
                      allows: String(localized: "Erase messages already in Trash or Spam. Each time, with Touch ID."),
                      risk: String(localized: "Erased messages cannot be recovered."))
+        case .driveListFiles:
+            ToolCopy(title: String(localized: "List Drive files"), verb: String(localized: "see the files in your Drive folder", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "List the files and folders of the Drive folder you chose."),
+                     risk: String(localized: "Apps learn the names, sizes and dates of those files."))
+        case .driveSearchFiles:
+            ToolCopy(title: String(localized: "Search Drive files"), verb: String(localized: "search your Drive folder", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Find files of that folder by name, type or date."),
+                     risk: String(localized: "Apps learn the names, sizes and dates of those files."))
+        case .driveReadFile:
+            ToolCopy(title: String(localized: "Read Drive files"), verb: String(localized: "read the files in your Drive folder", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Read the text of PDFs, scans, photos of documents, spreadsheets and text files in that folder, in Postern's sandboxed reader."),
+                     risk: String(localized: "Apps read what those files say, and can attach them to an email that waits for your approval."))
+        case .driveExportFile:
+            ToolCopy(title: String(localized: "Copy Drive files to Downloads"), verb: String(localized: "copy files from your Drive to Downloads", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Copy a file of the Drive folder into Downloads › Postern on this Mac, marked as downloaded from the internet. Up to 20 MB; programs and scripts are refused."),
+                     risk: String(localized: "Copies of your Drive files land on this Mac."))
+        case .driveCreateFolder:
+            ToolCopy(title: String(localized: "Create Drive folders"), verb: String(localized: "create folders in your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Create folders inside the Drive folder you chose."),
+                     risk: String(localized: "New folders appear in your Drive."))
+        case .driveWriteFile:
+            ToolCopy(title: String(localized: "Write Drive files"), verb: String(localized: "write files in your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Write new files, up to 20 MB, that Proton Drive uploads. A file is never replaced, and programs and scripts are refused."),
+                     risk: String(localized: "New files appear in your Drive, written by an app."))
+        case .driveImportFile:
+            ToolCopy(title: String(localized: "Copy outbox files to Drive"), verb: String(localized: "copy files from the outbox to your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Copy a file you put in Downloads › Postern › Outbox into the Drive folder, with a number if the name is taken."),
+                     risk: String(localized: "Files from your Mac appear in your Drive."))
+        case .driveSaveAttachment:
+            ToolCopy(title: String(localized: "Save attachments to Drive"), verb: String(localized: "save attachments to your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Save an attachment of your mail into the Drive folder, with a number if the name is taken."),
+                     risk: String(localized: "A file from a stranger lands in your Drive. Programs and scripts are refused."))
+        case .driveMove:
+            ToolCopy(title: String(localized: "Move and rename in Drive"), verb: String(localized: "move and rename files in your Drive", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Move files and folders inside the Drive folder, or rename them. Nothing is replaced."),
+                     risk: String(localized: "Files can end up somewhere you don't expect; nothing is lost."))
+        case .driveTrashFiles:
+            ToolCopy(title: String(localized: "Move Drive files to the Trash"), verb: String(localized: "move files of your Drive to the Trash", comment: "Completes the Touch ID sentence “Postern” is trying to let your apps …"),
+                     allows: String(localized: "Move files to the Trash. Each time, you approve the list with Touch ID."),
+                     risk: String(localized: "Files leave your Drive folder; you can put them back from the Trash."))
         }
     }
 }

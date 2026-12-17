@@ -19,6 +19,12 @@ struct PanelPresenter: ApprovalPresenter {
             AnyView(DeletionView(request: request, deadline: deadline, decide: decide))
         }
     }
+
+    func presentFileDeletion(_ request: FileDeletionRequest, deadline: Date) async -> ApprovalIntent {
+        await ApprovalPanelController.shared.present(title: String(localized: "Approve Trash"), height: FileDeletionView.height(for: request)) { decide in
+            AnyView(FileDeletionView(request: request, deadline: deadline, decide: decide))
+        }
+    }
 }
 
 @MainActor
@@ -414,5 +420,79 @@ struct DeletionView: View {
         return request.permanent
             ? String(localized: "\(request.client) wants to erase \(count) emails for good")
             : String(localized: "\(request.client) wants to move \(count) emails to Trash")
+    }
+}
+
+/// Files of the shared Drive folder an app wants to move to the Trash, each listed by its path.
+struct FileDeletionView: View {
+    let request: FileDeletionRequest
+    let deadline: Date
+    let decide: (ApprovalIntent) -> Void
+    @State private var reason = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            PanelHeader(symbol: "trash", signal: .warning,
+                        title: Text(title),
+                        detail: Text(String(localized: "From the folder \(request.folder). They go to the Trash, where you can put them back.")),
+                        deadline: deadline)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(request.items.enumerated()), id: \.element.id) { index, item in
+                        if index > 0 { Rectangle().fill(Theme.border).frame(height: 1) }
+                        HStack(spacing: 10) {
+                            Image(systemName: item.isFolder ? "folder" : "doc")
+                                .foregroundStyle(Theme.textWeak).frame(width: 18)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.path)
+                                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.text)
+                                    .lineLimit(1).truncationMode(.middle)
+                                HStack(spacing: 6) {
+                                    Text(item.isFolder ? String(localized: "Folder, with everything in it") : ByteCountFormatter.string(fromByteCount: Int64(item.size ?? 0), countStyle: .file))
+                                    if let date = item.modified {
+                                        Text("·").foregroundStyle(Theme.hint)
+                                        Text(date.formatted(date: .abbreviated, time: .shortened))
+                                    }
+                                }
+                                .font(.system(size: 12)).foregroundStyle(Theme.textWeak)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 9)
+                        .padding(.horizontal, 14)
+                    }
+                }
+            }
+            .background(Theme.canvas)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(Theme.border))
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 36)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            GlassActionBar(reason: $reason) {
+                Button("Keep Them") { decide(.reject(reason: reason.isEmpty ? nil : reason)) }
+                    .buttonStyle(.proton(.secondary, size: .large)).fixedSize()
+                Button {
+                    decide(.send)
+                } label: {
+                    Label(String(localized: "Move to Trash with Touch ID"), systemImage: "touchid")
+                }
+                .buttonStyle(.proton(.warning, size: .large))
+                .fixedSize()
+            }
+        }
+        .frame(width: 620, height: Self.height(for: request))
+        .background(Theme.canvas)
+    }
+
+    /// Tall enough for six files, under a detail on two lines; longer lists scroll.
+    static func height(for request: FileDeletionRequest) -> CGFloat {
+        CGFloat(232 + 56 * min(request.items.count, 6))
+    }
+
+    private var title: String {
+        String(localized: "\(request.client) wants to move \(request.items.count) files to the Trash")
     }
 }

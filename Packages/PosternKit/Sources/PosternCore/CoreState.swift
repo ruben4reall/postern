@@ -31,12 +31,15 @@ public struct CorePlatform: Sendable {
     public var storeClosedMessage: String
     /// What to tell a client while Postern is not set up.
     public var notConfiguredMessage: String
+    /// The Drive folder the user shared, already reachable by this process; nil while there is none.
+    public var driveFolder: @Sendable () -> URL?
 
     public init(
         vault: any SecretStore, reader: any MessageReading, presenter: any ApprovalPresenter,
         authenticator: any Authenticating, supportFolder: URL, version: String,
         storeClosedMessage: String = "Postern cannot read its settings right now: the system keeps its secret store closed. Unlock your computer or your keyring, then try again.",
-        notConfiguredMessage: String = "Postern is not set up yet. Open Postern to finish setup."
+        notConfiguredMessage: String = "Postern is not set up yet. Open Postern to finish setup.",
+        driveFolder: @escaping @Sendable () -> URL? = { nil }
     ) {
         self.vault = vault
         self.reader = reader
@@ -46,6 +49,7 @@ public struct CorePlatform: Sendable {
         self.version = version
         self.storeClosedMessage = storeClosedMessage
         self.notConfiguredMessage = notConfiguredMessage
+        self.driveFolder = driveFolder
     }
 }
 
@@ -79,6 +83,9 @@ public final class CoreState: @unchecked Sendable {
     private var storeClosed = false
     private var lastRetry = Date.distantPast
     private var knownBatchKey: SymmetricKey?
+    #if os(macOS)
+    private var knownDrive: DriveFolder?
+    #endif
     private let changeHandlers = ChangeHandlers()
 
     public init(platform: CorePlatform) {
@@ -193,6 +200,28 @@ public final class CoreState: @unchecked Sendable {
         }
     }
 
+    /// The Drive folder the user shared, read through the same sandboxed reader as mail; nil while there is none.
+    public var drive: (any DriveBackend)? {
+        #if os(macOS)
+        guard let url = platform.driveFolder() else { return nil }
+        return lock.withLock {
+            if let known = knownDrive, known.root == url.standardizedFileURL.resolvingSymlinksInPath() { return known }
+            let folder = DriveFolder(root: url, reader: platform.reader)
+            knownDrive = folder
+            return folder
+        }
+        #else
+        return nil
+        #endif
+    }
+
+    /// Tells every client to fetch the tool list again, after the Drive folder was chosen or forgotten.
+    public func driveChanged() {
+        let current = lock.withLock { sessions.values.map(\.session) }
+        for session in current { Task { await session.toolsChanged() } }
+        changed()
+    }
+
     /// Re-reads the policy only, keeping the Bridge session, and pushes the new tool list to every client.
     public func reloadPolicy() {
         let policy = PolicyStore(vault: vault).load()
@@ -224,7 +253,8 @@ public final class CoreState: @unchecked Sendable {
                 self?.record(report, client: connection?.clientName ?? "MCP client")
             },
             desk: desk, ledger: ledger,
-            clientName: { [weak connection] in connection?.clientName ?? "An app" }, board: board
+            clientName: { [weak connection] in connection?.clientName ?? "An app" }, board: board,
+            drive: { [weak self] in self?.drive }
         )
         lock.withLock { sessions[key] = (session, connection) }
         changed()

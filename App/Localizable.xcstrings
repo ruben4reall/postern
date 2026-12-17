@@ -826,6 +826,226 @@
         }
       }
     },
+    "%@ wants to move %lld files to the Trash" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ wants to move %2$lld file to the Trash"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ wants to move %2$lld files to the Trash"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ möchte %2$lld Datei in den Papierkorb legen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ möchte %2$lld Dateien in den Papierkorb legen"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ quiere mover %2$lld archivo a la Papelera"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ quiere mover %2$lld archivos a la Papelera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ quiere mover %2$lld archivos a la Papelera"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ veut placer %2$lld fichier dans la Corbeille"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ veut placer %2$lld fichiers dans la Corbeille"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ veut placer %2$lld fichiers dans la Corbeille"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ vuole spostare %2$lld file nel Cestino"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ vuole spostare %2$lld file nel Cestino"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ vuole spostare %2$lld file nel Cestino"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ が %2$lld 個のファイルをゴミ箱に移動するよう求めています"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@이(가) 파일 %2$lld개를 휴지통으로 옮기려고 합니다"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ wil %2$lld bestand naar Prullenbak verplaatsen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ wil %2$lld bestanden naar Prullenbak verplaatsen"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ chce przenieść %2$lld plik do Kosza"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ chce przenieść %2$lld pliki do Kosza"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ chce przenieść %2$lld plików do Kosza"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ chce przenieść %2$lld pliku do Kosza"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ quer mover %2$lld arquivo para a Lixeira"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ quer mover %2$lld arquivos para a Lixeira"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ quer mover %2$lld arquivos para a Lixeira"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ 想要将 %2$lld 个文件移到回收站"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%@ wants to send %lld emails" : {
       "localizations" : {
         "de" : {
@@ -4852,6 +5072,70 @@
         }
       }
     },
+    "A file from a stranger lands in your Drive. Programs and scripts are refused." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Datei von Fremden landet in deinem Drive. Programme und Skripte werden abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un archivo de un desconocido llega a tu Drive. Se rechazan programas y scripts."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un fichier d’un inconnu arrive dans votre Drive. Les programmes et scripts sont refusés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un file di uno sconosciuto finisce nel tuo Drive. Programmi e script vengono rifiutati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見知らぬ人からのファイルが Drive に入ります。プログラムとスクリプトは拒否されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모르는 사람이 보낸 파일이 Drive에 들어옵니다. 프로그램과 스크립트는 거부됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bestand van een onbekende komt in je Drive. Programma’s en scripts worden geweigerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik od nieznajomego trafia na Twój Drive. Programy i skrypty są odrzucane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um arquivo de um desconhecido chega ao seu Drive. Programas e scripts são recusados."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自陌生人的文件会进入你的 Drive。程序和脚本会被拒绝。"
+          }
+        }
+      }
+    },
     "A file from a stranger lands on your Mac. macOS checks it before it opens." : {
       "localizations" : {
         "de" : {
@@ -7568,6 +7852,70 @@
         }
       }
     },
+    "Apps learn the names, sizes and dates of those files." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps erfahren Name, Größe und Datum dieser Dateien."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps conocen los nombres, tamaños y fechas de esos archivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les apps apprennent le nom, la taille et la date de ces fichiers."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le app vedono nomi, dimensioni e date di quei file."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリはそれらのファイルの名前、サイズ、日付を知ることができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 해당 파일의 이름, 크기, 날짜를 알게 됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps zien de namen, groottes en datums van die bestanden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacje poznają nazwy, rozmiary i daty tych plików."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os apps ficam sabendo os nomes, tamanhos e datas desses arquivos."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用会知道这些文件的名称、大小和日期。"
+          }
+        }
+      }
+    },
     "Apps learn who writes to you and how often." : {
       "localizations" : {
         "de" : {
@@ -7824,6 +8172,70 @@
         }
       }
     },
+    "Apps read what those files say, and can attach them to an email that waits for your approval." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps lesen, was in diesen Dateien steht, und können sie an eine E-Mail anhängen, die auf deine Bestätigung wartet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps leen lo que dicen esos archivos y pueden adjuntarlos a un correo que espera tu aprobación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les apps lisent ce que disent ces fichiers, et peuvent les joindre à un e-mail qui attend votre validation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le app leggono il contenuto di quei file e possono allegarli a un’email che attende la tua approvazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリはそれらのファイルの内容を読み、あなたの承認を待つメールに添付できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 해당 파일의 내용을 읽고, 승인을 기다리는 메일에 첨부할 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps lezen wat er in die bestanden staat, en kunnen ze bijvoegen bij een e-mail die op je goedkeuring wacht."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacje czytają treść tych plików i mogą załączyć je do e-maila, który czeka na Twoje zatwierdzenie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os apps leem o que esses arquivos dizem e podem anexá-los a um e-mail que aguarda sua aprovação."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用会读取这些文件的内容，并可将其附加到等待你批准的邮件中。"
+          }
+        }
+      }
+    },
     "Apps read what your attachments say, like reading the messages themselves." : {
       "localizations" : {
         "de" : {
@@ -7948,6 +8360,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "应用看不到任何工具，所有调用都会被拒绝。恢复需要 Touch ID。"
+          }
+        }
+      }
+    },
+    "Apps see the Drive tools once you choose a folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps sehen die Drive-Werkzeuge, sobald du einen Ordner wählst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps ven las herramientas de Drive en cuanto eliges una carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les apps voient les outils Drive dès que vous choisissez un dossier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le app vedono gli strumenti di Drive non appena scegli una cartella."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを選ぶと、アプリに Drive のツールが表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더를 선택하면 앱에 Drive 도구가 보입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps zien de Drive-tools zodra je een map kiest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacje zobaczą narzędzia Drive, gdy wybierzesz folder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os apps veem as ferramentas do Drive assim que você escolhe uma pasta."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择文件夹后，应用即可看到 Drive 工具。"
           }
         }
       }
@@ -9746,6 +10222,134 @@
         }
       }
     },
+    "Choose Another…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderen wählen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir otra…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En choisir un autre…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegline un’altra…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別のフォルダを選択…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 폴더 선택…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere kiezen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz inny…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher outra…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择其他…"
+          }
+        }
+      }
+    },
+    "Choose Folder…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner wählen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un dossier…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli cartella…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを選択…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 선택…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map kiezen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz folder…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher pasta…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择文件夹…"
+          }
+        }
+      }
+    },
     "Choose a Claude Code profile folder, the one CLAUDE_CONFIG_DIR points to." : {
       "localizations" : {
         "de" : {
@@ -9870,6 +10474,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择应用能看到什么。隐藏的邮箱对它们来说不存在：不会出现在列表和搜索中，其中的邮件也会被拒绝访问。"
+          }
+        }
+      }
+    },
+    "Choose your Proton Drive folder, or a folder inside it. Apps will reach only this folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle deinen Proton-Drive-Ordner oder einen Ordner darin. Apps erreichen nur diesen Ordner."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige tu carpeta de Proton Drive, o una carpeta dentro de ella. Las apps solo llegarán a esta carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez votre dossier Proton Drive, ou un dossier à l’intérieur. Les apps n’atteindront que ce dossier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli la tua cartella di Proton Drive, o una cartella al suo interno. Le app raggiungeranno solo questa cartella."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Drive のフォルダ、またはその中のフォルダを選んでください。アプリはこのフォルダにしかアクセスできません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Drive 폴더나 그 안의 폴더를 선택하세요. 앱은 이 폴더에만 접근할 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies je Proton Drive-map, of een map daarin. Apps kunnen alleen bij deze map."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz folder Proton Drive albo folder w nim. Aplikacje będą miały dostęp tylko do tego folderu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha sua pasta do Proton Drive, ou uma pasta dentro dela. Os apps só vão acessar esta pasta."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择你的 Proton Drive 文件夹，或其中的某个文件夹。应用只能访问这个文件夹。"
           }
         }
       }
@@ -10386,6 +11054,70 @@
         }
       }
     },
+    "Copies of your Drive files land on this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopien deiner Drive-Dateien landen auf diesem Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las copias de tus archivos de Drive llegan a este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des copies de vos fichiers du Drive arrivent sur ce Mac."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie dei tuoi file di Drive finiscono su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルのコピーがこの Mac に置かれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일의 사본이 이 Mac에 저장됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieën van je Drive-bestanden komen op deze Mac terecht."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopie plików z Drive trafiają na tego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópias dos seus arquivos do Drive chegam a este Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Drive 文件的副本会保存到这台 Mac 上。"
+          }
+        }
+      }
+    },
     "Copy" : {
       "localizations" : {
         "de" : {
@@ -10450,6 +11182,262 @@
         }
       }
     },
+    "Copy Drive files to Downloads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Dateien in Downloads kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar archivos de Drive a Descargas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier des fichiers du Drive dans Téléchargements"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia file di Drive in Download"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルをダウンロードにコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일을 다운로드로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-bestanden naar Downloads kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiowanie plików z Drive do Pobranych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar arquivos do Drive para Downloads"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Drive 文件复制到“下载”"
+          }
+        }
+      }
+    },
+    "Copy a file of the Drive folder into Downloads › Postern on this Mac, marked as downloaded from the internet. Up to 20 MB; programs and scripts are refused." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Datei des Drive-Ordners in Downloads › Postern auf diesem Mac kopieren, als aus dem Internet heruntergeladen markiert. Bis 20 MB; Programme und Skripte werden abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar un archivo de la carpeta de Drive en Descargas › Postern en este Mac, marcado como descargado de internet. Hasta 20 MB; se rechazan programas y scripts."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier un fichier du dossier Drive dans Téléchargements › Postern sur ce Mac, marqué comme téléchargé depuis Internet. Jusqu’à 20 Mo ; les programmes et scripts sont refusés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia un file della cartella di Drive in Download › Postern su questo Mac, contrassegnato come scaricato da internet. Fino a 20 MB; programmi e script vengono rifiutati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive フォルダのファイルを、インターネットからダウンロードした印を付けてこの Mac の「ダウンロード › Postern」にコピーします。最大 20 MB で、プログラムとスクリプトは拒否されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더의 파일을 인터넷에서 다운로드됨 표시와 함께 이 Mac의 다운로드 › Postern으로 복사합니다. 최대 20MB이며, 프로그램과 스크립트는 거부됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bestand van de Drive-map naar Downloads › Postern op deze Mac kopiëren, gemarkeerd als gedownload van internet. Tot 20 MB; programma’s en scripts worden geweigerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiuje plik z folderu Drive do folderu Pobrane › Postern na tym Macu, z oznaczeniem jako pobrany z internetu. Do 20 MB; programy i skrypty są odrzucane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar um arquivo da pasta do Drive para Downloads › Postern neste Mac, marcado como baixado da internet. Até 20 MB; programas e scripts são recusados."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Drive 文件夹中的文件复制到这台 Mac 的“下载 › Postern”，并标记为从互联网下载。最大 20 MB；程序和脚本会被拒绝。"
+          }
+        }
+      }
+    },
+    "Copy a file you put in Downloads › Postern › Outbox into the Drive folder, with a number if the name is taken." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Datei, die du in Downloads › Postern › Outbox legst, in den Drive-Ordner kopieren, mit einer Nummer, wenn der Name schon vergeben ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar un archivo que pongas en Descargas › Postern › Outbox en la carpeta de Drive, con un número si el nombre ya existe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier un fichier que vous placez dans Téléchargements › Postern › Outbox vers le dossier Drive, avec un numéro si le nom est déjà pris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia un file che metti in Download › Postern › Outbox nella cartella di Drive, con un numero se il nome è già usato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ダウンロード › Postern › Outbox」に置いたファイルを Drive フォルダにコピーします。同じ名前があれば番号を付けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드 › Postern › Outbox에 넣어 둔 파일을 Drive 폴더로 복사합니다. 같은 이름이 있으면 번호를 붙입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bestand dat je in Downloads › Postern › Outbox zet naar de Drive-map kopiëren, met een nummer als de naam al bestaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiuje plik umieszczony przez Ciebie w folderze Pobrane › Postern › Outbox do folderu Drive, z numerem, jeśli nazwa jest zajęta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar um arquivo que você coloca em Downloads › Postern › Outbox para a pasta do Drive, com um número se o nome já existir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将你放在“下载 › Postern › Outbox”中的文件复制到 Drive 文件夹，若名称已被占用则加上编号。"
+          }
+        }
+      }
+    },
+    "Copy outbox files to Drive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox-Dateien in Drive kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar archivos de Outbox a Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier des fichiers de l’Outbox dans le Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia file di Outbox in Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox のファイルを Drive にコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox 파일을 Drive로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox-bestanden naar Drive kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiowanie plików z Outbox na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar arquivos da Outbox para o Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Outbox 中的文件复制到 Drive"
+          }
+        }
+      }
+    },
     "Count the messages of a mailbox by sender, to find the newsletters that fill it." : {
       "localizations" : {
         "de" : {
@@ -10510,6 +11498,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按发件人统计某个邮箱里的邮件，找出塞满邮箱的新闻简报。"
+          }
+        }
+      }
+    },
+    "Create Drive folders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Ordner erstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear carpetas en Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer des dossiers dans le Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea cartelle in Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive にフォルダを作成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더 만들기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-mappen maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tworzenie folderów na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar pastas no Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建 Drive 文件夹"
           }
         }
       }
@@ -10638,6 +11690,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "创建文件夹和标签"
+          }
+        }
+      }
+    },
+    "Create folders inside the Drive folder you chose." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner im gewählten Drive-Ordner erstellen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear carpetas dentro de la carpeta de Drive que elegiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer des dossiers dans le dossier Drive que vous avez choisi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea cartelle nella cartella di Drive che hai scelto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選んだ Drive フォルダの中にフォルダを作成します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 Drive 폴더 안에 폴더를 만듭니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mappen maken in de gekozen Drive-map."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tworzy foldery w wybranym folderze Drive."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar pastas dentro da pasta do Drive que você escolheu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你所选的 Drive 文件夹中创建文件夹。"
           }
         }
       }
@@ -12434,6 +13550,198 @@
         }
       }
     },
+    "Files can end up somewhere you don't expect; nothing is lost." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien können woanders landen, als du erwartest; nichts geht verloren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los archivos pueden acabar donde no esperas; no se pierde nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des fichiers peuvent se retrouver là où vous ne les attendez pas ; rien n’est perdu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I file possono finire dove non te lo aspetti; nulla va perso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルが思わぬ場所に移ることがありますが、失われることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일이 예상하지 못한 곳으로 옮겨질 수 있지만, 사라지지는 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden kunnen ergens terechtkomen waar je ze niet verwacht; er gaat niets verloren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pliki mogą trafić w nieoczekiwane miejsce; nic nie ginie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos podem ir parar onde você não espera; nada se perde."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件可能会出现在你意想不到的位置，但不会丢失。"
+          }
+        }
+      }
+    },
+    "Files from your Mac appear in your Drive." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien von deinem Mac erscheinen in deinem Drive."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparecen archivos de tu Mac en tu Drive."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des fichiers de votre Mac apparaissent dans votre Drive."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel tuo Drive compaiono file del tuo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac のファイルが Drive に現れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac의 파일이 Drive에 생깁니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er verschijnen bestanden van je Mac in je Drive."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Drive pojawiają się pliki z Twojego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos do seu Mac aparecem no seu Drive."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Mac 上的文件会出现在你的 Drive 中。"
+          }
+        }
+      }
+    },
+    "Files leave your Drive folder; you can put them back from the Trash." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien verlassen deinen Drive-Ordner; du kannst sie aus dem Papierkorb zurücklegen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los archivos salen de tu carpeta de Drive; puedes recuperarlos de la Papelera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fichiers quittent votre dossier Drive ; vous pouvez les remettre en place depuis la Corbeille."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I file lasciano la tua cartella di Drive; puoi ripristinarli dal Cestino."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルは Drive フォルダからなくなりますが、ゴミ箱から元に戻せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일이 Drive 폴더에서 빠집니다. 휴지통에서 다시 꺼낼 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden verdwijnen uit je Drive-map; je kunt ze terugzetten vanuit Prullenbak."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pliki znikają z folderu Drive; możesz je przywrócić z Kosza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os arquivos saem da sua pasta do Drive; você pode trazê-los de volta da Lixeira."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件会离开你的 Drive 文件夹；你可以从回收站把它们放回去。"
+          }
+        }
+      }
+    },
     "Filter by app or tool" : {
       "localizations" : {
         "de" : {
@@ -12558,6 +13866,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查找等待回复的邮件"
+          }
+        }
+      }
+    },
+    "Find files of that folder by name, type or date." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien dieses Ordners nach Name, Typ oder Datum finden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrar archivos de esa carpeta por nombre, tipo o fecha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouver des fichiers de ce dossier par nom, type ou date."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trova file di quella cartella per nome, tipo o data."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのフォルダ内のファイルを名前、種類、日付で探します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해당 폴더의 파일을 이름, 유형, 날짜로 찾습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden in die map vinden op naam, type of datum."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znajduje pliki w tym folderze według nazwy, typu lub daty."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrar arquivos dessa pasta por nome, tipo ou data."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按名称、类型或日期查找该文件夹中的文件。"
           }
         }
       }
@@ -12879,6 +14251,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "文件夹名称可能透露你生活中的许多信息。"
+          }
+        }
+      }
+    },
+    "Folder, with everything in it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner, mit allem darin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carpeta, con todo su contenido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossier, avec tout son contenu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartella, con tutto il contenuto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダ（中身ごと）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더(안의 모든 항목 포함)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map, met alles erin"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder z całą zawartością"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasta, com tudo o que há nela"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件夹（连同其中的所有内容）"
           }
         }
       }
@@ -13463,6 +14899,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "依据 Proton 关于发送限额的支持页面。Proton 可能会停用看起来在群发邮件的账户：请逐一写给每个人，保持稳定的节奏，并避免会退信的地址。"
+          }
+        }
+      }
+    },
+    "From the folder %@. They go to the Trash, where you can put them back." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Ordner %@. Sie kommen in den Papierkorb, aus dem du sie zurücklegen kannst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De la carpeta %@. Van a la Papelera, desde donde puedes recuperarlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du dossier %@. Ils vont dans la Corbeille, d’où vous pouvez les remettre en place."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalla cartella %@. Finiscono nel Cestino, da cui puoi ripristinarli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダ「%@」から。ゴミ箱に移動し、そこから元に戻せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ 폴더에서. 휴지통으로 옮겨지며, 거기서 다시 꺼낼 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit de map %@. Ze gaan naar Prullenbak, waaruit je ze kunt terugzetten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z folderu %@. Trafiają do Kosza, skąd możesz je przywrócić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da pasta %@. Eles vão para a Lixeira, de onde você pode trazê-los de volta."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自文件夹“%@”。它们会移到回收站，你可以从那里放回去。"
           }
         }
       }
@@ -14748,6 +16248,70 @@
         }
       }
     },
+    "List Drive files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Dateien auflisten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listar archivos de Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lister les fichiers du Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elenca i file di Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルを一覧表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일 목록 보기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-bestanden tonen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyświetlanie plików z Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listar arquivos do Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列出 Drive 文件"
+          }
+        }
+      }
+    },
     "List mailboxes" : {
       "localizations" : {
         "de" : {
@@ -14808,6 +16372,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "列出邮箱"
+          }
+        }
+      }
+    },
+    "List the files and folders of the Drive folder you chose." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Dateien und Ordner des gewählten Drive-Ordners auflisten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listar los archivos y carpetas de la carpeta de Drive que elegiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lister les fichiers et dossiers du dossier Drive que vous avez choisi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elenca i file e le cartelle della cartella di Drive che hai scelto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選んだ Drive フォルダ内のファイルとフォルダを一覧表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 Drive 폴더의 파일과 폴더를 나열합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bestanden en mappen van de gekozen Drive-map tonen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyświetla pliki i foldery wybranego folderu Drive."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listar os arquivos e pastas da pasta do Drive que você escolheu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列出你所选 Drive 文件夹中的文件和文件夹。"
           }
         }
       }
@@ -15864,6 +17492,262 @@
         }
       }
     },
+    "Move Drive files to the Trash" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Dateien in den Papierkorb legen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover archivos de Drive a la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placer des fichiers du Drive dans la Corbeille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta file di Drive nel Cestino"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルをゴミ箱に移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일을 휴지통으로 이동"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-bestanden naar Prullenbak verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenoszenie plików z Drive do Kosza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover arquivos do Drive para a Lixeira"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Drive 文件移到回收站"
+          }
+        }
+      }
+    },
+    "Move and rename in Drive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Drive verschieben und umbenennen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover y renombrar en Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer et renommer dans le Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta e rinomina in Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive で移動と名前変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive에서 이동 및 이름 변경"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaatsen en hernoemen in Drive"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenoszenie i zmiana nazw na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover e renomear no Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Drive 中移动和重命名"
+          }
+        }
+      }
+    },
+    "Move files and folders inside the Drive folder, or rename them. Nothing is replaced." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien und Ordner innerhalb des Drive-Ordners verschieben oder umbenennen. Nichts wird ersetzt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover archivos y carpetas dentro de la carpeta de Drive, o renombrarlos. Nada se reemplaza."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer des fichiers et dossiers à l’intérieur du dossier Drive, ou les renommer. Rien n’est remplacé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta file e cartelle all’interno della cartella di Drive, o rinominali. Nulla viene sostituito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive フォルダ内でファイルとフォルダを移動したり、名前を変えたりします。何も置き換えられません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더 안에서 파일과 폴더를 옮기거나 이름을 바꿉니다. 아무것도 덮어쓰지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden en mappen binnen de Drive-map verplaatsen of hernoemen. Niets wordt vervangen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenosi pliki i foldery w obrębie folderu Drive albo zmienia ich nazwy. Nic nie jest zastępowane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover arquivos e pastas dentro da pasta do Drive, ou renomeá-los. Nada é substituído."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Drive 文件夹内移动文件和文件夹，或为其重命名。不会替换任何内容。"
+          }
+        }
+      }
+    },
+    "Move files to the Trash. Each time, you approve the list with Touch ID." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien in den Papierkorb legen. Jedes Mal bestätigst du die Liste mit Touch ID."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover archivos a la Papelera. Cada vez, apruebas la lista con Touch ID."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placer des fichiers dans la Corbeille. À chaque fois, vous validez la liste avec Touch ID."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta file nel Cestino. Ogni volta approvi l’elenco con Touch ID."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルをゴミ箱に移動します。毎回、一覧を Touch ID で承認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일을 휴지통으로 옮깁니다. 매번 목록을 Touch ID로 승인합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden naar Prullenbak verplaatsen. Elke keer keur je de lijst goed met Touch ID."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenosi pliki do Kosza. Za każdym razem zatwierdzasz listę przez Touch ID."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover arquivos para a Lixeira. A cada vez, você aprova a lista com Touch ID."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将文件移到回收站。每次都由你用 Touch ID 批准列表。"
+          }
+        }
+      }
+    },
     "Move messages to Archive. Labels stay." : {
       "localizations" : {
         "de" : {
@@ -16184,6 +18068,70 @@
         }
       }
     },
+    "New files appear in your Drive, written by an app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Dateien erscheinen in deinem Drive, geschrieben von einer App."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparecen archivos nuevos en tu Drive, escritos por una app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De nouveaux fichiers, écrits par une app, apparaissent dans votre Drive."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel tuo Drive compaiono nuovi file, scritti da un’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリが書いた新しいファイルが Drive に現れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 쓴 새 파일이 Drive에 생깁니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er verschijnen nieuwe bestanden in je Drive, geschreven door een app."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Drive pojawiają się nowe pliki zapisane przez aplikację."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novos arquivos, gravados por um app, aparecem no seu Drive."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Drive 中会出现由应用写入的新文件。"
+          }
+        }
+      }
+    },
     "New folders and labels appear in Proton on all your devices." : {
       "localizations" : {
         "de" : {
@@ -16244,6 +18192,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新的文件夹和标签会出现在你所有设备上的 Proton 中。"
+          }
+        }
+      }
+    },
+    "New folders appear in your Drive." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Ordner erscheinen in deinem Drive."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparecen carpetas nuevas en tu Drive."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De nouveaux dossiers apparaissent dans votre Drive."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel tuo Drive compaiono nuove cartelle."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive に新しいフォルダが現れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive에 새 폴더가 생깁니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er verschijnen nieuwe mappen in je Drive."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Drive pojawiają się nowe foldery."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novas pastas aparecem no seu Drive."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Drive 中会出现新文件夹。"
           }
         }
       }
@@ -17949,6 +19961,70 @@
         }
       }
     },
+    "One folder of your Proton Drive. Nothing is replaced; the Trash needs Touch ID." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Ordner deines Proton Drive. Nichts wird ersetzt; der Papierkorb braucht Touch ID."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una carpeta de tu Proton Drive. Nada se reemplaza; la Papelera necesita Touch ID."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dossier de votre Proton Drive. Rien n’est remplacé ; la Corbeille demande Touch ID."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una cartella del tuo Proton Drive. Nulla viene sostituito; il Cestino richiede Touch ID."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Drive の 1 つのフォルダ。ファイルが置き換えられることはなく、ゴミ箱への移動には Touch ID が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Drive의 폴더 하나. 아무것도 덮어쓰지 않으며, 휴지통으로 옮길 때는 Touch ID가 필요합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eén map van je Proton Drive. Niets wordt vervangen; Prullenbak vraagt Touch ID."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeden folder Twojego Proton Drive. Nic nie jest zastępowane; Kosz wymaga Touch ID."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma pasta do seu Proton Drive. Nada é substituído; a Lixeira exige Touch ID."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 Proton Drive 中的一个文件夹。不会替换任何文件；移到回收站需要 Touch ID。"
+          }
+        }
+      }
+    },
     "Only send to" : {
       "localizations" : {
         "de" : {
@@ -19168,6 +21244,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Postern 无法连接 Proton Mail Bridge。请在这台 Mac 上打开 Bridge，然后再试一次。"
+          }
+        }
+      }
+    },
+    "Postern couldn't keep access to this folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern konnte den Zugriff auf diesen Ordner nicht behalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern no pudo conservar el acceso a esta carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern n’a pas pu garder l’accès à ce dossier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern non è riuscito a mantenere l’accesso a questa cartella."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern はこのフォルダへのアクセスを保持できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern이 이 폴더에 대한 접근을 유지하지 못했습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern kon de toegang tot deze map niet bewaren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern nie mógł zachować dostępu do tego folderu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Postern não conseguiu manter o acesso a esta pasta."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern 无法保留对此文件夹的访问权限。"
           }
         }
       }
@@ -20678,6 +22818,70 @@
         }
       }
     },
+    "Proton Drive's app keeps the folder in sync; Postern reads and writes files in it and never talks to Proton Drive itself. A file is never replaced, and each move to the Trash waits for you on a panel and Touch ID." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App von Proton Drive hält den Ordner synchron; Postern liest und schreibt Dateien darin und spricht nie selbst mit Proton Drive. Eine Datei wird nie ersetzt, und jedes Verschieben in den Papierkorb wartet auf dich in einem Fenster und auf Touch ID."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app de Proton Drive mantiene la carpeta sincronizada; Postern lee y escribe archivos en ella y nunca habla directamente con Proton Drive. Nunca se reemplaza un archivo, y cada envío a la Papelera te espera en un panel, con Touch ID."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app Proton Drive garde le dossier synchronisé ; Postern lit et écrit des fichiers dedans et ne parle jamais lui-même à Proton Drive. Un fichier n’est jamais remplacé, et chaque mise à la Corbeille vous attend dans un panneau, avec Touch ID."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app di Proton Drive mantiene la cartella sincronizzata; Postern legge e scrive file al suo interno e non parla mai direttamente con Proton Drive. Un file non viene mai sostituito, e ogni spostamento nel Cestino ti aspetta in un pannello, con Touch ID."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダの同期は Proton Drive のアプリが行います。Postern はその中のファイルを読み書きするだけで、Proton Drive と直接通信することはありません。ファイルが置き換えられることはなく、ゴミ箱への移動は毎回パネルと Touch ID での承認を待ちます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 동기화는 Proton Drive 앱이 맡습니다. Postern은 그 안의 파일을 읽고 쓸 뿐, Proton Drive와 직접 통신하지 않습니다. 파일을 덮어쓰지 않으며, 휴지통으로 옮길 때마다 패널과 Touch ID로 승인을 기다립니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De app van Proton Drive houdt de map gesynchroniseerd; Postern leest en schrijft er bestanden in en praat zelf nooit met Proton Drive. Een bestand wordt nooit vervangen, en elke verplaatsing naar Prullenbak wacht op jou in een paneel en op Touch ID."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacja Proton Drive synchronizuje folder; Postern czyta i zapisuje w nim pliki i nigdy sam nie łączy się z Proton Drive. Plik nigdy nie jest zastępowany, a każde przeniesienie do Kosza czeka na Ciebie w panelu i na Touch ID."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O app do Proton Drive mantém a pasta sincronizada; o Postern lê e grava arquivos nela e nunca fala diretamente com o Proton Drive. Um arquivo nunca é substituído, e cada envio para a Lixeira espera por você em um painel, com Touch ID."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件夹由 Proton Drive 应用负责同步；Postern 只在其中读写文件，从不直接与 Proton Drive 通信。不会替换任何文件，每次移到回收站都会在面板上等待你用 Touch ID 批准。"
+          }
+        }
+      }
+    },
     "Proton Free" : {
       "localizations" : {
         "de" : {
@@ -21254,6 +23458,70 @@
         }
       }
     },
+    "Read Drive files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Dateien lesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer archivos de Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire les fichiers du Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi file di Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルを読む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일 읽기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-bestanden lezen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czytanie plików z Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler arquivos do Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取 Drive 文件"
+          }
+        }
+      }
+    },
     "Read attachments" : {
       "localizations" : {
         "de" : {
@@ -21634,6 +23902,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "读取邮件所附 PDF、扫描件、文档照片、电子表格和文本文件中的文字，而不保存它们。"
+          }
+        }
+      }
+    },
+    "Read the text of PDFs, scans, photos of documents, spreadsheets and text files in that folder, in Postern's sandboxed reader." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Text von PDFs, Scans, Fotos von Dokumenten, Tabellen und Textdateien in diesem Ordner lesen, im abgeschotteten Leser von Postern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer el texto de PDF, escaneos, fotos de documentos, hojas de cálculo y archivos de texto de esa carpeta, en el lector aislado de Postern."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire le texte des PDF, scans, photos de documents, tableurs et fichiers texte de ce dossier, dans le lecteur isolé de Postern."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi il testo di PDF, scansioni, foto di documenti, fogli di calcolo e file di testo di quella cartella, nel lettore isolato di Postern."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのフォルダ内の PDF、スキャン、書類の写真、表計算、テキストファイルの文字を、Postern の隔離されたリーダーで読み取ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해당 폴더의 PDF, 스캔, 문서 사진, 스프레드시트, 텍스트 파일의 내용을 Postern의 격리된 리더에서 읽습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tekst van pdf’s, scans, foto’s van documenten, spreadsheets en tekstbestanden in die map lezen, in de afgeschermde lezer van Postern."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytuje tekst plików PDF, skanów, zdjęć dokumentów, arkuszy i plików tekstowych w tym folderze, w odizolowanym czytniku Postern."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler o texto de PDFs, digitalizações, fotos de documentos, planilhas e arquivos de texto dessa pasta, no leitor isolado do Postern."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Postern 的隔离阅读器中读取该文件夹中 PDF、扫描件、文档照片、电子表格和文本文件的文字。"
           }
         }
       }
@@ -23246,6 +25578,70 @@
         }
       }
     },
+    "Save an attachment of your mail into the Drive folder, with a number if the name is taken." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen Anhang deiner E-Mails im Drive-Ordner speichern, mit einer Nummer, wenn der Name schon vergeben ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar un adjunto de tu correo en la carpeta de Drive, con un número si el nombre ya existe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer une pièce jointe de vos e-mails dans le dossier Drive, avec un numéro si le nom est déjà pris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva un allegato della tua posta nella cartella di Drive, con un numero se il nome è già usato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メールの添付ファイルを Drive フォルダに保存します。同じ名前があれば番号を付けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메일의 첨부 파일을 Drive 폴더에 저장합니다. 같은 이름이 있으면 번호를 붙입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bijlage uit je mail in de Drive-map bewaren, met een nummer als de naam al bestaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuje załącznik z poczty w folderze Drive, z numerem, jeśli nazwa jest zajęta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar um anexo do seu e-mail na pasta do Drive, com um número se o nome já existir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将邮件中的附件保存到 Drive 文件夹，若名称已被占用则加上编号。"
+          }
+        }
+      }
+    },
     "Save an attachment to Downloads › Postern, marked as downloaded." : {
       "localizations" : {
         "de" : {
@@ -23370,6 +25766,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存附件"
+          }
+        }
+      }
+    },
+    "Save attachments to Drive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anhänge in Drive speichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar adjuntos en Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer les pièces jointes dans le Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva allegati in Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添付ファイルを Drive に保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첨부 파일을 Drive에 저장"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijlagen in Drive bewaren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisywanie załączników na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar anexos no Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将附件保存到 Drive"
           }
         }
       }
@@ -23846,6 +26306,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "写着“%@”，却没有附带文件。"
+          }
+        }
+      }
+    },
+    "Search Drive files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Dateien suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar archivos de Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des fichiers du Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca file di Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルを検索"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일 검색"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-bestanden zoeken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyszukiwanie plików na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar arquivos do Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索 Drive 文件"
           }
         }
       }
@@ -25798,6 +28322,70 @@
         }
       }
     },
+    "Share with Postern" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Postern teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir con Postern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager avec Postern"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi con Postern"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern と共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postern과 공유"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delen met Postern"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępnij Postern"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar com o Postern"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与 Postern 共享"
+          }
+        }
+      }
+    },
     "Show All" : {
       "localizations" : {
         "de" : {
@@ -25922,6 +28510,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示发件文件夹"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Finder zeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en el Finder"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans le Finder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra nel Finder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder で表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder에서 보기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon in Finder"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż w Finderze"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar no Finder"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在访达中显示"
           }
         }
       }
@@ -26435,6 +29087,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止"
+          }
+        }
+      }
+    },
+    "Stop Sharing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht mehr teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de compartir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter le partage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompi condivisione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有を停止"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 중단"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen met delen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przestań udostępniać"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de compartilhar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止共享"
           }
         }
       }
@@ -27487,6 +30203,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在清空回收站之前，它们会留在回收站中，你可以把它们移回来。"
+          }
+        }
+      }
+    },
+    "This folder is not in Proton Drive: files stay on this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner liegt nicht in Proton Drive: Die Dateien bleiben auf diesem Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta no está en Proton Drive: los archivos se quedan en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier n’est pas dans Proton Drive : les fichiers restent sur ce Mac."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa cartella non è in Proton Drive: i file restano su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダは Proton Drive にありません。ファイルはこの Mac に残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 폴더는 Proton Drive에 있지 않습니다. 파일은 이 Mac에만 남습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze map staat niet in Proton Drive: de bestanden blijven op deze Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten folder nie jest w Proton Drive: pliki zostają na tym Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pasta não está no Proton Drive: os arquivos ficam neste Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件夹不在 Proton Drive 中：文件只会留在这台 Mac 上。"
           }
         }
       }
@@ -30211,6 +32991,70 @@
         }
       }
     },
+    "Write Drive files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-Dateien schreiben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir archivos en Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire des fichiers dans le Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi file in Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive にファイルを書き込む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일 쓰기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive-bestanden schrijven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisywanie plików na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravar arquivos no Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写入 Drive 文件"
+          }
+        }
+      }
+    },
     "Write and change drafts. Nothing is sent." : {
       "localizations" : {
         "de" : {
@@ -30527,6 +33371,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将转发存为草稿"
+          }
+        }
+      }
+    },
+    "Write new files, up to 20 MB, that Proton Drive uploads. A file is never replaced, and programs and scripts are refused." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Dateien bis 20 MB schreiben, die Proton Drive hochlädt. Eine Datei wird nie ersetzt, Programme und Skripte werden abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir archivos nuevos, de hasta 20 MB, que Proton Drive sube. Nunca se reemplaza un archivo, y se rechazan programas y scripts."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire de nouveaux fichiers, jusqu’à 20 Mo, que Proton Drive envoie en ligne. Un fichier n’est jamais remplacé, et les programmes et scripts sont refusés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi nuovi file, fino a 20 MB, che Proton Drive carica. Un file non viene mai sostituito, e programmi e script vengono rifiutati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Drive がアップロードする新しいファイル（最大 20 MB）を書き込みます。ファイルが置き換えられることはなく、プログラムとスクリプトは拒否されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Drive가 업로드할 새 파일을 최대 20MB까지 씁니다. 파일을 덮어쓰지 않으며, 프로그램과 스크립트는 거부됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe bestanden tot 20 MB schrijven, die Proton Drive uploadt. Een bestand wordt nooit vervangen, en programma’s en scripts worden geweigerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuje nowe pliki, do 20 MB, które Proton Drive wysyła do chmury. Plik nigdy nie jest zastępowany, a programy i skrypty są odrzucane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravar arquivos novos, de até 20 MB, que o Proton Drive envia. Um arquivo nunca é substituído, e programas e scripts são recusados."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写入新文件（最大 20 MB），由 Proton Drive 上传。不会替换任何文件，程序和脚本会被拒绝。"
           }
         }
       }
@@ -31437,6 +34345,136 @@
         }
       }
     },
+    "copy files from the outbox to your Drive" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien aus der Outbox in deinen Drive zu kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiar archivos de Outbox a tu Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copier des fichiers de l’Outbox dans votre Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiare file da Outbox nel tuo Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox から Drive へのファイルのコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outbox의 파일을 Drive로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bestanden uit de Outbox naar je Drive te kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kopiować pliki z Outbox na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiem arquivos da Outbox para o seu Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Outbox 中的文件复制到你的 Drive"
+          }
+        }
+      }
+    },
+    "copy files from your Drive to Downloads" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien aus deinem Drive in Downloads zu kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiar archivos de tu Drive a Descargas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copier des fichiers de votre Drive dans Téléchargements"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiare file dal tuo Drive in Download"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive からダウンロードへのファイルのコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive의 파일을 다운로드로 복사"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bestanden van je Drive naar Downloads te kopiëren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kopiować pliki z Drive do Pobranych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copiem arquivos do seu Drive para Downloads"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将你的 Drive 中的文件复制到“下载”"
+          }
+        }
+      }
+    },
     "count who writes to you" : {
       "localizations" : {
         "de" : {
@@ -31562,6 +34600,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "创建文件夹和标签"
+          }
+        }
+      }
+    },
+    "create folders in your Drive" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner in deinem Drive zu erstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "crear carpetas en tu Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "créer des dossiers dans votre Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "creare cartelle nel tuo Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive でのフォルダの作成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive에 폴더 만들기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mappen in je Drive te maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tworzyć foldery na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "criem pastas no seu Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你的 Drive 中创建文件夹"
           }
         }
       }
@@ -32910,6 +36013,71 @@
         }
       }
     },
+    "let your apps reach the folder %@" : {
+      "comment" : "Touch ID: “Postern” is trying to … (a folder name)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deinen Apps den Zugriff auf den Ordner „%@“ zu erlauben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "permitir a tus apps acceder a la carpeta «%@»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "autoriser vos apps à accéder au dossier « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "consentire alle tue app di accedere alla cartella «%@»"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリにフォルダ「%@」へのアクセスを許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 ‘%@’ 폴더에 접근하도록 허용"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "je apps toegang te geven tot de map ‘%@’"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pozwolić aplikacjom korzystać z folderu „%@”"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "permitir que seus apps acessem a pasta “%@”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许你的应用访问文件夹“%@”"
+          }
+        }
+      }
+    },
     "let your apps read your mail" : {
       "comment" : "Touch ID: “Postern” is trying to …",
       "localizations" : {
@@ -34162,6 +37330,357 @@
         }
       }
     },
+    "move %lld files to the Trash" : {
+      "comment" : "Touch ID: “Postern” is trying to …",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "move %lld file to the Trash"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "move %lld files to the Trash"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Datei in den Papierkorb zu legen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Dateien in den Papierkorb zu legen"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "mover %lld archivo a la Papelera"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "mover %lld archivos a la Papelera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "mover %lld archivos a la Papelera"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "placer %lld fichier dans la Corbeille"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "placer %lld fichiers dans la Corbeille"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "placer %lld fichiers dans la Corbeille"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "spostare %lld file nel Cestino"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "spostare %lld file nel Cestino"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "spostare %lld file nel Cestino"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 個のファイルをゴミ箱に移動"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "파일 %lld개를 휴지통으로 이동"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bestand naar Prullenbak te verplaatsen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bestanden naar Prullenbak te verplaatsen"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "przenieść %lld plik do Kosza"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "przenieść %lld pliki do Kosza"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "przenieść %lld plików do Kosza"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "przenieść %lld pliku do Kosza"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "mover %lld arquivo para a Lixeira"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "mover %lld arquivos para a Lixeira"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "mover %lld arquivos para a Lixeira"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "将 %lld 个文件移到回收站"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "move and rename files in your Drive" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien in deinem Drive zu verschieben und umzubenennen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mover y renombrar archivos en tu Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "déplacer et renommer des fichiers dans votre Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spostare e rinominare file nel tuo Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive でのファイルの移動と名前変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive에서 파일 이동 및 이름 변경"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bestanden in je Drive te verplaatsen en te hernoemen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "przenosić pliki na Drive i zmieniać ich nazwy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "movam e renomeiem arquivos no seu Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你的 Drive 中移动和重命名文件"
+          }
+        }
+      }
+    },
+    "move files of your Drive to the Trash" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien deines Drive in den Papierkorb zu legen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mover archivos de tu Drive a la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "placer des fichiers de votre Drive dans la Corbeille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spostare file del tuo Drive nel Cestino"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive のファイルのゴミ箱への移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 파일을 휴지통으로 이동"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bestanden van je Drive naar Prullenbak te verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "przenosić pliki z Drive do Kosza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "movam arquivos do seu Drive para a Lixeira"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将你的 Drive 中的文件移到回收站"
+          }
+        }
+      }
+    },
     "move mail to Trash" : {
       "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
       "localizations" : {
@@ -34422,6 +37941,71 @@
         }
       }
     },
+    "reach your Drive folder" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "auf deinen Drive-Ordner zuzugreifen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "acceder a tu carpeta de Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "accéder à votre dossier Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "accedere alla tua cartella di Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive フォルダへのアクセス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더 접근"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "je Drive-map te openen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "korzystać z folderu Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "acessem sua pasta do Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "访问你的 Drive 文件夹"
+          }
+        }
+      }
+    },
     "read several messages at once" : {
       "localizations" : {
         "de" : {
@@ -34482,6 +38066,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一次读取多封邮件"
+          }
+        }
+      }
+    },
+    "read the files in your Drive folder" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "die Dateien in deinem Drive-Ordner zu lesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leer los archivos de tu carpeta de Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lire les fichiers de votre dossier Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leggere i file della tua cartella di Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive フォルダ内のファイルの読み取り"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더의 파일 읽기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de bestanden in je Drive-map te lezen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "czytać pliki w folderze Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leiam os arquivos da sua pasta do Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取你的 Drive 文件夹中的文件"
           }
         }
       }
@@ -35162,6 +38811,71 @@
         }
       }
     },
+    "save attachments to your Drive" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anhänge in deinem Drive zu speichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "guardar adjuntos en tu Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "enregistrer des pièces jointes dans votre Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "salvare gli allegati nel tuo Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添付ファイルの Drive への保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첨부 파일을 Drive에 저장"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bijlagen in je Drive te bewaren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zapisywać załączniki na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "salvem anexos no seu Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将附件保存到你的 Drive"
+          }
+        }
+      }
+    },
     "save attachments to your Mac" : {
       "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
       "localizations" : {
@@ -35291,6 +39005,71 @@
         }
       }
     },
+    "search your Drive folder" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deinen Drive-Ordner zu durchsuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "buscar en tu carpeta de Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rechercher dans votre dossier Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cercare nella tua cartella di Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive フォルダの検索"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더 검색"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "je Drive-map te doorzoeken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "przeszukiwać folder Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pesquisem sua pasta do Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索你的 Drive 文件夹"
+          }
+        }
+      }
+    },
     "search your mail" : {
       "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
       "localizations" : {
@@ -35352,6 +39131,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜索邮件"
+          }
+        }
+      }
+    },
+    "see the files in your Drive folder" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "die Dateien in deinem Drive-Ordner zu sehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ver los archivos de tu carpeta de Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "voir les fichiers de votre dossier Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vedere i file della tua cartella di Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive フォルダ内のファイルの表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive 폴더의 파일 보기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de bestanden in je Drive-map te zien"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "widzieć pliki w folderze Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vejam os arquivos da sua pasta do Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看你的 Drive 文件夹中的文件"
           }
         }
       }
@@ -36979,6 +40823,78 @@
         }
       }
     },
+    "tier.drive" : {
+      "comment" : "A tier of tools, as a heading",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Drive"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        }
+      }
+    },
     "tier.organize" : {
       "comment" : "A tier of tools, as a heading",
       "extractionState" : "extracted_with_value",
@@ -37750,6 +41666,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "撰写草稿"
+          }
+        }
+      }
+    },
+    "write files in your Drive" : {
+      "comment" : "Completes the Touch ID sentence “Postern” is trying to let your apps …",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien in deinem Drive zu schreiben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "escribir archivos en tu Drive"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "écrire des fichiers dans votre Drive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "scrivere file nel tuo Drive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive へのファイルの書き込み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive에 파일 쓰기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bestanden in je Drive te schrijven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zapisywać pliki na Drive"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gravem arquivos no seu Drive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你的 Drive 中写入文件"
           }
         }
       }

@@ -41,7 +41,7 @@ geht raus oder verschwindet, bevor du es freigibst.</strong></p>
   <a href="#linux">Linux</a> ·
   <a href="#windows-vorschau">Windows</a> ·
   <a href="https://getpostern.vercel.app/de/">Website</a> ·
-  <a href="docs/tools.md">Alle 34 Werkzeuge</a> ·
+  <a href="docs/tools.md">Alle 44 Werkzeuge</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
@@ -57,6 +57,7 @@ geht raus oder verschwindet, bevor du es freigibst.</strong></p>
 Werkzeugen zum Suchen, Lesen, Zusammenfassen, Organisieren, Entwerfen, Beantworten, Weiterleiten und Senden von
 E-Mails, Anhänge inklusive, und sechs fertigen Prompts wie `/triage_inbox` und `/find_invoices`. Er läuft unter
 **macOS**, **Linux** und, als Vorschau, **Windows**.
+Auf dem Mac erreichen zehn weitere Werkzeuge einen Ordner deines **Proton Drive**.
 
 Was ihn unterscheidet: Postern behandelt die KI-App selbst als Verdächtige. Jedes Recht schaltest du selbst ein,
 versteckter Text in der E-Mail eines Fremden wird entfernt, bevor ein Modell sie liest, und jede ausgehende E-Mail
@@ -70,6 +71,11 @@ Postern wird in der Schweiz entwickelt, im Kanton Wallis. Auch Proton Mail kommt
   Freigaben über polkit (Passwort oder Fingerabdruck), ein abgeschotteter Nachrichtenleser, Pakete als `.deb` und
   `.rpm` und eine vollständige Befehlszeile. Unter Windows, als Vorschau: Freigaben mit Windows Hello, DPAPI und ein
   Leser in einem AppContainer.
+- **Proton Drive, auf dem Mac.** Zehn Werkzeuge erreichen einen Ordner deines Drive, den du mit Touch ID wählst:
+  Dateien auflisten, suchen und lesen, neue schreiben, Anhänge dort ablegen, Dateien zwischen Drive und Downloads
+  kopieren, verschieben, umbenennen und Drive-Dateien an eine E-Mail anhängen. Nichts wird je ersetzt, und der
+  Papierkorb wartet auf deine Freigabe. Postern arbeitet mit dem Ordner, den die Proton-Drive-App synchronisiert, nie
+  mit den Servern von Proton Drive.
 - **Schnellstart.** Nur lesen, Assistent oder Vollständig: ein Satz Werkzeuge in einem Schritt, mit einer Freigabe.
 - **Antworten und Weiterleitungen als Entwürfe.** `draft_reply` und `draft_forward` behalten die Konversation: Proton
   wirft die Threading-Header eines Entwurfs weg, Postern setzt sie wieder ein, wenn der Entwurf gesendet wird.
@@ -108,6 +114,8 @@ Sobald Postern verbunden ist, bitte deine App in normalen Worten. Postern funkti
 | „Welche Newsletter füllen mein Postfach? Archiviere bei den fünf häufigsten alles, was älter als einen Monat ist.“ | Lesen, Organisieren |
 | „Antworte Anna, dass Donnerstag passt, und häng den unterschriebenen Vertrag an.“ | Senden: Das Fenster öffnet sich, du prüfst, du gibst frei |
 | „Schick meinen Lebenslauf und ein eigenes Anschreiben an jede Firma in jobs.csv.“ | Entwürfe, Senden: ein Fenster, eine Freigabe |
+| „Leg die Rechnungen aus den E-Mails dieses Monats in meinem Drive unter Rechnungen/2026 ab.“ | Lesen, Drive (Mac) |
+| „Schick jeder Firma in jobs.csv meinen Lebenslauf und ihr eigenes Anschreiben aus dem Ordner Briefe in meinem Drive.“ | Drive, Entwürfe, Senden: ein Fenster, eine Freigabe |
 
 Oder gib einen Prompt als Slash-Befehl ein, etwa `/triage_inbox` oder `/find_invoices` in Claude Code.
 
@@ -148,6 +156,9 @@ Netzwerkport, nutze also stattdessen ihre Desktop-Apps oder Codex.
   sagt und keine Datei mitbringt, wird abgewiesen, bevor sie dich erreicht, in elf Sprachen.
 - **Alles anhängen.** Dateien aus einem eigenen Ausgangsordner, Dateien, die die KI selbst schreibt (eine CSV, eine
   Zusammenfassung), oder die Anhänge einer erhaltenen E-Mail.
+- **Dein Proton Drive (Mac).** Gib einen Ordner mit Touch ID frei. Apps listen, durchsuchen und lesen seine Dateien
+  im abgeschotteten Leser, legen Anhänge dort ab und senden seine Dateien per E-Mail. Nichts wird ersetzt, kein Link
+  führt aus dem Ordner hinaus, und der Papierkorb wartet auf dich.
 - **Serien-E-Mails mit bis zu 5.000 Nachrichten.** Eine Vorlage oder eine Tabelle, ein Entwurf pro Zeile mit eigenen
   Dateien, ein Fenster, eine Freigabe. Der Stapel geht in gleichmäßigem Tempo innerhalb deiner Limits raus und übersteht
   einen Neustart.
@@ -259,7 +270,7 @@ sollen, und eine einzige Freigabe sendet den Rest in gleichmäßigem Tempo.
 
 ## Was Apps tun können
 
-34 Werkzeuge in fünf Stufen. Jedes Werkzeug hat seinen eigenen Schalter, und jeder Schalter ist anfangs aus. Ein
+44 Werkzeuge in sechs Stufen. Jedes Werkzeug hat seinen eigenen Schalter, und jeder Schalter ist anfangs aus. Ein
 Werkzeug einzuschalten verlangt den Beweis, dass du es bist; es auszuschalten wirkt sofort, und verbundene Apps sehen
 die Änderung umgehend.
 
@@ -270,6 +281,12 @@ die Änderung umgehend.
 | **Entwürfe** | `create_draft`, `create_drafts`, `update_draft`, `delete_draft`, `draft_reply`, `draft_forward` | Entwürfe bleiben in „Entwürfe“. Nichts wird gesendet. Antworten bleiben in ihrer Konversation. `create_drafts` schreibt bis zu 5.000 aus einer Vorlage oder Tabelle. |
 | **Senden** | `send_message`, `reply_to_message`, `forward_message`, `send_draft`, `send_drafts` | Jede E-Mail wartet im Fenster auf dich. Ein Stapel mit bis zu 5.000 Entwürfen braucht eine Freigabe und geht dann innerhalb deiner Limits raus (standardmäßig 10 pro Stunde und 30 pro Tag, bis zu 300 und 1.000). |
 | **Löschen** | `trash_messages`, `delete_permanently` | Jede Löschung listet jede Nachricht auf und verlangt deine Freigabe. Endgültiges Löschen funktioniert nur bei Nachrichten, die schon im Papierkorb oder in Spam liegen. |
+| **Drive** (Mac) | `drive_list_files`, `drive_search_files`, `drive_read_file`, `drive_export_file`, `drive_create_folder`, `drive_write_file`, `drive_import_file`, `drive_save_attachment`, `drive_move`, `drive_trash_files` | Ein Ordner von Proton Drive, mit Touch ID gewählt; Apps sehen diese Werkzeuge erst, wenn er gewählt ist. Dateien werden im abgeschotteten Leser gelesen, und ist das Lesen an, können E-Mails Drive-Dateien mitnehmen. Nichts wird je ersetzt, Programme und Skripte werden abgelehnt, Links und versteckten Dateien wird nie gefolgt. Jeder Gang in den Papierkorb listet jede Datei auf und braucht deine Freigabe. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/approval-drive-dark.png">
+  <img src="docs/assets/approval-drive-light.png" alt="Das Freigabefenster von Postern auf dem Mac: Eine App möchte drei Dateien des freigegebenen Drive-Ordners in den Papierkorb legen, jede mit Größe und Datum" width="620">
+</picture>
 
 Jedes Werkzeug, jedes Argument und die sechs Prompts stehen in [docs/tools.md](docs/tools.md).
 
@@ -285,6 +302,7 @@ Jedes Werkzeug, jedes Argument und die sechs Prompts stehen in [docs/tools.md](d
 | Eine App sendet dieselbe E-Mail zweimal | Der Zustand jeder E-Mail wird geschrieben, bevor sie rausgeht; dieselbe E-Mail wird zehn Minuten lang abgewiesen. |
 | Ein Programm gibt sich als Bridge aus | Postern legt das Zertifikat von Bridge bei der Einrichtung fest und sendet dein Passwort nie, bevor die Verbindung verschlüsselt ist. |
 | Dein Bridge-Passwort wird aus einer Konfigurationsdatei gestohlen | App-Einstellungen enthalten einen Pfad, nie ein Geheimnis. Das Passwort liegt im Geheimnisspeicher deines Systems. |
+| Eine App greift über den freigegebenen Drive-Ordner hinaus | Jeder Pfad wird gegen diesen Ordner geprüft: `..`, Links, harte Links und versteckte Namen werden abgelehnt. Postern hält den Ordner über den Zugriff, den du mit Touch ID erteilt hast, und keine App kann ihn woandershin lenken. |
 
 Postern behält keine Kopie deiner E-Mails. Sein Aktivitätsprotokoll hält fest, welche App wann welches Werkzeug
 aufgerufen hat, nie, was in deinen E-Mails steht, jeder Eintrag mit dem vorherigen verkettet. Keine Analysedaten, keine
@@ -300,6 +318,7 @@ Der Kern ist auf jedem System derselbe Code. Was das System bereitstellt, unters
 | Geheimnisse | Schlüsselbund, Zugriffsgruppe von Postern | Schlüsselbund des Desktops (Secret Service) | DPAPI, dein Konto |
 | Nachrichtenleser | Sandbox ohne Berechtigung | seccomp, Landlock, Limits | AppContainer, Job-Limits |
 | PDFs und Scans als Text | Ja | Noch nicht | Noch nicht |
+| Proton Drive | Ein Ordner, über die Proton-Drive-App | Noch nicht | Noch nicht |
 | App | SwiftUI | GTK 4 und libadwaita | Vorerst Befehlszeile, App folgt |
 
 Eine Grenze verschiebt sich: Unter Linux und Windows können Programme, die als du laufen, die Geheimnisse deiner anderen
@@ -366,6 +385,16 @@ eine App liest, liest sie: Blende die Ordner aus, die außer Reichweite bleiben 
 </details>
 
 <details>
+<summary><strong>Kann es auf Proton Drive zugreifen?</strong></summary>
+
+Auf dem Mac, ja. Installiere die Proton-Drive-App und wähle dann im Bereich Werkzeuge von Postern mit Touch ID einen
+Ordner. Apps können seine Dateien auflisten, durchsuchen und lesen, neue schreiben, Anhänge dort ablegen, Dateien
+verschieben, umbenennen und per E-Mail senden; der Papierkorb wartet auf deine Freigabe. Postern arbeitet mit dem
+Ordner, den die Proton-Drive-App synchronisiert, und spricht nie selbst mit den Servern von Proton Drive. Unter Linux
+und Windows noch nicht.
+</details>
+
+<details>
 <summary><strong>Sieht Postern mein Proton-Passwort?</strong></summary>
 
 Nein. Es nutzt das Passwort, das Proton Mail Bridge für Mail-Apps erzeugt, aufbewahrt im Geheimnisspeicher deines
@@ -413,6 +442,7 @@ flowchart LR
     relay -- "XPC (Mac), Unix-Socket (Linux),<br>Named Pipe (Windows)" --> core["Postern-Kern<br>Richtlinie, Freigaben, Geheimnisse"]
     core -- "ein Prozess pro Nachricht" --> parser["Nachrichtenleser<br>abgeschottet: kein Netzwerk,<br>keine Dateien, keine Geheimnisse"]
     core -- "TLS, fest hinterlegtes Zertifikat" --> bridge["Proton Mail Bridge"]
+    core -- "ein gewählter Ordner (Mac)" --> drive["Proton-Drive-Ordner<br>von seiner App synchronisiert"]
     you(("Du")) -- "Touch ID, polkit,<br>Windows Hello" --> core
 ```
 

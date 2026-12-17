@@ -41,7 +41,7 @@ verdwijnt voordat je het goedkeurt.</strong></p>
   <a href="#linux">Linux</a> ·
   <a href="#windows-preview">Windows</a> ·
   <a href="https://getpostern.vercel.app/nl/">Website</a> ·
-  <a href="docs/tools.md">Alle 34 tools</a> ·
+  <a href="docs/tools.md">Alle 44 tools</a> ·
   <a href="#veelgestelde-vragen">Veelgestelde vragen</a>
 </p>
 
@@ -57,6 +57,7 @@ via [Proton Mail Bridge](https://proton.me/mail/bridge), op je eigen computer, m
 lezen, samen te vatten, te ordenen, als concept op te stellen, te beantwoorden, door te sturen en te versturen,
 bijlagen inbegrepen, en zes kant-en-klare prompts zoals `/triage_inbox` en `/find_invoices`. Het draait op **macOS**,
 **Linux** en, als preview, **Windows**.
+Op de Mac bereiken tien extra tools één map van je **Proton Drive**.
 
 Wat het anders maakt: Postern behandelt de AI-app zelf als verdachte. Je zet elke bevoegdheid zelf aan, verborgen tekst
 in de e-mail van een vreemde wordt verwijderd voordat een model hem leest, en elke e-mail die vertrekt, wacht eerst op
@@ -70,6 +71,11 @@ Postern wordt gemaakt in Zwitserland, in het kanton Wallis. Proton Mail is ook Z
   goedkeuringen via polkit (wachtwoord of vingerafdruk), een afgeschermde berichtlezer, pakketten als `.deb` en `.rpm`
   en een volledige opdrachtregel. Op Windows, als preview: goedkeuringen via Windows Hello, DPAPI en een lezer in een
   AppContainer.
+- **Proton Drive, op de Mac.** Tien tools bereiken één map van je Drive, gekozen met Touch ID: bestanden tonen,
+  zoeken en lezen, nieuwe schrijven, bijlagen erin bewaren, bestanden kopiëren van en naar Downloads, verplaatsen,
+  hernoemen en Drive-bestanden bij een e-mail voegen. Niets wordt ooit vervangen, en de prullenmand wacht op je
+  goedkeuring. Postern werkt met de map die de app van Proton Drive synchroniseert, nooit met de servers van
+  Proton Drive.
 - **Snelstart.** Alleen lezen, Assistent of Volledig: een set tools in één stap, met één goedkeuring.
 - **Antwoorden en doorsturen als concepten.** `draft_reply` en `draft_forward` houden het gesprek bij elkaar: Proton
   gooit de threadingheaders van een concept weg, Postern zet ze terug wanneer het concept wordt verstuurd.
@@ -107,6 +113,8 @@ Zodra Postern verbonden is, vraag je het je app in gewone woorden. Postern werkt
 | “Welke nieuwsbrieven vullen mijn inbox? Archiveer alles ouder dan een maand van de top vijf.” | Lezen, Ordenen |
 | “Antwoord Anna dat donderdag goed is, en voeg het getekende contract bij.” | Versturen: het venster gaat open, je controleert, je keurt goed |
 | “Stuur mijn cv en een brief op maat naar elk bedrijf in jobs.csv.” | Concepten, Versturen: één venster, één goedkeuring |
+| “Bewaar de facturen uit de e-mails van deze maand in mijn Drive, onder Facturen/2026.” | Lezen, Drive (Mac) |
+| “Stuur elk bedrijf in jobs.csv mijn cv en een eigen brief uit de map Brieven in mijn Drive.” | Drive, Concepten, Versturen: één venster, één goedkeuring |
 
 Of typ een prompt als slashcommando, zoals `/triage_inbox` of `/find_invoices` in Claude Code.
 
@@ -146,6 +154,9 @@ netwerkpoort, dus gebruik in plaats daarvan hun desktop-apps of Codex.
   en geen bestand meedraagt, wordt geweigerd voordat hij bij je komt, in elf talen.
 - **Voeg alles bij.** Bestanden uit een eigen verzendmap, bestanden die de AI zelf schrijft (een csv, een
   samenvatting), of de bijlagen van een e-mail die je hebt ontvangen.
+- **Je Proton Drive (Mac).** Deel één map met Touch ID. Apps tonen, doorzoeken en lezen de bestanden in de
+  afgeschermde lezer, bewaren er bijlagen in en versturen de bestanden per e-mail. Niets wordt vervangen, geen link
+  leidt de map uit, en de prullenmand wacht op jou.
 - **Mailmerge voor 5.000 e-mails.** Eén sjabloon of een spreadsheet, één concept per rij met eigen bestanden, één
   venster, één goedkeuring. De batch vertrekt in een gelijkmatig tempo binnen je limieten, en overleeft een herstart.
 - **Je aliassen.** Verstuur vanaf de Proton-adressen en aliassen die je toestaat.
@@ -254,7 +265,7 @@ rest in een gelijkmatig tempo.
 
 ## Wat apps mogen doen
 
-34 tools in vijf niveaus. Elke tool heeft een eigen schakelaar, en elke schakelaar staat eerst uit. Een tool aanzetten
+44 tools in zes niveaus. Elke tool heeft een eigen schakelaar, en elke schakelaar staat eerst uit. Een tool aanzetten
 vraagt om het bewijs dat jij het bent; uitzetten gaat meteen, en verbonden apps zien de wijziging direct.
 
 | Niveau | Tools | Wat er gebeurt |
@@ -264,6 +275,12 @@ vraagt om het bewijs dat jij het bent; uitzetten gaat meteen, en verbonden apps 
 | **Concepten** | `create_draft`, `create_drafts`, `update_draft`, `delete_draft`, `draft_reply`, `draft_forward` | Concepten blijven in Concepten. Er wordt niets verstuurd. Antwoorden blijven in hun gesprek. `create_drafts` schrijft er tot 5.000 vanuit een sjabloon of een spreadsheet. |
 | **Versturen** | `send_message`, `reply_to_message`, `forward_message`, `send_draft`, `send_drafts` | Elke e-mail wacht op je in het venster. Een batch tot 5.000 concepten vraagt één goedkeuring en vertrekt daarna binnen je limieten (standaard 10 per uur en 30 per dag, tot 300 en 1.000). |
 | **Verwijderen** | `trash_messages`, `delete_permanently` | Elke verwijdering toont elk bericht en vereist je goedkeuring. Definitief wissen werkt alleen voor berichten die al in Prullenbak of Spam staan. |
+| **Drive** (Mac) | `drive_list_files`, `drive_search_files`, `drive_read_file`, `drive_export_file`, `drive_create_folder`, `drive_write_file`, `drive_import_file`, `drive_save_attachment`, `drive_move`, `drive_trash_files` | Eén map van Proton Drive, gekozen met Touch ID; apps zien deze tools pas als die gekozen is. Bestanden worden in de afgeschermde lezer gelezen, en met lezen aan kan een e-mail Drive-bestanden meenemen. Niets wordt ooit vervangen, programma's en scripts worden geweigerd, links en verborgen bestanden worden nooit gevolgd. Elke verplaatsing naar de prullenmand toont elk bestand en vraagt je goedkeuring. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/approval-drive-dark.png">
+  <img src="docs/assets/approval-drive-light.png" alt="Het goedkeuringspaneel van Postern op een Mac: een app vraagt drie bestanden uit de gedeelde Drive-map naar de prullenmand te verplaatsen, elk met grootte en datum" width="620">
+</picture>
 
 Elke tool, elk argument en de zes prompts staan in [docs/tools.md](docs/tools.md).
 
@@ -279,6 +296,7 @@ Elke tool, elk argument en de zes prompts staan in [docs/tools.md](docs/tools.md
 | Een app verstuurt dezelfde e-mail twee keer | De status van elke e-mail wordt weggeschreven voordat hij vertrekt; dezelfde e-mail wordt tien minuten lang geweigerd. |
 | Een programma doet zich voor als Bridge | Postern pint het certificaat van Bridge vast bij het instellen en verstuurt je wachtwoord nooit voordat de verbinding versleuteld is. |
 | Je Bridge-wachtwoord wordt gestolen uit een configuratiebestand | App-instellingen bevatten een pad, nooit een geheim. Het wachtwoord staat in de geheimenopslag van je systeem. |
+| Een app reikt verder dan de Drive-map die je deelde | Elk pad wordt aan die map getoetst: `..`, links, harde links en verborgen namen worden geweigerd. Postern houdt de map vast via de toegang die je met Touch ID gaf, dus geen app kan hem ergens anders op richten. |
 
 Postern bewaart geen kopie van je mail. Het activiteitenlogboek legt vast welke app welke tool heeft aangeroepen en
 wanneer, nooit wat er in je mail staat, met elke regel gekoppeld aan de vorige. Geen analytics, geen telemetrie. Het
@@ -294,6 +312,7 @@ De kern is op elk systeem dezelfde code. Wat het systeem biedt, verschilt:
 | Geheimen | Sleutelhanger, toegangsgroep van Postern | Sleutelhanger van het bureaublad (Secret Service) | DPAPI, je account |
 | Berichtlezer | Sandbox zonder rechten | seccomp, Landlock, limieten | AppContainer, jobbeperkingen |
 | Pdf's en scans als tekst | Ja | Nog niet | Nog niet |
+| Proton Drive | Eén map, via de app van Proton Drive | Nog niet | Nog niet |
 | App | SwiftUI | GTK 4 en libadwaita | Voorlopig opdrachtregel, app volgt |
 
 Eén grens verschuift: op Linux en Windows kunnen programma's die als jij draaien de geheimen van je andere programma's
@@ -360,6 +379,15 @@ leest hij: verberg de mailboxen die je buiten bereik wilt houden.
 </details>
 
 <details>
+<summary><strong>Kan het bij Proton Drive?</strong></summary>
+
+Op de Mac wel. Installeer de app van Proton Drive en kies dan met Touch ID één map in het paneel Tools van Postern.
+Apps kunnen de bestanden tonen, doorzoeken en lezen, nieuwe schrijven, er bijlagen in bewaren, ze verplaatsen,
+hernoemen en per e-mail versturen; naar de prullenmand gaat pas na je goedkeuring. Postern werkt met de map die de
+app van Proton Drive synchroniseert en praat zelf nooit met de servers van Proton Drive. Nog niet op Linux en Windows.
+</details>
+
+<details>
 <summary><strong>Ziet Postern mijn Proton-wachtwoord?</strong></summary>
 
 Nee. Het gebruikt het wachtwoord dat Proton Mail Bridge voor mailapps maakt, bewaard in de geheimenopslag van je
@@ -406,6 +434,7 @@ flowchart LR
     relay -- "XPC (Mac), Unix-socket (Linux),<br>named pipe (Windows)" --> core["Postern-kern<br>beleid, goedkeuringen, geheimen"]
     core -- "één proces per bericht" --> parser["Berichtlezer<br>afgeschermd: geen netwerk,<br>geen bestanden, geen geheimen"]
     core -- "TLS, vastgepind certificaat" --> bridge["Proton Mail Bridge"]
+    core -- "één gekozen map (Mac)" --> drive["Map van Proton Drive<br>gesynchroniseerd door de app"]
     you(("Jij")) -- "Touch ID, polkit,<br>Windows Hello" --> core
 ```
 
