@@ -1,13 +1,21 @@
 import AppKit
 import Logging
+import PosternClients
+import PosternCore
 import ServiceManagement
 
 LoggingSystem.bootstrap { OSLogHandler(label: $0) }
 
+// A development copy keeps its files in Downloads › Postern Dev and lists itself in apps under its own name.
+if PosternVariant.isDevelopment {
+    PosternFolders.folderName = PosternVariant.appName
+    ClientConfigurator.useDevelopmentNames()
+}
+
 // `Postern --register-agent` registers the launch agent and exits, for scripts that install a build.
 if CommandLine.arguments.contains("--register-agent") {
     // A new build may change the plist: register again from scratch.
-    let agent = SMAppService.agent(plistName: "ch.rubencatalao.postern.core.plist")
+    let agent = SMAppService.agent(plistName: PosternVariant.launchAgentPlist)
     try? agent.unregister()
     UserDefaults.standard.removeObject(forKey: AppHandoff.agentVersionKey)
     AppHandoff.registerAgent()

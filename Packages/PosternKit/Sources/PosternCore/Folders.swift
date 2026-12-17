@@ -40,7 +40,10 @@ public enum PosternFolders {
         #endif
     }
 
-    public static var saved: URL { downloads.appendingPathComponent("Postern", isDirectory: true) }
+    /// The folder in Downloads: `Postern`, or `Postern Dev` for a development copy, so the two never share files.
+    nonisolated(unsafe) public static var folderName = "Postern"
+
+    public static var saved: URL { downloads.appendingPathComponent(folderName, isDirectory: true) }
     public static var outbox: URL { saved.appendingPathComponent("Outbox", isDirectory: true) }
 
     public static func prepare() {

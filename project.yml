@@ -72,10 +72,11 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
+        # Both groups follow the bundle identifier, so Postern Dev (project-dev.yml) gets its own and never Postern's.
         com.apple.security.application-groups:
-          - D8HG34L8XK.ch.rubencatalao.postern
+          - $(TeamIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)
         keychain-access-groups:
-          - $(AppIdentifierPrefix)ch.rubencatalao.postern
+          - $(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)
         # The Connect buttons: each app's settings file by its exact path, never the folder around it, where some
         # apps keep their sign-in tokens (~/.codex/auth.json, ~/.gemini/oauth_creds.json). Postern rewrites these
         # files in place. Any other Claude Code profile folder is one the user picks.
@@ -95,8 +96,8 @@ targets:
         com.apple.security.files.bookmarks.app-scope: true
         # Sparkle's installer reaches the app through these two names (sparkle-project.org/documentation/sandboxing).
         com.apple.security.temporary-exception.mach-lookup.global-name:
-          - ch.rubencatalao.postern-spks
-          - ch.rubencatalao.postern-spki
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spks
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
     dependencies:
       - package: PosternKit
         product: PosternModel
@@ -133,7 +134,7 @@ targets:
       - name: Embed the launch agent
         script: |
           mkdir -p "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Library/LaunchAgents"
-          cp "$SRCROOT/App/LaunchAgents/ch.rubencatalao.postern.core.plist" "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Library/LaunchAgents/"
+          cp "$SRCROOT/App/LaunchAgents/$PRODUCT_BUNDLE_IDENTIFIER.core.plist" "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Library/LaunchAgents/"
         basedOnDependencyAnalysis: false
   postern-mcp:
     type: tool

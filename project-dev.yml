@@ -1,0 +1,33 @@
+# Postern Dev: a development copy that runs next to the Postern in use. Same code, its own names: bundle, Mach
+# services, application and Keychain groups, launch agent, Downloads folder and client entry, so it never reads the
+# other's settings, answers its relays or writes over its files. Debug only, so Sparkle never starts in it.
+#
+# The groups and the launch agent in project.yml follow PRODUCT_BUNDLE_IDENTIFIER: only scalar settings change here,
+# since XcodeGen adds lists from an included spec together instead of replacing them.
+#
+#   scripts/build-dev.sh   generates PosternDev.xcodeproj from this file and installs ~/Applications/Postern Dev.app
+include:
+  - project.yml
+name: PosternDev
+targets:
+  Postern:
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.rubencatalao.postern-dev
+        PRODUCT_NAME: Postern Dev
+        INFOPLIST_KEY_CFBundleDisplayName: Postern Dev
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) POSTERN_DEV
+        POSTERN_FEED_URL: ""
+    info:
+      path: App/InfoDev.plist
+    entitlements:
+      path: App/PosternDev.entitlements
+  postern-mcp:
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.rubencatalao.postern-dev.mcp
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) POSTERN_DEV
+  PosternParser:
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) POSTERN_DEV

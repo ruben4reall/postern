@@ -14,7 +14,7 @@ enum AppHandoff {
 
     /// Registers the background agent, or registers it again when its plist changed since the last time.
     static func registerAgent() {
-        let agent = SMAppService.agent(plistName: "ch.rubencatalao.postern.core.plist")
+        let agent = SMAppService.agent(plistName: PosternVariant.launchAgentPlist)
         let defaults = UserDefaults.standard
         if agent.status == .enabled, defaults.integer(forKey: agentVersionKey) == agentVersion { return }
         if agent.status == .enabled { try? agent.unregister() }

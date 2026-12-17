@@ -56,7 +56,8 @@ final class ApprovalPanelController {
             contentRect: NSRect(x: 0, y: 0, width: 620, height: height),
             styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false
         )
-        panel.title = title
+        // A development copy's panels say so: approving one must never be taken for the Postern in use.
+        panel.title = PosternVariant.isDevelopment ? "\(title) · \(PosternVariant.appName)" : title
         panel.backgroundColor = NSColor(Theme.canvas)
         panel.titlebarAppearsTransparent = true
         panel.level = .floating

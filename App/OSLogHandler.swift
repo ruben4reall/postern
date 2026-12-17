@@ -12,7 +12,7 @@ struct OSLogHandler: LogHandler {
 
     init(label: String) {
         let category = label.split(separator: ".").last.map(String.init) ?? label
-        log = os.Logger(subsystem: "ch.rubencatalao.postern", category: category)
+        log = os.Logger(subsystem: PosternVariant.logSubsystem, category: category)
     }
 
     subscript(metadataKey key: String) -> Logging.Logger.Metadata.Value? {
