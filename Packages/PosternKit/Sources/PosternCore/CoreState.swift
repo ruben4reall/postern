@@ -171,7 +171,8 @@ public final class CoreState: @unchecked Sendable {
             if let endpoint = try vault.read(.bridgeEndpoint, as: BridgeEndpoint.self),
                let pin = try vault.read(.certificatePin, as: CertificatePin.self),
                let credentials = try vault.read(.bridgeCredentials, as: BridgeCredentials.self) {
-                backend = BridgeBackend(endpoint: endpoint, pin: pin, credentials: credentials, reader: platform.reader)
+                backend = BridgeBackend(endpoint: endpoint, pin: pin, credentials: credentials, reader: platform.reader,
+                                        isHidden: { [weak self] in self?.policy.isHidden($0) ?? true })
             }
         } catch VaultError.keychain {
             closed = true
@@ -418,8 +419,10 @@ public enum ClientNames {
             ("lm studio", "LM Studio"), ("lmstudio", "LM Studio"), ("warp", "Warp"), ("opencode", "opencode"),
             ("codex", "Codex"), ("code", "VS Code"),
         ]
-        if name == "claude" || name == "claude.exe" { return "Claude Code" }
-        if name.contains("claude") { return "Claude Desktop" }
+        // Claude Code runs as `claude`; Claude Desktop as `Claude`, and starts its servers through its `disclaimer`
+        // helper. Only the case tells the first two apart.
+        if process == "claude" || process == "claude.exe" { return "Claude Code" }
+        if process == "disclaimer" || name.contains("claude") { return "Claude Desktop" }
         for (needle, label) in known where name.contains(needle) { return label }
         return String(process.prefix(40))
     }

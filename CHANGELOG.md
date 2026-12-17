@@ -56,6 +56,12 @@ Postern 2: one core for macOS, Linux and Windows, new tools and prompts, and a n
 - **Smaller fixes.** The relay forgets requests once answered, so a lost core answers only the ones still waiting; a
   request over 40 MB gets an error instead of silence; a policy written by a newer Postern keeps its switches; a
   deletion whose ids are all out of date says so instead of opening an empty panel; the SMTP handshake has a deadline.
+- **A hidden folder stays hidden.** A message that lives in a folder you hid from Postern, seen through a label you
+  did not hide, is no longer moved out of it, labelled or put in the Trash: the change says the folder is hidden.
+- **Claude Desktop by its name.** The activity log and the list of connected apps no longer call Claude Desktop
+  "Claude Code" when it starts Postern through its helper.
+- **`scripts/build.sh` keeps your Postern.** Where Postern is installed or running, the development build stops
+  before it replaces it, unless you pass `--replace`; `scripts/build-dev.sh` builds Postern Dev beside it.
 
 ## 0.3.0 (2026-11-11)
 

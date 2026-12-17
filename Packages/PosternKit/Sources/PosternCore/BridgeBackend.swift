@@ -89,7 +89,14 @@ public final class BridgeBackend: MailBackend, Sendable {
     private let account: Address
     private let parser: any MessageReading
 
-    public init(endpoint: BridgeEndpoint, pin: CertificatePin, credentials: BridgeCredentials, reader: any MessageReading) {
+    /// The mailboxes the user hid from Postern, as the policy says now: changes leave messages there alone.
+    let isHidden: @Sendable (String) -> Bool
+
+    public init(
+        endpoint: BridgeEndpoint, pin: CertificatePin, credentials: BridgeCredentials, reader: any MessageReading,
+        isHidden: @escaping @Sendable (String) -> Bool = { _ in false }
+    ) {
+        self.isHidden = isHidden
         self.client = BridgeClient(endpoint: endpoint, pin: pin, credentials: credentials)
         self.sender = SMTPClient(endpoint: endpoint, pin: pin, credentials: credentials)
         self.account = Address(name: nil, email: credentials.username)
@@ -184,7 +191,7 @@ public final class BridgeBackend: MailBackend, Sendable {
         try await bridge {
             try await self.client.withConnection { connection in
                 let change: FlagChange = flag == .read ? .read(on) : .starred(on)
-                return Self.report(try await Organizer(connection: connection).setFlag(change, ids: ids))
+                return Self.report(try await Organizer(connection: connection, isHidden: self.isHidden).setFlag(change, ids: ids))
             }
         }
     }
@@ -193,7 +200,7 @@ public final class BridgeBackend: MailBackend, Sendable {
         try await bridge {
             try await self.client.withConnection { connection in
                 let destination = try await connection.mailbox(named: mailbox)
-                return Self.report(try await Organizer(connection: connection).move(ids, to: destination))
+                return Self.report(try await Organizer(connection: connection, isHidden: self.isHidden).move(ids, to: destination))
             }
         }
     }
@@ -202,7 +209,7 @@ public final class BridgeBackend: MailBackend, Sendable {
         try await bridge {
             try await self.client.withConnection { connection in
                 let target = try await connection.mailbox(named: label)
-                return Self.report(try await Organizer(connection: connection).addLabel(ids, label: target))
+                return Self.report(try await Organizer(connection: connection, isHidden: self.isHidden).addLabel(ids, label: target))
             }
         }
     }
@@ -211,7 +218,7 @@ public final class BridgeBackend: MailBackend, Sendable {
         try await bridge {
             try await self.client.withConnection { connection in
                 let target = try await connection.mailbox(named: label)
-                return Self.report(try await Organizer(connection: connection).removeLabel(ids, label: target))
+                return Self.report(try await Organizer(connection: connection, isHidden: self.isHidden).removeLabel(ids, label: target))
             }
         }
     }
@@ -219,7 +226,7 @@ public final class BridgeBackend: MailBackend, Sendable {
     public func createMailbox(_ name: String) async throws -> MailboxInfo {
         try await bridge {
             try await self.client.withConnection { connection in
-                let organizer = Organizer(connection: connection)
+                let organizer = Organizer(connection: connection, isHidden: self.isHidden)
                 let components = name.split(separator: "/").dropFirst().map(String.init)
                 let created = name.hasPrefix("Labels/")
                     ? try await organizer.create(label: components.joined(separator: "/"))
@@ -372,7 +379,7 @@ public final class BridgeBackend: MailBackend, Sendable {
     public func trash(_ approved: ApprovedDeletion) async throws -> ChangeReport {
         try await bridge {
             try await self.client.withConnection { connection in
-                Self.report(try await Organizer(connection: connection).trash(approved))
+                Self.report(try await Organizer(connection: connection, isHidden: self.isHidden).trash(approved))
             }
         }
     }
@@ -380,7 +387,7 @@ public final class BridgeBackend: MailBackend, Sendable {
     public func erase(_ approved: ApprovedDeletion) async throws -> ChangeReport {
         try await bridge {
             try await self.client.withConnection { connection in
-                Self.report(try await Organizer(connection: connection).erase(approved))
+                Self.report(try await Organizer(connection: connection, isHidden: self.isHidden).erase(approved))
             }
         }
     }

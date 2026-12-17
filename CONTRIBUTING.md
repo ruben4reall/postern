@@ -133,8 +133,10 @@ scripts/build.sh
 ```
 
 `scripts/build.sh` generates the Xcode project, builds a Debug version at background priority, installs it in
-`~/Applications` and registers the launch agent. The data protection Keychain needs a provisioning profile, which
-Xcode creates when you sign in with your Apple account (`-allowProvisioningUpdates`).
+`~/Applications` and registers the launch agent. It takes the place of the Postern you use, so where one is
+installed or running it stops unless you pass `--replace`; `scripts/build-dev.sh` builds Postern Dev beside it.
+The data protection Keychain needs a provisioning profile, which Xcode creates when you sign in with your Apple
+account (`-allowProvisioningUpdates`).
 
 `scripts/render-ui.sh <folder>` draws every pane and panel, light and dark, with sample data, to PNG files without
 putting anything on screen or needing screen recording. The images in `docs/assets` come from it.
