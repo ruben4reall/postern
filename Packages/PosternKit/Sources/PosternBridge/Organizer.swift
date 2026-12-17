@@ -35,9 +35,13 @@ public enum MailboxRole {
 /// documented way that keeps everything else in place. Each change is read back afterwards.
 public struct Organizer: Sendable {
     let connection: IMAPConnection
+    /// The mailboxes the user hid from Postern, by display name. A message seen through a visible label can live in a
+    /// hidden folder: it is left where it is.
+    let isHidden: @Sendable (String) -> Bool
 
-    public init(connection: IMAPConnection) {
+    public init(connection: IMAPConnection, isHidden: @escaping @Sendable (String) -> Bool = { _ in false }) {
         self.connection = connection
+        self.isHidden = isHidden
     }
 
     // MARK: Flags
@@ -294,7 +298,9 @@ public struct Organizer: Sendable {
             }
         }
         result.failed += pending.map { .init(id: $0.id, reason: "Postern couldn't find the folder this message is in.") }
-        return located
+        let (hidden, reachable) = located.partitioned { isHidden($0.folder.display) }
+        result.failed += hidden.map { .init(id: $0.id, reason: "This message is in a folder the user has hidden from Postern.") }
+        return reachable
     }
 
     private func rank(_ display: String) -> Int {

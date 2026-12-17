@@ -7,13 +7,15 @@ import PosternModel
 @Suite(.serialized) struct OrganizerTests {
     let credentials = BridgeCredentials(username: "me@example.com", password: "bridge-password")
 
-    func session(_ store: FakeMailStore) async throws -> (Organizer, IMAPConnection, FakeIMAPServer) {
+    func session(
+        _ store: FakeMailStore, hidden: Set<String> = []
+    ) async throws -> (Organizer, IMAPConnection, FakeIMAPServer) {
         let server = try FakeIMAPServer(store: store)
         try await server.start()
         let endpoint = BridgeEndpoint(imap: BridgePort(port: server.port, mode: .startTLS), smtp: BridgePort(port: 1, mode: .implicit))
         let connection = IMAPConnection(endpoint: endpoint, pin: server.certificate.pin, credentials: credentials)
         try await connection.open()
-        return (Organizer(connection: connection), connection, server)
+        return (Organizer(connection: connection, isHidden: { hidden.contains($0) }), connection, server)
     }
 
     func id(_ store: FakeMailStore, _ messageID: String, in mailbox: String) -> PosternModel.MessageID {
@@ -48,6 +50,24 @@ import PosternModel
         #expect(store.message("<a@x>")?.labels == ["Labels/Work"])
         #expect(store.allCommands.contains("MOVE INBOX -> Folders/Projects"))
         #expect(!store.allCommands.contains { $0.hasPrefix("MOVE Labels/Work") })
+    }
+
+    @Test func aMessageInAHiddenFolderStaysThereThoughALabelShowsIt() async throws {
+        let store = FakeMailStore()
+        store.add("<a@x>", folder: "Folders/Private", labels: ["Labels/Work"])
+        store.add("<b@x>", folder: "INBOX", labels: ["Labels/Work"])
+        let (organizer, connection, server) = try await session(store, hidden: ["Folders/Private"])
+        defer { Task { await connection.close(); await server.stop() } }
+        let ids = [id(store, "<a@x>", in: "Labels/Work"), id(store, "<b@x>", in: "Labels/Work")]
+        let moved = try await organizer.move(ids, to: try await mailbox(connection, "Archive"))
+        #expect(moved.done.count == 1 && moved.failed.count == 1)
+        #expect(moved.failed.first?.reason.contains("hidden") == true)
+        #expect(store.message("<a@x>")?.folder == "Folders/Private" && store.message("<b@x>")?.folder == "Archive")
+        #expect(!store.allCommands.contains { $0.hasPrefix("MOVE Folders/Private") })
+        store.addMailbox("Labels/Later")
+        let labelled = try await organizer.addLabel([id(store, "<a@x>", in: "Labels/Work")], label: try await mailbox(connection, "Labels/Later"))
+        #expect(labelled.done.isEmpty && labelled.failed.count == 1)
+        #expect(store.message("<a@x>")?.labels == ["Labels/Work"])
     }
 
     @Test func findsTheFolderOfAMessageFromAllMail() async throws {
